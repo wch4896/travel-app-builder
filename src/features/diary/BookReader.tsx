@@ -5,6 +5,7 @@ import { Critter } from '../../components/Animals';
 import type { CoverArt } from '../../trips/types';
 import { paginate } from './book';
 import { BookCover } from './BookCover';
+import { RUNE_VIEW, ROOM, runeLines } from './runes';
 
 type Part = { id: string; text: string };
 type Props = {
@@ -29,6 +30,7 @@ export function BookReader({ art, series, volume, title, date, parts, onOpen, af
   const pages = paginate(parts);
   const last = pages.length; // the page after the story closes the book
   const touch = useRef<{ x: number; y: number } | null>(null);
+  const turned = useRef(false); // the runes turn into words once, when the book is opened
   const paper = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -39,6 +41,7 @@ export function BookReader({ art, series, volume, title, date, parts, onOpen, af
 
   function go(to: number) {
     if (!open || turn || to < 0 || to > last) return;
+    turned.current = true;
     setTurn({ from: page, dir: to > page ? 'next' : 'prev' });
     setPage(to);
   }
@@ -63,7 +66,7 @@ export function BookReader({ art, series, volume, title, date, parts, onOpen, af
     ) : (
       <div class="leaf-end">
         <svg viewBox="0 0 90 70" width="140" aria-hidden="true"><circle cx="45" cy="35" r="35" fill="#bfe3d6" /><Critter animal="giraffe" x={40} y={66} s={0.55} hat="#ff8a00" /></svg>
-        {parts.length ? <><strong>{volume}，完</strong><span>{parts.length} 段，大家輪流接成的。</span></> : <strong>這一天沒有人寫日記。</strong>}
+        {parts.length ? <><strong>{volume}，完</strong><span>{parts.length} 棒，大家輪流接成的。</span></> : <strong>這一天沒有人寫日記。</strong>}
       </div>
     );
 
@@ -83,7 +86,10 @@ export function BookReader({ art, series, volume, title, date, parts, onOpen, af
         >
           <div class="book-edge" aria-hidden="true" />
           <div class="book-paper" ref={paper} tabIndex={-1}>
-            {open && <article class="leaf" aria-label={`${volume} ${title}`}>{content(turn?.dir === 'prev' ? turn.from : page)}</article>}
+            {open && page === 0 && !turn && !turned.current && last > 0 && (
+              <svg class="book-runes" viewBox={RUNE_VIEW} aria-hidden="true" focusable="false"><path d={runeLines(ROOM, 0, 1, false)} /></svg>
+            )}
+            {open && <article class={`leaf${turned.current ? '' : ' is-revealing'}`} aria-label={`${volume} ${title}`}>{content(turn?.dir === 'prev' ? turn.from : page)}</article>}
           </div>
           {turn && (
             <div class={`book-leaf is-${turn.dir}`} aria-hidden="true">

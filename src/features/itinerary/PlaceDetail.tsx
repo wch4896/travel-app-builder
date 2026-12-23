@@ -96,8 +96,9 @@ export function PlaceDetail({ trip, place, me, stamps, onClose }: Props) {
           <p class="detail-kicker">{REGION_LABEL[place.region]}</p>
           <h2 class="detail-title">{place.name}</h2>
           <p class="detail-en">{place.nameEn}</p>
-          {(place.tags?.length ?? 0) > 0 && (
+          {(place.rating || (place.tags?.length ?? 0) > 0) && (
             <p class="detail-meta">
+              {place.rating && <span class="score" aria-label={`Google 評分 ${place.rating.score.toFixed(1)}`}><Icon name="star" size={15} /><b>{place.rating.score.toFixed(1)}</b> {place.rating.count.toLocaleString('en-US')} 則</span>}
               {place.tags?.map((t) => <span key={t} class="chip">{t}</span>)}
             </p>
           )}
@@ -154,7 +155,7 @@ export function PlaceDetail({ trip, place, me, stamps, onClose }: Props) {
             </details>
           )}
           {place.rating && (
-            <p class="dish-source">原行程頁記的 Google 評分 {place.rating.score.toFixed(1)}（{place.rating.count} 則），沒有重新核對，最新的看下面。</p>
+            <p class="dish-source">Google 評分是 {place.rating.checked.replace(/-/g, '/')} 從 {place.rating.source} 查到的，最新的看下面。</p>
           )}
           <a class="outline-link" href={mapsUrl(place.mapsQuery)} target="_blank" rel="noopener noreferrer">
             <Icon name="external" size={16} />

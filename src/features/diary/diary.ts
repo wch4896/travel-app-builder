@@ -3,8 +3,16 @@ import type { Day, Trip } from '../../trips/types';
 
 export const DEFAULT_CLOSE = '21:00';
 export const PEN_MINUTES = 5;
-export const MIN_CHARS = 10;
-export const MAX_CHARS = 200;
+export const MIN_WORDS = 2;
+export const MAX_WORDS = 200;
+/** What the server takes; room for 200 English words. */
+export const MAX_CHARS = 1000;
+
+// One 字: a Chinese or Japanese character, a whole English word or number, or an emoji.
+const CJK = String.raw`\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Bopomofo}`;
+const WORD = new RegExp(`[${CJK}]|(?![${CJK}])[\\p{L}\\p{N}](?:(?![${CJK}])[\\p{L}\\p{N}\\p{M}'’])*|\\p{Extended_Pictographic}`, 'gu');
+
+export const countWords = (text: string) => text.match(WORD)?.length ?? 0;
 
 export type DiaryPhase = 'upcoming' | 'open' | 'sealed';
 
@@ -17,12 +25,13 @@ export function diaryState(trip: Trip, day: Day, now: Date): { phase: DiaryPhase
   return { phase: 'open', closeTime };
 }
 
-export const TAIL_CHARS = 10;
+export const TAIL_WORDS = 10;
 
-/** All a writer gets to see of the story: its last ten characters. */
+/** All a writer gets to see of the story: its last ten 字, never half an English word. */
 export function lastWords(text: string): string {
-  const chars = [...text.trim().replace(/\s+/g, ' ')];
-  return chars.length > TAIL_CHARS ? `…${chars.slice(-TAIL_CHARS).join('')}` : chars.join('');
+  const t = text.trim().replace(/\s+/g, ' ');
+  const words = [...t.matchAll(WORD)];
+  return words.length > TAIL_WORDS ? `…${t.slice(words[words.length - TAIL_WORDS].index)}` : t;
 }
 
 /** Closes a part that was left without an ending, so parts read as separate sentences in the book. */
@@ -35,7 +44,8 @@ export function finishSentence(text: string): string {
 /** How much has been written, which may be told while the words themselves stay hidden. */
 export const progress = (parts: { text: string; authorUid: string }[]) => ({
   people: new Set(parts.map((p) => p.authorUid)).size,
-  chars: parts.reduce((n, p) => n + [...p.text.replace(/\s/g, '')].length, 0),
+  turns: parts.length,
+  words: parts.reduce((n, p) => n + countWords(p.text), 0),
 });
 
 export type Pen = { uid: string; expiresAt: Date } | null;
@@ -47,8 +57,9 @@ export function penState(pen: Pen, uid: string, now: Date): 'free' | 'mine' | 't
 
 /** Why a part cannot be added yet, or null when it can. */
 export function segmentProblem(text: string): string | null {
-  const n = [...text.trim()].length;
-  if (n < MIN_CHARS) return `至少 ${MIN_CHARS} 個字（還差 ${MIN_CHARS - n} 個）`;
-  if (n > MAX_CHARS) return `最多 ${MAX_CHARS} 個字`;
+  const n = countWords(text);
+  if (text.trim().length > MAX_CHARS) return '太長了，刪掉一些';
+  if (n < MIN_WORDS) return `至少 ${MIN_WORDS} 個字`;
+  if (n > MAX_WORDS) return `最多 ${MAX_WORDS} 個字，多了 ${n - MAX_WORDS} 個`;
   return null;
 }

@@ -249,6 +249,9 @@
 .detail-kicker { font-size: var(--t-sm); font-weight: 700; font-family: var(--font-display); color: var(--ink-3); }
 .detail-title { font-size: var(--t-2xl); font-weight: 700; font-family: var(--font-display); line-height: 1.25; margin-top: 2px; }
 .detail-en { color: var(--ink-2); font-size: var(--t-md); }
+.score { display: inline-flex; align-items: center; gap: 4px; font-size: var(--t-sm); color: var(--ink-2); margin-right: 4px; }
+.score b { color: var(--ink); font-size: var(--t-md); }
+.score .icon { color: var(--orange); fill: currentColor; }
 .detail-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .detail-summary { margin-top: 18px; font-size: var(--t-lg); line-height: 1.7; }
 .detail-highlights { margin-top: 16px; display: grid; gap: 10px; }
@@ -509,6 +512,23 @@
 .scroll-far { animation-duration: 60s; }
 .scroll-mid { animation-duration: 28s; }
 .scroll-near { animation-duration: 11s; }
+.passer { cursor: pointer; transform: translateX(345px); animation: pass linear infinite; }
+.passer-lake { animation-duration: 74s; animation-delay: -21s; }
+.passer-hill { animation-duration: 49s; animation-delay: -13s; }
+.passer-road { animation-duration: 21s; animation-delay: -1s; }
+.haka { animation: haka 1.1s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.haka-arms { animation: haka-arms 0.55s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 30%; }
+.waddle { animation: waddle 0.56s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+.smoke { animation: drift 6s ease-in-out infinite; }
+.sight-tag { animation: tag 0.35s var(--ease-out) both; transform-box: fill-box; transform-origin: 50% 100%; }
+.sight-name { font: 700 15px var(--font-display); fill: #17302f; }
+.sight-count { font-size: 13px; fill: #a04c08; }
+.sight-zh { font: 600 13.5px var(--font-display); fill: #48605d; }
+@keyframes pass { from { transform: translateX(600px); } to { transform: translateX(-240px); } }
+@keyframes haka { 0%, 100% { transform: scale(1.03, 0.94); } 50% { transform: translateY(-3px); } }
+@keyframes haka-arms { to { transform: rotate(9deg) translateY(-3px); } }
+@keyframes waddle { from { transform: rotate(-4deg); } to { transform: rotate(4deg) translateY(-2px); } }
+@keyframes tag { from { opacity: 0; transform: scale(0.5); } }
 .scroll-front { animation-duration: 5.5s; opacity: 0.92; }
 .van { animation: drive-in 1.5s cubic-bezier(0.16, 0.9, 0.24, 1) backwards; }
 .van-body { animation: ride 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
@@ -605,24 +625,58 @@
 .diary-kicker { color: var(--orange-ink); font-weight: 700; font-family: var(--font-display); font-size: var(--t-sm); margin: 0; }
 .diary-title { font-size: var(--t-xl); line-height: 1.25; margin: 4px 0 0; }
 .diary-note { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; color: var(--ink-2); margin: 0; }
-.diary-waiting { background: var(--surface); border-radius: 20px; box-shadow: var(--shadow-1); padding: 24px 20px; display: grid; gap: 10px; text-align: center; }
+.diary-waiting { display: grid; gap: 10px; text-align: center; }
 .diary-count { font-size: var(--t-lg); font-weight: 700; font-family: var(--font-display); margin: 0; }
 .diary-waiting .muted { margin: 0; }
 .diary-take { justify-self: center; margin-top: 8px; gap: 8px; }
 .pen-busy { margin: 8px 0 0; font-weight: 700; font-family: var(--font-display); color: var(--ink-2); }
 .diary-write { display: grid; gap: 12px; }
-/* The spell book: written words turn to runes, only the last few stay readable */
-.spell { display: grid; gap: 14px; padding: 20px 18px; border-radius: var(--r-md); background: radial-gradient(120% 90% at 50% 0, #17646b, #0a3a40); box-shadow: inset 0 0 0 5px #0f4f55, inset 0 0 0 6px rgba(255, 210, 122, 0.45); }
-.spell-runes { display: block; width: 100%; max-width: 420px; justify-self: center; }
-.rune { fill: none; stroke: #ffd27a; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: 0.62; animation: glow 4s ease-in-out infinite alternate; }
-.rune-alt { stroke: #9fdcd6; animation-delay: -2s; }
-.rune.is-new { animation: conjure 1.4s var(--ease-out) both, glow 4s 1.4s ease-in-out infinite alternate; }
-.spell-tail { margin: 0; text-align: center; color: #fff; }
-.spell-tail p { margin: 0; font: 700 var(--t-xl)/1.5 var(--font-display); animation: conjure 1.1s 0.25s var(--ease-out) both; }
-.spell-tail footer { margin-top: 2px; font-size: var(--t-sm); color: #b9d6d4; }
-@keyframes glow { from { opacity: 0.45; } to { opacity: 0.8; } }
+/* The spell book: an open volume bound in green leather, written in letters nobody can read yet */
+.grim-wrap { display: grid; justify-items: center; gap: 10px; }
+.grim {
+  --ink-brown: #4c3017; --gilt: #d9a441;
+  position: relative; width: 100%; max-width: 560px; box-sizing: border-box; aspect-ratio: 10 / 7.2; padding: 9px 9px 12px; display: grid; grid-template-columns: 1fr 1fr;
+  border-radius: 10px; background: radial-gradient(120% 120% at 50% 30%, #1b6a70, #0a3a40); box-shadow: inset 0 0 0 1.5px rgba(255, 210, 122, 0.5), 0 14px 30px rgba(10, 40, 42, 0.28); perspective: 1500px; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.grim::before { content: ''; position: absolute; inset: 7px 5px 8px; border-radius: 5px; background: repeating-linear-gradient(90deg, #cdb483 0 1px, #f4e6c4 1px 3px); } /* the edges of the pages underneath */
+.grim-corner { position: absolute; z-index: 3; width: 20px; height: 20px; background: linear-gradient(135deg, #ffe3a0, #c58a28); clip-path: polygon(0 0, 100% 0, 0 100%); border-top-left-radius: 8px; }
+.grim-corner:nth-child(1) { left: -2px; top: -2px; } .grim-corner:nth-child(2) { right: -2px; top: -2px; transform: rotate(90deg); } .grim-corner:nth-child(3) { right: -2px; bottom: -2px; transform: rotate(180deg); } .grim-corner:nth-child(4) { left: -2px; bottom: -2px; transform: rotate(-90deg); }
+.grim-ribbon { position: absolute; z-index: 3; left: calc(50% - 5px); bottom: -14px; width: 10px; height: 26px; background: #bd3a20; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+.grim-page { position: relative; overflow: hidden; min-width: 0; box-sizing: border-box; padding: 5.5% 7%; color: var(--ink-brown); background-color: #f5e8c8; cursor: pointer; container-type: inline-size; text-align: center; }
+.grim-page.is-left { border-radius: 4px 0 0 4px; background-image: linear-gradient(270deg, rgba(76, 48, 23, 0.42), rgba(76, 48, 23, 0.08) 12%, transparent 30%), radial-gradient(90% 70% at 0 100%, rgba(160, 110, 40, 0.3), transparent 60%); }
+.grim-page.is-right { border-radius: 0 4px 4px 0; background-image: linear-gradient(90deg, rgba(76, 48, 23, 0.42), rgba(76, 48, 23, 0.08) 12%, transparent 30%), radial-gradient(90% 70% at 100% 0, rgba(160, 110, 40, 0.26), transparent 60%); }
+.grim-page p { margin: 0; }
+.grim-page > div { height: 100%; display: flex; flex-direction: column; align-items: center; }
+.grim-head { font: 700 clamp(12px, 8cqw, 16px)/1.3 var(--font-display); color: #8c2f16; }
+.grim-runes { display: block; width: 100%; flex: 1; min-height: 0; margin-top: 5%; }
+.grim-runes.is-faded { flex: none; opacity: 0.4; }
+.grim-ink { fill: none; stroke: currentColor; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; opacity: 0.82; }
+.grim-initial { fill: none; stroke: #8c2f16; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.grim-initial > rect { fill: #f0c766; stroke: #a86f1c; } .grim-initial > path { stroke: #fff3d0; stroke-width: 0.9; }
+.is-new .grim-ink { animation: conjure 1.5s var(--ease-out) both; }
+.grim-leaf .grim-ink { animation: none; }
+.grim-tail { margin: auto 0; padding: 0; }
+.grim-tail p { font: 700 clamp(15px, 11.5cqw, 24px)/1.45 var(--font-display); overflow-wrap: anywhere; text-shadow: 0 0 14px #ffd27a, 0 0 4px #fff3d0; animation: conjure 1.1s 0.25s var(--ease-out) both; }
+.grim-plate, .grim-next, .grim-rule { justify-content: center; gap: 4%; }
+.grim-plate svg { width: 56%; fill: none; stroke: #a86f1c; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.grim-plate svg path:first-of-type { fill: #f0c766; }
+.grim-plate strong { font: 700 clamp(15px, 11cqw, 22px)/1.3 var(--font-display); }
+.grim-plate span, .grim-next > p:last-child, .grim-rule { font-size: clamp(12px, 8.5cqw, 16px); line-height: 1.45; }
+.grim-rule p + p { padding-top: 5%; border-top: 1px solid rgba(168, 111, 28, 0.45); }
+.grim-rule p { width: 88%; }
+.grim-quill { width: 34%; fill: #f0c766; stroke: #7a4a16; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: quill 3.2s ease-in-out infinite; transform-origin: 20% 88%; }
+.grim-next .grim-live { flex: 1; width: 100%; font-size: clamp(13px, 9cqw, 18px); line-height: 1.55; text-align: left; overflow-wrap: anywhere; }
+.grim-leaf { position: absolute; z-index: 2; left: 50%; right: 9px; top: 9px; bottom: 12px; transform-origin: 0 50%; transform-style: preserve-3d; pointer-events: none; animation: grim-turn 0.76s cubic-bezier(0.45, 0.05, 0.35, 1) both; }
+.grim-leaf.is-prev { animation-direction: reverse; }
+.grim-leaf .grim-page { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.grim-leaf .grim-page.is-left { transform: rotateY(180deg); }
+.grim-spark { position: absolute; z-index: 3; left: 24%; bottom: 30%; width: 5px; height: 5px; border-radius: 50%; background: #ffd27a; box-shadow: 0 0 8px 2px rgba(255, 210, 122, 0.8); opacity: 0; pointer-events: none; animation: spark 5s ease-out infinite; }
+.grim-spark:nth-last-child(2) { left: 52%; animation-delay: -1.8s; } .grim-spark:last-child { left: 78%; animation-delay: -3.4s; }
+@keyframes grim-turn { from { transform: rotateY(0); } to { transform: rotateY(-180deg); } }
+@keyframes quill { 50% { transform: rotate(7deg) translateY(-3px); } }
+@keyframes spark { 0% { opacity: 0; transform: none; } 20% { opacity: 0.9; } 100% { opacity: 0; transform: translate(14px, -110px) scale(0.3); } }
 @keyframes conjure { from { opacity: 0; filter: blur(7px); } }
-.diary-waiting .spell { margin-bottom: 6px; }
+.diary-waiting .grim-wrap { margin-bottom: 8px; }
 .diary-first { margin: 0; font-weight: 700; font-family: var(--font-display); color: var(--ink-2); }
 .diary-box textarea {
   width: 100%; box-sizing: border-box; font: inherit; font-size: var(--t-lg); line-height: 1.7; color: var(--ink);
@@ -750,7 +804,7 @@
 .cover.is-secret { background: linear-gradient(160deg, #17646b, #0a3a40); }
 .cover.is-secret .cover-top { background: none; color: #dceceb; }
 .cover.is-secret .cover-vol { color: #ffd27a; }
-.cover.is-secret .cover-title { background: none; color: #b9d6d4; font-weight: 600; justify-content: center; padding: 0 6cqw; }
+.cover.is-secret svg { bottom: 7%; height: 74%; }
 .cover.is-secret text { font: 700 34px var(--font-display); fill: #0f4f55; }
 .vol.is-upcoming .cover { opacity: 0.78; }
 .vol-wrap { position: absolute; inset: 0; transform-origin: 0 50%; pointer-events: none; animation: unwrap 0.9s 0.7s var(--ease-out) both; }
@@ -765,9 +819,12 @@
 .book-body { position: relative; flex: 0 1 400px; min-width: 0; max-width: 400px; aspect-ratio: 5 / 7; perspective: 1500px; transform: scale(0.8); transition: transform 0.8s var(--ease-out); }
 .book.is-open .book-body { transform: none; }
 .book-edge { position: absolute; inset: 5px -5px -5px 4px; border-radius: 3px 10px 10px 3px; background: repeating-linear-gradient(90deg, #e9dfca 0 1px, #fffaf0 1px 3px); box-shadow: 0 16px 36px rgba(15, 60, 62, 0.25); }
-.book-paper, .book-leaf { position: absolute; inset: 0; border-radius: 3px 10px 10px 3px; background: linear-gradient(90deg, rgba(90, 60, 20, 0.16), transparent 9%), #fffaf0; color: #2a2f36; outline: none; }
+.book-paper, .book-leaf { position: absolute; inset: 0; border-radius: 3px 10px 10px 3px; background: linear-gradient(90deg, rgba(76, 48, 23, 0.34), rgba(76, 48, 23, 0.06) 7%, transparent 16%), radial-gradient(80% 60% at 100% 100%, rgba(160, 110, 40, 0.2), transparent 65%), #f9eed3; color: #33261a; outline: none; }
 .leaf { height: 100%; box-sizing: border-box; overflow-y: auto; padding: 26px 24px 24px 32px; font-size: var(--t-lg); line-height: 1.85; }
-.leaf p { margin: 0 0 0.35em; text-indent: 2em; overflow-wrap: anywhere; }
+.leaf p { margin: 0 0 0.35em; text-indent: 2em; overflow-wrap: anywhere; text-autospace: normal; }
+.leaf.is-revealing { animation: conjure 1.5s 1s var(--ease-out) both; }
+.book-runes { position: absolute; inset: 9% 10%; width: 80%; height: 82%; fill: none; stroke: #7a4a16; stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; animation: runes-out 1.3s 0.9s ease-in both; pointer-events: none; }
+@keyframes runes-out { to { opacity: 0; filter: blur(5px); } }
 .leaf p.is-continued { text-indent: 0; }
 .leaf-head { display: grid; gap: 2px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 2px solid #ff8a00; line-height: 1.4; }
 .leaf-head span { font-size: var(--t-sm); color: #6b5a40; }
@@ -809,7 +866,7 @@
 @media (prefers-reduced-motion: reduce) {
   .roadtrip *, .jet, .book-leaf, .book-front::after { animation: none !important; }
   .book-body, .book-front, .book-paper::after { transition: none; }
-  .book-leaf { display: none; }
+  .book-leaf, .grim-leaf, .grim-spark, .book-runes { display: none; }
 }
 
 /* ───────── What to order ───────── */

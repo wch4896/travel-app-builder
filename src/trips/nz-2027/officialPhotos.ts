@@ -8,6 +8,13 @@ import type { PlaceImage } from '../types';
 const from = (author: string, sourceUrl: string, ...srcs: string[]): PlaceImage[] => srcs.map((src) => ({ src, author, license: '版權屬原網站', sourceUrl }));
 
 export const officialPhotos: Record<string, PlaceImage[]> = {
+  "waiho-hot-tubs": from("Waiho Hot Tubs 官網", "https://waihohottubs.co.nz/",
+    "https://waihohottubs.co.nz/wp-content/uploads/2021/11/Main-_DSC3656_dan-edit-CLEAR.jpg",
+  ),
+  "food-provisions": from("Provisions 官網", "https://provisionsofarrowtown.co.nz/",
+    "https://images.squarespace-cdn.com/content/v1/62832b02f6393a636639a259/1654029633330-F4QHEC0BTMHM2QK5I33T/Screen-Shot-2022-06-01-at-8.34.46-AM.jpg?format=1000w",
+    "https://images.squarespace-cdn.com/content/v1/62832b02f6393a636639a259/1654029632684-P93BMVB2U00DILVQORIC/Screen-Shot-2022-06-01-at-8.34.27-AM.jpg?format=1000w",
+  ),
   "food-hokitika-sandwich": from("West Coast 觀光局", "https://westcoast.co.nz/visit/operators/hokitika-sandwich-company/",
     "https://d3sak6swcqiwkw.cloudfront.net/media/images/Copy_of_italianpdf_1.width-800.jpg",
     "https://d3sak6swcqiwkw.cloudfront.net/media/images/HSC_West_Coast_landsdcape.2e16d0ba.fill-1400x900.jpg",

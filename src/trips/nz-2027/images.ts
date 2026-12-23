@@ -496,15 +496,6 @@ export const images: Record<string, PlaceImage[]> = {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Franz_Josef_glacier_2012.jpg"
     }
   ],
-  "glacier-hot-pools": [
-    {
-      "src": "/places/glacier-hot-pools.webp",
-      "author": "Pseudopanax at English Wikipedia",
-      "license": "Public domain",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Main_street_of_Franz_Josef_in_the_morning_with_snow-covered_Baird_Range_and_Fritz_Range_in_the_background.jpg",
-      "shows": "溫泉所在的小鎮街景"
-    }
-  ],
   "teanau-glowworm": [
     {
       "src": "/places/teanau-glowworm.webp",

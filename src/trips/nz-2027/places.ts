@@ -4,6 +4,7 @@ import { images } from './images';
 import { officialPhotos } from './officialPhotos';
 import { intros } from './intros';
 import { menus } from './menus';
+import { ratings, RATINGS_CHECKED } from './ratings';
 
 type Extra = Partial<Pick<Place, 'weatherUrl' | 'drawing'>>;
 
@@ -49,7 +50,7 @@ const list: Place[] = [
   }),
   place('fj-glacier-guides', 'spot', '法蘭茲約瑟夫冰川直升機健行', 'Franz Josef Glacier Guides', 'glacier', -43.3866, 170.1830, 'Franz Josef Glacier Guides'),
   place('lake-matheson', 'spot', '馬瑟森湖', 'Lake Matheson', 'glacier', -43.4427, 169.9665, 'Lake Matheson Walk'),
-  place('glacier-hot-pools', 'spot', '冰川溫泉', 'Glacier Hot Pools', 'glacier', -43.3880, 170.1836, 'Glacier Hot Pools Franz Josef'),
+  place('waiho-hot-tubs', 'spot', '雨林私人浴桶', 'Waiho Hot Tubs', 'glacier', -43.3880, 170.1836, 'Waiho Hot Tubs Franz Josef'),
   place('okarito-boat', 'spot', 'Okarito 生態遊船', 'Okarito Eco Boat Tour', 'glacier', -43.2236, 170.1616, 'Okarito Boat Eco Tours'),
   place('fj-valley-walk', 'spot', '法蘭茲約瑟夫冰川谷步道', 'Franz Josef Glacier Valley Walk', 'glacier', -43.4296, 170.1774, 'Franz Josef Glacier Valley Walk car park'),
   place('wildlife-centre', 'spot', '西海岸奇異鳥館', 'West Coast Wildlife Centre', 'glacier', -43.3885, 170.1826, 'West Coast Wildlife Centre'),
@@ -89,7 +90,7 @@ const list: Place[] = [
   place('arrowtown', 'spot', '箭鎮', 'Arrowtown', 'queenstown', -44.9425, 168.8356, 'Buckingham Street Arrowtown'),
   place('shotover-jet', 'spot', 'Shotover 峽谷噴射快艇', 'Shotover Jet', 'queenstown', -44.9927, 168.7051, 'Shotover Jet Queenstown'),
   place('onsen', 'spot', 'Onsen 景觀溫泉', 'Onsen Hot Pools', 'queenstown', -44.981, 168.6854, 'Onsen Hot Pools Queenstown'),
-  place('ice-bar', 'spot', '零下 5 度冰吧', 'Below Zero Ice Bar', 'queenstown', -45.0322, 168.6603, 'Below Zero Ice Bar Queenstown'),
+  place('ice-bar', 'spot', 'Below Zero 冰吧', 'Below Zero Ice Bar', 'queenstown', -45.0322, 168.6603, 'Below Zero Ice Bar Queenstown'),
   place('cromwell', 'spot', '克倫威爾', 'Cromwell', 'queenstown', -45.0394, 169.1978, 'Cromwell'),
 
   // ---- Mt Cook & Mackenzie ----
@@ -135,7 +136,7 @@ const list: Place[] = [
   food('food-eriks-fish', "Erik's Fish and Chips 炸魚薯條", "Erik's Fish and Chips Queenstown", 'queenstown', -45.0332, 168.6592),
   food('food-botswana', 'Botswana Butchery 湖畔肉舖', 'Botswana Butchery Queenstown', 'queenstown', -45.0336, 168.6604),
   food('food-patagonia', 'Patagonia Chocolates 巧克力', 'Patagonia Chocolates Queenstown', 'queenstown', -45.0336, 168.6598),
-  food('food-chop-shop', 'The Chop Shop 箭鎮早午餐', 'The Chop Shop Food Merchants Arrowtown', 'queenstown', -44.9388, 168.8322),
+  food('food-provisions', 'Provisions 箭鎮老屋咖啡館', 'Provisions of Arrowtown', 'queenstown', -44.9378, 168.8300),
   food('food-high-country-salmon', 'High Country Salmon 鮭魚農場', 'High Country Salmon Twizel', 'mtcook', -44.2911, 170.0845),
   food('food-hermitage-resto', 'Hermitage Panorama 景觀餐廳', 'Panorama Room The Hermitage', 'mtcook', -43.7363, 170.0972),
   food('food-old-mountaineers', 'Old Mountaineers Cafe', "The Old Mountaineers' Cafe Mount Cook", 'mtcook', -43.7347, 170.0966),
@@ -150,7 +151,9 @@ const list: Place[] = [
 
 function withContent(p: Place): Place {
   const photos = [...(officialPhotos[p.id] ?? []), ...(images[p.id] ?? [])];
-  return { ...p, ...placeContent[p.id], ...intros[p.id], ...(photos.length ? { images: photos } : {}), ...menus[p.id] };
+  const score = ratings[p.id];
+  const rating = score && { score: score[0], count: score[1], source: 'Wanderlog', checked: RATINGS_CHECKED };
+  return { ...p, ...(rating ? { rating } : {}), ...placeContent[p.id], ...intros[p.id], ...(photos.length ? { images: photos } : {}), ...menus[p.id] };
 }
 
 export const places: Record<string, Place> = Object.fromEntries(list.map((p) => [p.id, withContent(p)]));

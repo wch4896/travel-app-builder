@@ -75,7 +75,7 @@ test('practice diary: take the pen, add a part, read it back', async ({ page }) 
   await page.getByRole('button', { name: '拿筆接下一句' }).click();
   await page.getByLabel('你的這一段').fill('出發前先來試寫一段看看會怎樣。');
   await page.getByRole('button', { name: '接上去' }).click();
-  await expect(page.getByText('1 個人寫了 15 個字')).toBeVisible();
+  await expect(page.getByText('1 個人接了 1 棒，共 14 個字')).toBeVisible();
   await page.getByRole('button', { name: '看它變成一本書' }).click();
   await page.getByRole('button', { name: /翻開/ }).click();
   await expect(page.getByRole('article')).toContainText('出發前先來試寫一段看看會怎樣。');

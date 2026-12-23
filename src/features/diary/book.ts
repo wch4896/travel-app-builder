@@ -9,7 +9,26 @@ const PAGE_LINES = 11;
 /** The first page also carries the title. */
 const FIRST_PAGE_LINES = 8;
 
-const lines = (chars: number) => Math.ceil((chars + 2) / LINE_CHARS); // +2 for the indent
+/** The pieces a line may break between: Chinese characters, or English words with what sticks to them. */
+const PIECES = /[!-~\u00c0-\u024f\u2019]+|\s+|[^!-~\u00c0-\u024f\u2019\s]/gu;
+/** Width in Chinese characters; Latin letters are a little over half as wide. */
+const width = (piece: string) => (/^\s/.test(piece) ? 0.35 : /^[!-~\u00c0-\u024f\u2019]/.test(piece) ? piece.length * 0.62 : 1);
+
+/** How many pieces fit on so many lines, and how many lines they take. */
+function fill(pieces: string[], room: number): { take: number; used: number } {
+  let used = 1;
+  let col = 2; // the indent
+  for (let i = 0; i < pieces.length; i++) {
+    const w = width(pieces[i]);
+    if (col + w > LINE_CHARS && !/^\s/.test(pieces[i])) {
+      const more = Math.max(1, Math.ceil(w / LINE_CHARS));
+      if (used + more > room) return { take: i, used };
+      used += more;
+      col = w % LINE_CHARS;
+    } else col += w;
+  }
+  return { take: pieces.length, used };
+}
 
 export type PagePart = { id: string; text: string; /** Carries on from the page before. */ continued?: boolean };
 
@@ -22,14 +41,19 @@ export function paginate(parts: { id: string; text: string }[]): PagePart[][] {
     pages.push([]);
   };
   for (const { id, text } of parts) {
-    let rest = [...text];
+    let rest: string[] = text.match(PIECES) ?? [];
     let continued = false;
     while (rest.length) {
-      const need = lines(rest.length);
-      if (need > left && left < 3) newPage();
-      const take = need <= left ? rest.length : left * LINE_CHARS - 2;
+      if (left < 3 && fill(rest, Infinity).used > left) newPage();
+      // A single piece longer than the page still has to go somewhere.
+      const { take, used } = left > 0 ? fill(rest, left) : { take: 0, used: 0 };
+      if (!take) {
+        if (left === PAGE_LINES) rest = [[...rest[0]].slice(0, 120).join(''), [...rest[0]].slice(120).join(''), ...rest.slice(1)].filter(Boolean);
+        else newPage();
+        continue;
+      }
       pages[pages.length - 1].push({ id, text: rest.slice(0, take).join(''), continued });
-      left -= lines(take);
+      left -= used;
       rest = rest.slice(take);
       continued = true;
     }

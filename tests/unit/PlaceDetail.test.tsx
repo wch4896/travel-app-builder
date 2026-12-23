@@ -26,6 +26,19 @@ test('the shipped photo is credited', () => {
 });
 
 test('a photo of the surroundings says so instead of passing for the place', () => {
-  show('glacier-hot-pools');
-  expect(screen.getByText(/溫泉所在的小鎮街景/)).toBeTruthy();
+  const bar = nz2027.places['ice-bar'];
+  render(<PlaceDetail trip={nz2027} place={{ ...bar, images: bar.images?.filter((i) => i.shows) }} me={me} stamps={[]} onClose={() => {}} />);
+  expect(screen.getByText(/照片是皇后鎮的冰吧內部/)).toBeTruthy();
+});
+
+test('the score says where it is from and when it was read', () => {
+  show('skyline');
+  expect(screen.getByText('4.6')).toBeTruthy();
+  expect(screen.getByText(/14,289 則/)).toBeTruthy();
+  expect(screen.getByText(/2026\/12\/23.*Wanderlog/)).toBeTruthy();
+});
+
+test('a place without a checked score shows none', () => {
+  show('hokitika-gorge');
+  expect(screen.queryByText(/Wanderlog/)).toBeNull();
 });

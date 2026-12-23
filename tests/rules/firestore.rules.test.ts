@@ -211,12 +211,20 @@ describe('relay diary', () => {
     await assertFails(take('u1', 60));
     await assertFails(setDoc(diary('u1'), { pen: { uid: 'u2', takenAt: serverTimestamp(), expiresAt: new Date(Date.now() + 60_000) } }));
   });
-  test('a part: 10–200 characters, in your own name, never edited afterwards', async () => {
+  test('a part: 2–1000 characters (long enough for 200 English words), in your own name, never edited afterwards', async () => {
     await joined('u1');
     await assertSucceeds(seg('u1'));
     await assertFails(updateDoc(doc(db('u1'), `trips/${TRIP}/diaries/d3/segments/u1-1`), { text: '偷偷改掉內容的一段話喔' }));
-    await assertFails(seg('u1', { text: '太短' }));
+    await assertFails(seg('u1', { text: '短' }));
+    await assertFails(seg('u1', { text: '字'.repeat(1001) }));
     await assertFails(seg('u1', { authorUid: 'u2' }));
+  });
+  test('a short mixed-language part, and a second turn by the same person', async () => {
+    await joined('u1');
+    await assertSucceeds(seg('u1', { text: 'paul 很棒' }));
+    await assertSucceeds(setDoc(doc(db('u1'), `trips/${TRIP}/diaries/d3/segments/u1-2`), {
+      text: 'a'.repeat(1000), authorUid: 'u1', authorName: 'Paul', createdAt: serverTimestamp(), writtenAtLocal: 'x', writtenOffline: false,
+    }));
   });
   test('outsiders can neither read nor write', async () => {
     await assertFails(seg('u9'));

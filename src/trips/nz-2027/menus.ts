@@ -297,15 +297,16 @@ export const menus: Record<Place['id'], Entry> = {
       ],
     },
   },
-  'food-chop-shop': {
-    summary: '箭鎮的早午餐店，菜色混了中東和日本口味。去賞楓那天中午吃。',
+  'food-provisions': {
+    summary: '箭鎮老礦工小屋改的咖啡館，院子裡秋葉正黃。去賞楓那天中午吃，廚房只到下午三點。（原本推薦的 The Chop Shop 已停業，換成這間。）',
     tags: ['早午餐'],
     menu: {
-      art: 'brunch', source: REVIEWS, checked: CHECKED, hours: '大約 8:00–15:00', booking: '不收訂位。有網站寫已停業，去之前先打 03 442 1116',
+      art: 'brunch', source: OFFICIAL, sourceUrl: 'https://provisionsofarrowtown.co.nz/provisions-menu', checked: CHECKED, hours: '每天 8:00–16:00，廚房到 15:00', booking: '03 442 0714',
       dishes: [
-        d('Turkish Eggs', '土耳其蛋', '最出名的一道，蒜味優格配辣油水波蛋'),
-        d('Ricotta Hotcakes', '瑞可達鬆餅', '想吃甜的就點這個，兩人分'),
-        d('Corn Fritters', '玉米煎餅', '鹹食裡最多人推薦的安全牌'),
+        d('Sticky Bun', '焦糖肉桂捲', '很多人專程為它跑一趟箭鎮，賣完就沒了，一到先點'),
+        d('Provisions Miners Burger', '礦工和牛堡', '官網主打的一道，和牛配煙燻切達和松露美乃滋', '$30'),
+        d('Brisket On Toast', '慢燉牛胸吐司', '配水波蛋和辣根奶油，想吃飽就點它', '$32'),
+        d('Buttermilk Waffle', '香蕉培根鬆餅', '味噌焦糖又甜又鹹，兩人分剛好', '$28'),
       ],
     },
   },

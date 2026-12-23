@@ -1,3 +1,4 @@
+import { clock12 } from '../../lib/dates';
 import { useState } from 'preact/hooks';
 import { Photo } from '../../components/Photo';
 import type { Trip } from '../../trips/types';
@@ -66,7 +67,7 @@ function DiarySection({ trip, now }: { trip: Trip; now: Date }) {
     <section class="section">
       <h2 class="section-title">接龍日記</h2>
       {open && (
-        <DiaryCard href={`#/diary/${open.day.id}`} title="今天的接龍日記" text={`一次一個人寫，只看得到最後 10 個字，${open.closeTime} 出刊`} />
+        <DiaryCard href={`#/diary/${open.day.id}`} title="今天的接龍日記" text={`想寫幾次都可以，今晚 ${clock12(open.closeTime)}可以看`} />
       )}
       {!started && (
         <>
