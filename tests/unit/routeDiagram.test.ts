@@ -1,4 +1,5 @@
-import { layoutRouteDiagram, placeLabels, routeView, shortLabel } from '../../src/features/route/routeDiagram';
+import { layoutRouteDiagram, mergeStops, placeLabels, roadBetween, roadLines, routeView, shortLabel } from '../../src/features/route/routeDiagram';
+import { nz2027 } from '../../src/trips/nz-2027';
 import type { Place } from '../../src/trips/types';
 
 const place = (id: string, lat: number, lng: number) => ({ id, name: id, nameEn: id, lat, lng }) as Place;
@@ -48,6 +49,41 @@ test('labels never sit on top of each other', () => {
 
 test('map names are towns: descriptions dropped, English names kept whole', () => {
   expect(shortLabel('霍基蒂卡小鎮與海灘')).toBe('霍基蒂卡');
-  expect(shortLabel('基督城國際機場')).toBe('基督城');
+  expect(shortLabel('基督城國際機場')).toBe('基督城機場');
   expect(shortLabel('Albert Town')).toBe('Albert Town');
+});
+
+test('every leg of every day has a real road to follow, starting and ending at its stops', () => {
+  for (const d of nz2027.days) {
+    d.routeStops.forEach((id, i, a) => {
+      if (!i) return;
+      const road = roadBetween(nz2027, nz2027.places[a[i - 1]], nz2027.places[id]);
+      expect(road.length, `${a[i - 1]} → ${id}`).toBeGreaterThan(4);
+      // The road runs the way the day is driven, whichever way it is stored.
+      const near = (p: [number, number], q: { lng: number; lat: number }) => Math.hypot(p[0] - q.lng, p[1] - q.lat) < 0.05;
+      expect(near(road[0], nz2027.places[a[i - 1]]), `${a[i - 1]} → ${id} start`).toBe(true);
+      expect(near(road[road.length - 1], nz2027.places[id]), `${a[i - 1]} → ${id} end`).toBe(true);
+    });
+  }
+});
+
+test('a name keeps off the road when another side is free', () => {
+  const n = { placeId: 'a', label: '瓦納卡', x: 100, y: 50 };
+  const road = Array.from({ length: 20 }, (_, i): [number, number] => [100 + i * 4, 50]);
+  expect(placeLabels([n], 300, 200, road)[0]!.x).toBeLessThan(100);
+});
+
+test('a leg with no stored road falls back to a straight line', () => {
+  const bare = { ...nz2027, roads: undefined };
+  expect(roadBetween(bare, nz2027.places.queenstown, nz2027.places.arrowtown)).toHaveLength(2);
+});
+
+test('a road driven there and back is drawn once', () => {
+  const p = nz2027.places;
+  expect(roadLines(nz2027, [p.queenstown, p.glenorchy, p.queenstown])).toHaveLength(1);
+});
+
+test('stops too close to tell apart share one dot; the day’s end wins the name', () => {
+  const at = (id: string, x: number) => ({ placeId: id, label: id, x, y: 50 });
+  expect(mergeStops([at('a', 10), at('b', 14), at('c', 60), at('d', 64)]).map((n) => n.placeId)).toEqual(['a', 'd']);
 });

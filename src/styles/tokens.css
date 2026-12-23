@@ -32,7 +32,15 @@
   --sc-hill-1: #94cba0;
   --sc-hill-2: #64ae82;
   --sc-tree: #3b8463;
-  --sc-road: #5d6f82;
+  --sc-road: #6b7d90;
+  --sc-road-near: #4c5d70;
+  --sc-peak-shade: #6f93b0;
+  --sc-mist: #f3ead8;
+  --sc-hill-1-lit: #b9deac;
+  --sc-hill-2-lit: #86c98f;
+  --sc-verge: #3f8a63;
+  --sc-dust: #e9dcc4;
+  --sc-bird: #48647c;
 
   --r-xs: 8px;
   --r-sm: 12px;
@@ -80,7 +88,15 @@
     --sc-hill-1: #2c5a5c;
     --sc-hill-2: #1f4849;
     --sc-tree: #173a40;
-    --sc-road: #1a2838;
+    --sc-road: #22334a;
+    --sc-road-near: #131f2e;
+    --sc-peak-shade: #2c3d6b;
+    --sc-mist: #41558a;
+    --sc-hill-1-lit: #3c7070;
+    --sc-hill-2-lit: #2b5c58;
+    --sc-verge: #10292e;
+    --sc-dust: #41558a;
+    --sc-bird: #0c1c38;
     --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-2: 0 8px 28px rgba(0, 0, 0, 0.5);
   }

@@ -32,10 +32,9 @@ test('emergency comes first, and only Singapore flights are listed', () => {
   expect(screen.queryByText(/桃園/)).toBeNull();
 });
 
-test('every night’s stay is here, with its private address once loaded', () => {
-  const stay = Object.values(nz2027.stays)[0];
-  render(<InfoView {...base} priv={{ status: 'ready', data: { stays: { [stay.id]: { address: '1 Test Road' } } } }} />);
-  expect(screen.getByText(/1 Test Road/)).toBeTruthy();
+test('stays are not here; they belong to the itinerary', () => {
+  render(<InfoView {...base} priv={{ status: 'missing' }} />);
+  expect(screen.queryByRole('heading', { name: '住宿' })).toBeNull();
 });
 
 test('switching trips lives here now', () => {

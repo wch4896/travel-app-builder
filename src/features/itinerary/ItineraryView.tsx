@@ -54,7 +54,7 @@ export function ItineraryView({ trip, dayId, statuses, stays }: Props) {
         onShowMap={() => setMapOpen(true)}
       />
       <Sheet open={mapOpen} title="全程路線" onClose={() => setMapOpen(false)}>
-        <RouteMap marks={townStops(trip)} basemap={trip.basemap} stops={tripStops(trip)} caption={`${trip.days.length} 天的完整路線`} />
+        <RouteMap trip={trip} marks={townStops(trip)} stops={tripStops(trip)} caption={`${trip.days.length} 天的完整路線`} />
         <button type="button" class="btn btn-secondary sheet-close" onClick={() => setMapOpen(false)}><Icon name="close" size={18} /> 關閉地圖</button>
       </Sheet>
     </div>

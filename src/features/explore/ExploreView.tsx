@@ -1,5 +1,4 @@
 import { useState } from 'preact/hooks';
-import type { ExploreKind } from '../../router';
 import { REGION_LABEL } from '../../trips/labels';
 import type { Place, RegionId, Trip } from '../../trips/types';
 import { Icon } from '../../components/Icon';
@@ -7,7 +6,7 @@ import { ItineraryHeader } from '../itinerary/ItineraryHeader';
 import { PlaceListItem, PlaceTile } from '../itinerary/PlaceCard';
 
 /** Places in the order the trip reaches them. */
-function inTripOrder(trip: Trip, kind: ExploreKind): Place[] {
+function inTripOrder(trip: Trip, kind: Kind): Place[] {
   const seen = new Set<string>();
   const out: Place[] = [];
   const add = (id?: string) => {
@@ -26,7 +25,9 @@ function inTripOrder(trip: Trip, kind: ExploreKind): Place[] {
   return out;
 }
 
-export function ExploreView({ trip, kind }: { trip: Trip; kind: ExploreKind }) {
+type Kind = 'spot' | 'food';
+
+export function ExploreView({ trip, kind }: { trip: Trip; kind: Kind }) {
   const [region, setRegion] = useState<RegionId | 'all'>('all');
   const [query, setQuery] = useState('');
   const list = inTripOrder(trip, kind);
@@ -35,7 +36,7 @@ export function ExploreView({ trip, kind }: { trip: Trip; kind: ExploreKind }) {
   const shown = list.filter(
     (p) =>
       (region === 'all' || p.region === region) &&
-      (!q || [p.name, p.nameEn, p.summary, ...(p.menu?.mustTry ?? [])].some((s) => s?.toLowerCase().includes(q))),
+      (!q || [p.name, p.nameEn, p.summary, ...(p.tags ?? []), ...(p.menu?.dishes.flatMap((d) => [d.name, d.zh]) ?? [])].some((s) => s?.toLowerCase().includes(q))),
   );
 
   return (

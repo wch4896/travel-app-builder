@@ -4,6 +4,7 @@ import { basemap } from './basemap';
 import { days } from './days';
 import { car, drivingRules, emergency, flights, members } from './info';
 import { places } from './places';
+import { roads } from './roads';
 import { stays } from './stays';
 
 export const nz2027: Trip = {
@@ -24,6 +25,7 @@ export const nz2027: Trip = {
   car,
   drivingRules,
   basemap,
+  roads,
   emergency,
   diarySeries: '南島接龍記',
 };

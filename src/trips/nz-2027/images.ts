@@ -2,51 +2,6 @@ import type { PlaceImage } from '../types';
 
 // Openly licensed photos from Wikimedia Commons, resized to 800px WebP (public/places/).
 export const images: Record<string, PlaceImage[]> = {
-  "food-chop-shop": [
-    {
-      "src": "/places/food-chop-shop.webp",
-      "author": "Biser Todorov",
-      "license": "CC BY 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_poached_eggs_on_bread.jpg",
-      "illustrative": true
-    }
-  ],
-  "food-big-fig": [
-    {
-      "src": "/places/food-big-fig.webp",
-      "author": "Kent Wang from Barcelona, Spain",
-      "license": "CC BY-SA 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andorra_(42695280575).jpg",
-      "illustrative": true
-    }
-  ],
-  "food-betsey-jane": [
-    {
-      "src": "/places/food-betsey-jane.webp",
-      "author": "Kgbo",
-      "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lamb_shank_at_the_Southern_Hotel,_Toowoomba,_Queensland_2024,_01.jpg",
-      "illustrative": true
-    }
-  ],
-  "food-fat-duck": [
-    {
-      "src": "/places/food-fat-duck.webp",
-      "author": "Peachyeung316",
-      "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lamb_Shank_with_Purple_vegetables_and_Potato.jpg",
-      "illustrative": true
-    }
-  ],
-  "food-shawtys": [
-    {
-      "src": "/places/food-shawtys.webp",
-      "author": "Ralph Daily",
-      "license": "CC BY 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:00_French_Toast.jpg",
-      "illustrative": true
-    }
-  ],
   "food-hermitage-resto": [
     {
       "src": "/places/food-hermitage-resto.webp",
@@ -55,94 +10,13 @@ export const images: Record<string, PlaceImage[]> = {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:00_1700_Aoraki_Mount_Cook,The_Hermitage_-_Mount-Cook-Nationalpark.jpg"
     }
   ],
-  "food-botswana": [
-    {
-      "src": "/places/food-botswana.webp",
-      "author": "pelican from Tokyo, Japan",
-      "license": "CC BY-SA 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beef_steak_(30715255916).jpg",
-      "illustrative": true
-    }
-  ],
-  "food-eriks-fish": [
-    {
-      "src": "/places/food-eriks-fish.webp",
-      "author": "Tim Reckmann from Hamm, Deutschland",
-      "license": "CC BY 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fish_and_Chips_(27926684872).jpg",
-      "illustrative": true
-    }
-  ],
-  "food-flame-grill": [
-    {
-      "src": "/places/food-flame-grill.webp",
-      "author": "N509FZ",
-      "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BBQ_pork_half_ribs_at_New_Yorker_Steak_and_Salad,_Beijing_Xitieying_(20210920190149).jpg",
-      "illustrative": true
-    }
-  ],
-  "food-paradiso-pizza": [
-    {
-      "src": "/places/food-paradiso-pizza.webp",
-      "author": "Missvain",
-      "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%27Oro_di_Napoli_-_January_2025_-_Sarah_Stierch_17.jpg",
-      "illustrative": true
-    }
-  ],
-  "food-miles-better": [
-    {
-      "src": "/places/food-miles-better.webp",
-      "author": "Grendelkhan",
-      "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meat_pie_and_mashed_potatoes_at_a_pub_in_Dublin.jpg",
-      "illustrative": true
-    }
-  ],
-  "food-snake-bite": [
-    {
-      "src": "/places/food-snake-bite.webp",
-      "author": "Scottb211 from Gaylord, Michigan, U.S.A.",
-      "license": "CC BY 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Book_of_Beer_(34037679593).jpg",
-      "illustrative": true
-    }
-  ],
-  "food-black-peak": [
-    {
-      "src": "/places/food-black-peak.webp",
-      "author": "AlphaLemur",
-      "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ice_cream_in_cones.jpg",
-      "illustrative": true
-    }
-  ],
-  "food-pembroke": [
-    {
-      "src": "/places/food-pembroke.webp",
-      "author": "Georges Seguin (Okki)",
-      "license": "CC BY-SA 3.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mille-feuille_20100916.jpg",
-      "illustrative": true
-    }
-  ],
-  "food-hokitika-sandwich": [
-    {
-      "src": "/places/food-hokitika-sandwich.webp",
-      "author": "Logan Frick",
-      "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pastrami_Reuben_from_Brent%27s_Deli.jpg",
-      "illustrative": true
-    }
-  ],
   "ice-bar": [
     {
       "src": "/places/ice-bar.webp",
       "author": "Michelle Maria",
       "license": "CC BY 3.0",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Ice_Bar_Queenstown,_New_Zealand_-_panoramio.jpg",
-      "illustrative": true
+      "shows": "皇后鎮的冰吧內部"
     }
   ],
   "snap-rentals": [
@@ -227,14 +101,6 @@ export const images: Record<string, PlaceImage[]> = {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hokitika_Beach_Sign_(Flickr)_07.jpg"
     }
   ],
-  "glowworm-dell": [
-    {
-      "src": "/places/glowworm-dell.webp",
-      "author": "Donnie Ray Jones",
-      "license": "CC BY 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Green_Glow_Caves_in_New_Zealand_(6563152219).jpg"
-    }
-  ],
   "hokitika-gorge": [
     {
       "src": "/places/hokitika-gorge.webp",
@@ -278,9 +144,9 @@ export const images: Record<string, PlaceImage[]> = {
   "wildlife-centre": [
     {
       "src": "/places/wildlife-centre.webp",
-      "author": "Department of Conservation Te Papa Atawhai",
-      "license": "CC BY 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rescuer-and-rowi-kiwi-aroha-1920.jpg"
+      "author": "Pseudopanax at English Wikipedia",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rowi_chick_(Okarito_Kiwi)_in_rearing_facility_at_West_Coast_Wildlife_Centre.jpg"
     }
   ],
   "haast-pass": [
@@ -358,9 +224,9 @@ export const images: Record<string, PlaceImage[]> = {
   "wanaka-lakefront": [
     {
       "src": "/places/wanaka-lakefront.webp",
-      "author": "Yvanyblog",
+      "author": "Sgroey",
       "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wanaka_Skate_Park.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roys_Bay_(luuk_sa_New_Zealand).jpg"
     }
   ],
   "te-anau": [
@@ -382,9 +248,9 @@ export const images: Record<string, PlaceImage[]> = {
   "teanau-lakeside": [
     {
       "src": "/places/teanau-lakeside.webp",
-      "author": "Nyttend",
-      "license": "Public domain",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_from_Lakefront_Lodge_over_lake.jpg"
+      "author": "rheins",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cabbage_Trees_and_Lake_Te_Anau_-_2013.04_-_panoramio.jpg"
     }
   ],
   "queenstown": [
@@ -430,9 +296,9 @@ export const images: Record<string, PlaceImage[]> = {
   "skyline": [
     {
       "src": "/places/skyline.webp",
-      "author": "Vincent60030",
+      "author": "Skyline Enterprises NZ",
       "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Queenstown_view_Skyline_Gondola_Deck.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skyline_Queenstown_Gondola.jpg"
     }
   ],
   "arrowtown": [
@@ -454,9 +320,10 @@ export const images: Record<string, PlaceImage[]> = {
   "onsen": [
     {
       "src": "/places/onsen.webp",
-      "author": "Bernard Spragg. NZ",
-      "license": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Shotover_River._Otago_NZ.jpg"
+      "author": "Patrick Herrera",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morning_from_Nugget_Point,_looking_back_towards_Arthurs_Point_(and_Queenstown)_-_panoramio.jpg",
+      "shows": "溫泉所在的 Arthurs Point 山谷"
     }
   ],
   "cromwell": [
@@ -494,9 +361,9 @@ export const images: Record<string, PlaceImage[]> = {
   "hermitage": [
     {
       "src": "/places/hermitage.webp",
-      "author": "Michal Klajban",
+      "author": "W. Bulach",
       "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mount_Cook_Village,_Aoraki_-_Mount_Cook_National_Park,_New_Zealand.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:00_1708_Mount_Cook_Village_-_Aoraki_Mount_Cook_National_Park_(NZ).jpg"
     }
   ],
   "glacier-explorers": [
@@ -558,9 +425,10 @@ export const images: Record<string, PlaceImage[]> = {
   "tekapo-springs": [
     {
       "src": "/places/tekapo-springs.webp",
-      "author": "Krzysztof Golik",
+      "author": "David Palmer",
       "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lake_Tekapo_01.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lake_Tekapo_-_stillwater.jpg",
+      "shows": "溫泉旁的特卡波湖"
     }
   ],
   "fairlie": [
@@ -613,68 +481,140 @@ export const images: Record<string, PlaceImage[]> = {
   ],
   "skydive-wanaka": [
     {
-      "src": "/places/nzone.webp",
-      "author": "Rob Chandler",
-      "license": "CC BY-SA 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rob_skydiving_near_Queenstown_NZ_8900.jpg"
+      "src": "/places/skydive-wanaka.webp",
+      "author": "Bernard Spragg. NZ from Christchurch, New Zealand",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kiwi_Blue_Parachute_Display_Team_(14091042521).jpg",
+      "shows": "瓦納卡機場上空的跳傘表演"
     }
   ],
   "fj-valley-walk": [
     {
-      "src": "/places/franz-josef.webp",
-      "author": "Krzysztof Golik",
+      "src": "/places/fj-valley-walk.webp",
+      "author": "Vaido Otsar",
       "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Franz_Josef_Glacier_14.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Franz_Josef_glacier_2012.jpg"
     }
   ],
   "glacier-hot-pools": [
     {
-      "src": "/places/franz-josef.webp",
-      "author": "Krzysztof Golik",
-      "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Franz_Josef_Glacier_14.jpg"
+      "src": "/places/glacier-hot-pools.webp",
+      "author": "Pseudopanax at English Wikipedia",
+      "license": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Main_street_of_Franz_Josef_in_the_morning_with_snow-covered_Baird_Range_and_Fritz_Range_in_the_background.jpg",
+      "shows": "溫泉所在的小鎮街景"
     }
   ],
   "teanau-glowworm": [
-    {"src": "/places/teanau-glowworm.webp", "author": "larrywkoester", "license": "CC BY 2.0", "sourceUrl": "https://www.flickr.com/photos/126110866@N08/48571937877"}
+    {
+      "src": "/places/teanau-glowworm.webp",
+      "author": "larrywkoester",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://www.flickr.com/photos/126110866@N08/48571937877"
+    }
   ],
   "food-fat-pipi": [
-    {"src": "/places/food-fat-pipi.webp", "author": "kewl", "license": "CC BY 2.0", "sourceUrl": "https://www.flickr.com/photos/58411470@N00/8539077820"}
+    {
+      "src": "/places/food-fat-pipi.webp",
+      "author": "kewl",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://www.flickr.com/photos/58411470@N00/8539077820"
+    }
   ],
   "food-pedros-lamb": [
-    {"src": "/places/food-pedros-lamb.webp", "author": "poly.kiss", "license": "CC BY 2.0", "sourceUrl": "https://www.flickr.com/photos/127355898@N06/25357731094"}
+    {
+      "src": "/places/food-pedros-lamb.webp",
+      "author": "poly.kiss",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://www.flickr.com/photos/127355898@N06/25357731094"
+    }
   ],
   "food-kai-whakapai": [
-    {"src": "/places/food-kai-whakapai.webp", "author": "helleau", "license": "CC BY-NC 2.0", "sourceUrl": "https://www.flickr.com/photos/9488306@N03/11198871365"}
+    {
+      "src": "/places/food-kai-whakapai.webp",
+      "author": "helleau",
+      "license": "CC BY-NC 2.0",
+      "sourceUrl": "https://www.flickr.com/photos/9488306@N03/11198871365"
+    }
   ],
   "food-fergbaker": [
-    {"src": "/places/food-fergbaker.webp", "author": "christopher.berry", "license": "CC BY-NC-SA 2.0", "sourceUrl": "https://www.flickr.com/photos/34994084@N00/15549459969"}
+    {
+      "src": "/places/food-fergbaker.webp",
+      "author": "christopher.berry",
+      "license": "CC BY-NC-SA 2.0",
+      "sourceUrl": "https://www.flickr.com/photos/34994084@N00/15549459969"
+    }
   ],
   "food-bespoke-kitchen": [
-    {"src": "/places/food-bespoke-kitchen.webp", "author": "Bex.Walton", "license": "CC BY 2.0", "sourceUrl": "https://www.flickr.com/photos/7831824@N04/38548038831"}
+    {
+      "src": "/places/food-bespoke-kitchen.webp",
+      "author": "Bex.Walton",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://www.flickr.com/photos/7831824@N04/38548038831"
+    }
   ],
   "food-patagonia": [
-    {"src": "/places/food-patagonia.webp", "author": "irwandy", "license": "CC BY 2.0", "sourceUrl": "https://www.flickr.com/photos/15468843@N00/22071427649"}
+    {
+      "src": "/places/food-patagonia.webp",
+      "author": "irwandy",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://www.flickr.com/photos/15468843@N00/22071427649"
+    }
   ],
   "food-kohan": [
-    {"src": "/places/food-kohan.webp", "author": "vfowler", "license": "CC BY-NC-SA 2.0", "sourceUrl": "https://www.flickr.com/photos/39916636@N00/13732566873"}
+    {
+      "src": "/places/food-kohan.webp",
+      "author": "vfowler",
+      "license": "CC BY-NC-SA 2.0",
+      "sourceUrl": "https://www.flickr.com/photos/39916636@N00/13732566873"
+    }
   ],
   "food-astro-cafe": [
-    {"src": "/places/food-astro-cafe.webp", "author": "chee.hong", "license": "CC BY 2.0", "sourceUrl": "https://www.flickr.com/photos/40135642@N00/7020110347"}
+    {
+      "src": "/places/food-astro-cafe.webp",
+      "author": "chee.hong",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://www.flickr.com/photos/40135642@N00/7020110347"
+    }
   ],
   "food-old-mountaineers": [
-    {"src": "/places/food-old-mountaineers.webp", "author": "othree", "license": "CC BY 2.0", "sourceUrl": "https://www.flickr.com/photos/12452841@N00/25442333298"}
+    {
+      "src": "/places/food-old-mountaineers.webp",
+      "author": "othree",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://www.flickr.com/photos/12452841@N00/25442333298"
+    }
   ],
   "food-mrs-ferg": [
-    {"src": "/places/food-mrs-ferg.webp", "author": "RobiNZ", "license": "CC BY-NC 2.0", "sourceUrl": "https://www.flickr.com/photos/48816143@N00/51884843546"}
+    {
+      "src": "/places/food-mrs-ferg.webp",
+      "author": "RobiNZ",
+      "license": "CC BY-NC 2.0",
+      "sourceUrl": "https://www.flickr.com/photos/48816143@N00/51884843546"
+    }
   ],
   "food-high-country-salmon": [
-    {"src": "/places/food-high-country-salmon.webp", "author": "unspeakableoutrage", "license": "CC BY-NC-SA 2.0", "sourceUrl": "https://www.flickr.com/photos/50826444@N07/6165898830"}
+    {
+      "src": "/places/food-high-country-salmon.webp",
+      "author": "unspeakableoutrage",
+      "license": "CC BY-NC-SA 2.0",
+      "sourceUrl": "https://www.flickr.com/photos/50826444@N07/6165898830"
+    }
   ],
   "food-federal-diner": [
-    {"src": "/places/food-federal-diner.webp", "author": "LuxTonnerre", "license": "CC BY-NC 2.0", "sourceUrl": "https://www.flickr.com/photos/86265563@N00/49975331312"}
+    {
+      "src": "/places/food-federal-diner.webp",
+      "author": "LuxTonnerre",
+      "license": "CC BY-NC 2.0",
+      "sourceUrl": "https://www.flickr.com/photos/86265563@N00/49975331312"
+    }
   ],
   "food-francescas": [
-    {"src": "/places/food-francescas.webp", "author": "Brett, The Wine Maestro", "license": "CC BY-NC 2.0", "sourceUrl": "https://www.flickr.com/photos/25673040@N02/16266060059"}
+    {
+      "src": "/places/food-francescas.webp",
+      "author": "Brett, The Wine Maestro",
+      "license": "CC BY-NC 2.0",
+      "sourceUrl": "https://www.flickr.com/photos/25673040@N02/16266060059"
+    }
   ]
 };

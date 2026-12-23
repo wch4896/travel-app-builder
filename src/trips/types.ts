@@ -11,12 +11,29 @@ export type Period = '上午' | '下午' | '晚上';
 
 export interface Member { id: MemberId; name: string; emoji: string; color: string }
 
-export interface PlaceImage { src: string; author: string; license: string; sourceUrl: string; /** Shows the kind of thing, not this very place. */ illustrative?: true }
+export interface PlaceImage { src: string; author: string; license: string; sourceUrl: string; /** Shows the kind of thing, not this very place. */ illustrative?: true; /** What it shows, when that is the surroundings and not the place itself. */ shows?: string }
 
 /** Outlines to draw routes on without any network: rings of lng, lat, lng, lat… */
 export interface Basemap { credit: string; land: number[][]; lakes: number[][] }
 
-export interface Menu { mustTry: string[]; priceRange?: string; menuUrl?: string; hoursNote?: string }
+/** What a restaurant's drawing shows when there is no photo of the place itself. */
+export type FoodArt = 'burger' | 'pie' | 'pizza' | 'sandwich' | 'cafe' | 'brunch' | 'bakery' | 'icecream' | 'fish' | 'meat' | 'steak' | 'bowl' | 'beer' | 'market';
+
+export interface Dish { /** As printed on the menu, to point at when ordering. */ name: string; zh: string; why: string; price?: string }
+
+export interface Menu {
+  dishes: Dish[];
+  art: FoodArt;
+  /** What the picks rest on, in words the reader can judge. */
+  source: string;
+  sourceUrl?: string;
+  /** Date the dishes, prices and hours were looked up. */
+  checked: string;
+  hours?: string;
+  booking?: string;
+  /** Weekdays it is shut, 0 = Sunday. */
+  closedOn?: number[];
+}
 
 export interface Place {
   id: PlaceId;
@@ -35,6 +52,8 @@ export interface Place {
   funFact?: string;
   longIntro?: string;
   images?: PlaceImage[];
+  /** Stands in for a sight nobody has published an open photo of. */
+  drawing?: 'glowworm';
   menu?: Menu;
   weatherUrl?: string;
 }
@@ -146,6 +165,8 @@ export interface Trip {
   car: CarRental;
   drivingRules: string[];
   basemap?: Basemap;
+  /** Roads between stops, keyed by the two place ids in alphabetical order: lng, lat, lng, lat… from the first to the second. */
+  roads?: Record<string, number[]>;
   emergency: EmergencyContact[];
   /** Name of the book series the daily diaries make up. */
   diarySeries?: string;

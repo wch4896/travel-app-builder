@@ -14,6 +14,7 @@ import { TodayView } from './features/today/TodayView';
 import { useRates } from './features/split/fx';
 import { SplitView } from './features/split/SplitView';
 import { saveExpense, setExpenseDeleted, useExpenses } from './features/split/useExpenses';
+import { StaysView } from './features/stays/StaysView';
 import { useStamps } from './features/stamps/useStamps';
 import { DiaryScreen } from './features/diary/DiaryScreen';
 import { UsView } from './features/us/UsView';
@@ -74,7 +75,7 @@ function TripApp({ session, store, route, onSwitch, onAdd }: TripAppProps) {
       view = <ItineraryView trip={trip} dayId={page.dayId} statuses={statuses} stays={stays} />;
       break;
     case 'explore':
-      view = <ExploreView trip={trip} key={page.kind} kind={page.kind} />;
+      view = page.kind === 'stay' ? <StaysView trip={trip} stays={stays} /> : <ExploreView trip={trip} key={page.kind} kind={page.kind} />;
       break;
     case 'split':
       view = (

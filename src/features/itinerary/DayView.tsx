@@ -1,6 +1,6 @@
 import { Icon } from '../../components/Icon';
 import { md, weekday } from '../../lib/dates';
-import { tripStops } from '../../trips/labels';
+import { dayFood } from '../../trips/labels';
 import type { ActivityId, Day, Trip } from '../../trips/types';
 import type { ActivityStatusDoc } from '../activity/resolveActivity';
 import { RouteDiagram } from '../route/RouteDiagram';
@@ -22,7 +22,7 @@ export function DayView({ trip, day, statuses, address, onShowMap }: Props) {
     return activity?.slots.find((s) => s.id === i.slotId)?.alternative ?? activity?.alternative;
   }).filter(Boolean))];
   const backups = day.backups.map((id) => trip.places[id]).filter(Boolean);
-  const food = day.food.map((id) => trip.places[id]).filter(Boolean);
+  const food = dayFood(trip, day);
   return (
     <article class="day-view">
       <header class="day-head">
@@ -41,8 +41,7 @@ export function DayView({ trip, day, statuses, address, onShowMap }: Props) {
 
       <RouteDiagram
         stops={day.routeStops.map((id) => trip.places[id]).filter(Boolean)}
-        basemap={trip.basemap}
-        trip={tripStops(trip)}
+        trip={trip}
         caption={onShowMap && <button type="button" class="text-link" onClick={onShowMap}>看全程地圖</button>}
       />
 
@@ -65,7 +64,7 @@ export function DayView({ trip, day, statuses, address, onShowMap }: Props) {
       {food.length > 0 && (
         <section class="section">
           <h3 class="section-title">今天吃什麼</h3>
-          <Carousel label="美食">{food.map((p) => <PlaceTile key={p.id} place={p} />)}</Carousel>
+          <Carousel label="美食">{food.map((p) => <PlaceTile key={p.id} place={p} date={day.date} />)}</Carousel>
         </section>
       )}
 
