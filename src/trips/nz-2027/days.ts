@@ -13,7 +13,7 @@ export const days: Day[] = [
     note: 'Good Friday 耶穌受難日，部分商店休息。抵達首日以休息為主。',
     items: [
       { time: '15:25', label: '抵達基督城機場、通關檢疫', placeId: 'chc-airport' },
-      { time: '16:00', label: 'Go Rentals 取車', placeId: 'go-rentals', note: '租約 17:00 起，可詢問能否提早取車' },
+      { time: '16:00', label: 'Snap Rentals 取車', placeId: 'snap-rentals', note: '到國內線 2 號門外搭免費接駁。門市 17:30 關，班機延誤要先打電話' },
       { time: '16:45', label: '基督城超市採買', placeId: 'chc-supermarket', tentative: true },
       { period: '下午', label: '經亞瑟通道前往霍基蒂卡，沿路看夕陽', placeId: 'arthurs-pass' },
       { period: '晚上', label: '抵達霍基蒂卡民宿', placeId: 'hokitika' },
@@ -219,7 +219,7 @@ export const days: Day[] = [
     items: [
       { time: '08:30', label: '出發前往基督城（約 3 小時）', placeId: 'fairlie' },
       { time: '11:30', label: '抵達基督城，市區最後採買與下午茶', placeId: 'chc-city' },
-      { time: '16:30', label: '機場還車', placeId: 'go-rentals' },
+      { time: '16:30', label: '還車，搭接駁回航廈', placeId: 'snap-rentals', note: '先在 Harewood Rd 路口的 BP 加滿油，門市 17:30 關' },
       { time: '18:00', label: '機場報到', placeId: 'chc-airport' },
       { time: '20:10', label: '搭機返回亞洲', placeId: 'chc-airport' },
     ],

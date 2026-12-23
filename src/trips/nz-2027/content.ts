@@ -9,12 +9,8 @@ export const placeContent: Record<string, Pick<Place, 'summary' | 'rating' | 'ta
       "count": "5,800+"
     }
   },
-  "go-rentals": {
-    "summary": "領取 Kia Carnival Hybrid 8人座油電休旅。檢查外觀擦痕、胎壓，確認包含零自負額全險 (Zero Excess)。",
-    "rating": {
-      "score": 4.8,
-      "count": "1,920+"
-    }
+  "snap-rentals": {
+    "summary": "領取 Mitsubishi Delica。門市不在航廈內：入境後走到國內線航廈 2 號門外，上官網叫免費接駁車，車程約 5 分鐘。門市每天 08:00–17:30，取車時付尾款，並拍下外觀刮痕。"
   },
   "chc-supermarket": {
     "summary": "採買建議：先買齊整箱紐西蘭鮮奶、大瓶飲用水、新鮮水果、洋芋片、車上零食與防蚊液！",
