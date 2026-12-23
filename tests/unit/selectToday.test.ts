@@ -57,3 +57,9 @@ test('D11 has no stay', () => {
 test('after the trip', () => {
   expect(selectToday(nz2027, new Date('2027-04-06T00:00:00Z'), {})).toEqual({ phase: 'after' });
 });
+
+test('a backup slot that nobody switched to is not the next stop', () => {
+  const m = during(selectToday(nz2027, new Date('2027-03-28T09:00:00+13:00'), {}));
+  expect(m.items.find((i) => i.slotState === 'standby')).toBeTruthy();
+  expect(m.nextItem?.slotState).not.toBe('standby');
+});

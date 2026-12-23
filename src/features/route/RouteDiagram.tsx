@@ -15,16 +15,16 @@ export function RouteDiagram({ stops, caption }: Props) {
   return (
     <figure class="route-diagram">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`路線：${nodes.map((n) => n.label).join(' → ')}`}>
-        <path d={path} fill="none" stroke="var(--color-navy)" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" />
+        <path d={path} fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round" />
         {nodes.map((n, i) => {
           const end = i === 0 || i === last;
           const right = n.x < W * 0.6;
           const short = n.label.split(/[ （(]/)[0];
           return (
             <g key={`${n.placeId}-${i}`}>
-              <circle cx={n.x} cy={n.y} r={end ? 7 : 5} fill={i === last ? 'var(--color-orange)' : end ? 'var(--color-navy)' : 'var(--bg-card)'} stroke="var(--color-navy)" stroke-width="2" />
-              <text x={n.x + (right ? 10 : -10)} y={n.y + 4} text-anchor={right ? 'start' : 'end'} font-size="12" fill="var(--text-main)" paint-order="stroke" stroke="var(--bg-page)" stroke-width="3">
-                {i === 0 ? '🚩 ' : ''}{short}
+              <circle cx={n.x} cy={n.y} r={end ? 7 : 5} fill={i === last ? 'var(--orange)' : end ? 'var(--ink)' : 'var(--surface)'} stroke="var(--ink)" stroke-width="2" />
+              <text x={n.x + (right ? 10 : -10)} y={n.y + 4} text-anchor={right ? 'start' : 'end'} font-size="12" fill="var(--ink)" paint-order="stroke" stroke="var(--surface)" stroke-width="3">
+                {short}
               </text>
             </g>
           );

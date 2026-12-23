@@ -36,3 +36,12 @@ test('nothing recorded yet: an invitation to add the first one', () => {
   fireEvent.click(screen.getByRole('button', { name: /記一筆/ }));
   expect(screen.getByLabelText('金額')).toBeTruthy();
 });
+
+test('opened from a shortcut, the form is ready at once', () => {
+  const onAdded = vi.fn();
+  render(<SplitView {...props} expenses={[]} adding onAdded={onAdded} />);
+  expect(screen.getByRole('dialog', { name: '記一筆' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: '取消' }));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(onAdded).toHaveBeenCalled();
+});

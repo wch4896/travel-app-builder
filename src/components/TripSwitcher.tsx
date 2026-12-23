@@ -7,7 +7,7 @@ type Props = { store: SessionStore; onSwitch(tripId: string): void; onAdd(): voi
 
 const range = (a: string, b: string) => `${a.slice(5).replace('-', '/')}–${b.slice(5).replace('-', '/')}`;
 
-/** Header control: shows the trip on screen; opens a list of joined trips plus "join another". */
+/** Row in the information tab: shows the trip on screen; opens a list of joined trips plus "join another". */
 export function TripSwitcher({ store, onSwitch, onAdd }: Props) {
   const [open, setOpen] = useState(false);
   const current = store.current ? tripEntry(store.current) : undefined;

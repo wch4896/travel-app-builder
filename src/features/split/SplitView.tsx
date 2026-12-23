@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { Icon } from '../../components/Icon';
 import { Sheet } from '../../components/Sheet';
 import type { Trip } from '../../trips/types';
@@ -17,6 +17,9 @@ type Props = {
   onSave(draft: ExpenseDraft, id?: string): void;
   onDelete(id: string): void;
   onRestore(id: string): void;
+  /** Opened from a "log an expense" shortcut: show the form at once. */
+  adding?: boolean;
+  onAdded?(): void;
 };
 
 function dayLabel(d: Date, timeZone: string) {
@@ -24,8 +27,15 @@ function dayLabel(d: Date, timeZone: string) {
 }
 
 /** Shared expenses: where I stand, who pays whom to settle, and every entry. All totals in TWD. */
-export function SplitView({ trip, me, expenses, rates, onSave, onDelete, onRestore }: Props) {
-  const [editing, setEditing] = useState<ExpenseRecord | 'new' | null>(null);
+export function SplitView({ trip, me, expenses, rates, onSave, onDelete, onRestore, adding, onAdded }: Props) {
+  const [editing, setEditing] = useState<ExpenseRecord | 'new' | null>(adding ? 'new' : null);
+  useEffect(() => {
+    if (adding) setEditing('new');
+  }, [adding]);
+  const close = () => {
+    setEditing(null);
+    if (adding) onAdded?.();
+  };
   const [showDeleted, setShowDeleted] = useState(false);
   const name = (id: string) => trip.members.find((m) => m.id === id)?.name ?? id;
   const live = expenses.filter((e) => !e.deleted);
@@ -49,7 +59,7 @@ export function SplitView({ trip, me, expenses, rates, onSave, onDelete, onResto
 
       <section class="balance-card">
         <p class="balance-label">{mine > 0 ? '你可以收回' : mine < 0 ? '你要付' : '你目前'}</p>
-        <p class="balance-amount">{mine === 0 ? '打平' : twd(mine)}</p>
+        <p class={`balance-amount${mine > 0 ? ' is-credit' : ''}`}>{mine === 0 ? '打平' : twd(mine)}</p>
         <p class="balance-meta">
           全部花費 {twd(total)}，共 {live.length} 筆
         </p>
@@ -121,24 +131,24 @@ export function SplitView({ trip, me, expenses, rates, onSave, onDelete, onResto
         <Icon name="plus" size={20} /> 記一筆
       </button>
 
-      <Sheet open={editing !== null} title={editing === 'new' ? '記一筆' : '修改這筆'} onClose={() => setEditing(null)}>
+      <Sheet open={editing !== null} title={editing === 'new' ? '記一筆' : '修改這筆'} onClose={close}>
         {editing !== null && (
           <ExpenseForm
             trip={trip}
             me={me}
             rates={rates}
             initial={editing === 'new' ? undefined : editing}
-            onCancel={() => setEditing(null)}
+            onCancel={close}
             onSave={(draft) => {
               onSave(draft, editing === 'new' ? undefined : editing.id);
-              setEditing(null);
+              close();
             }}
             onDelete={
               editing === 'new'
                 ? undefined
                 : () => {
                     onDelete(editing.id);
-                    setEditing(null);
+                    close();
                   }
             }
           />

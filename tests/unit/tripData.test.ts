@@ -66,8 +66,12 @@ test('every member is on exactly one flight group', () => {
   for (const m of nz2027.members) {
     expect(nz2027.flights.filter((g) => g.memberIds.includes(m.id)).map((g) => g.id), m.id).toHaveLength(1);
   }
-  expect(nz2027.flights.find((g) => g.memberIds.includes('paul'))?.id).toBe('sin');
-  expect(nz2027.flights.find((g) => g.memberIds.includes('misky'))?.id).toBe('tpe');
+});
+
+test('flights cover only the legs from Singapore and back', () => {
+  const legs = nz2027.flights.flatMap((g) => [...g.outbound, ...g.inbound]);
+  expect(legs.map((l) => l.flightNo)).toEqual(['NZ063', 'NZ574', 'NZ282']);
+  expect(JSON.stringify(nz2027.flights)).not.toMatch(/TPE|桃園|待補/);
 });
 
 describe('nz-2027 content carried over from the original page', () => {

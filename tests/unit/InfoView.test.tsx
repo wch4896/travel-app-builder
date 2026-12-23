@@ -1,36 +1,44 @@
 import { render, screen } from '@testing-library/preact';
-import type { PrivateState } from '../../src/features/info/usePrivateDetails';
+import type { ComponentProps } from 'preact';
+import { InfoView } from '../../src/features/info/InfoView';
 import { nz2027 } from '../../src/trips/nz-2027';
 
-let state: PrivateState = { status: 'loading' };
-vi.mock('../../src/features/info/usePrivateDetails', () => ({ usePrivateDetails: () => state }));
-const { InfoView } = await import('../../src/features/info/InfoView');
-
 const session = { tripId: 'nz-2027', name: 'Paul', uid: 'u1' };
+const base: Omit<ComponentProps<typeof InfoView>, 'priv'> = {
+  trip: nz2027, session, store: { sessions: [session], current: 'nz-2027' }, onSwitch: () => {}, onAdd: () => {},
+};
 
 test('missing private details still shows public flight times', () => {
-  state = { status: 'error' };
-  render(<InfoView trip={nz2027} session={session} />);
+  render(<InfoView {...base} priv={{ status: 'error' }} />);
   expect(screen.getByText('訂位資料讀取失敗')).toBeTruthy();
   expect(screen.getAllByText(/NZ063/).length).toBeGreaterThan(0);
 });
 
 test('a loaded booking reference can be copied', () => {
-  state = { status: 'ready', data: { flightPnr: { sin: 'ABC123' } } };
-  render(<InfoView trip={nz2027} session={session} />);
+  render(<InfoView {...base} priv={{ status: 'ready', data: { flightPnr: { sin: 'ABC123' } } }} />);
   expect(screen.getByText('ABC123')).toBeTruthy();
   expect(screen.getAllByRole('button', { name: /複製/ }).length).toBeGreaterThan(0);
 });
 
 test('emergency numbers are tappable', () => {
-  state = { status: 'missing' };
-  render(<InfoView trip={nz2027} session={session} />);
+  render(<InfoView {...base} priv={{ status: 'missing' }} />);
   expect(screen.getByRole('link', { name: /111/ }).getAttribute('href')).toBe('tel:111');
 });
 
-test('the flight group matching your typed name comes first', () => {
-  state = { status: 'missing' };
-  render(<InfoView trip={nz2027} session={{ ...session, name: 'misky ' }} />);
-  const tag = screen.getByText('你的航班');
-  expect(tag.closest('.flight-label')?.textContent).toContain('台灣出發');
+test('emergency comes first, and only Singapore flights are listed', () => {
+  render(<InfoView {...base} priv={{ status: 'missing' }} />);
+  expect(screen.getAllByRole('heading', { level: 2 })[0].textContent).toContain('緊急');
+  expect(screen.getByText('NZ574')).toBeTruthy();
+  expect(screen.queryByText(/桃園/)).toBeNull();
+});
+
+test('every night’s stay is here, with its private address once loaded', () => {
+  const stay = Object.values(nz2027.stays)[0];
+  render(<InfoView {...base} priv={{ status: 'ready', data: { stays: { [stay.id]: { address: '1 Test Road' } } } }} />);
+  expect(screen.getByText(/1 Test Road/)).toBeTruthy();
+});
+
+test('switching trips lives here now', () => {
+  render(<InfoView {...base} priv={{ status: 'missing' }} />);
+  expect(screen.getByRole('button', { name: /切換旅程/ })).toBeTruthy();
 });

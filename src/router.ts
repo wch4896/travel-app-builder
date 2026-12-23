@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { DayId, PlaceId } from './trips/types';
 
-export type ExploreKind = 'spot' | 'food' | 'stay';
-const KINDS: ExploreKind[] = ['spot', 'food', 'stay'];
+export type ExploreKind = 'spot' | 'food';
+const KINDS: ExploreKind[] = ['spot', 'food'];
 
 export type Route =
   | { tab: 'today' }
   | { tab: 'itinerary'; dayId?: DayId }
   | { tab: 'explore'; kind: ExploreKind }
   | { tab: 'us' }
-  | { tab: 'split' }
+  | { tab: 'split'; add?: true }
   | { tab: 'diary'; dayId: DayId | 'practice' }
   | { tab: 'info' }
   | { tab: 'place'; placeId: PlaceId };
@@ -22,9 +22,11 @@ export function parseHash(hash: string): Route {
   switch (tab) {
     case 'today':
     case 'us':
-    case 'split':
     case 'info':
       return arg === undefined ? { tab } : { tab: 'today' };
+    case 'split':
+      if (arg === 'new') return { tab: 'split', add: true };
+      return arg === undefined ? { tab: 'split' } : { tab: 'today' };
     case 'itinerary':
       if (arg === undefined) return { tab: 'itinerary' };
       return /^d\d+$/.test(arg) ? { tab: 'itinerary', dayId: arg as DayId } : { tab: 'today' };
@@ -33,6 +35,7 @@ export function parseHash(hash: string): Route {
       return arg && /^d\d+$/.test(arg) ? { tab: 'diary', dayId: arg as DayId } : { tab: 'today' };
     case 'explore':
       if (arg === undefined) return { tab: 'explore', kind: 'spot' };
+      if (arg === 'stay') return { tab: 'info' }; // stays moved to the information tab
       return (KINDS as string[]).includes(arg) ? { tab: 'explore', kind: arg as ExploreKind } : { tab: 'today' };
     case 'place':
       return arg && SEG.test(arg) ? { tab: 'place', placeId: arg } : { tab: 'today' };
@@ -47,6 +50,8 @@ export function toHash(r: Route): string {
       return r.dayId ? `#/itinerary/${r.dayId}` : '#/itinerary';
     case 'place':
       return `#/place/${r.placeId}`;
+    case 'split':
+      return r.add ? '#/split/new' : '#/split';
     case 'diary':
       return `#/diary/${r.dayId}`;
     case 'explore':

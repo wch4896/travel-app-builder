@@ -1,0 +1,56 @@
+import { render, screen } from '@testing-library/preact';
+import { TodayView } from '../../src/features/today/TodayView';
+import { nz2027 } from '../../src/trips/nz-2027';
+
+const session = { tripId: 'nz-2027', name: 'Mason', uid: 'u1' };
+const stayD3 = nz2027.days[2].stayId!;
+const show = (iso: string) => {
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date(iso) });
+  render(
+    <TodayView trip={nz2027} session={session} statuses={{}} stamps={[]} expenses={[]}
+      priv={{ status: 'ready', data: { stays: { [stayD3]: { address: '1 Test Road, Wanaka' } } } }} />,
+  );
+};
+afterEach(() => vi.useRealTimers());
+
+test('before: the flight, the late-night warning and the practice diary', () => {
+  show('2026-12-23T12:00:00+08:00');
+  expect(screen.getByText('NZ063')).toBeTruthy();
+  expect(screen.getByText(/3\/25 晚上就要到機場/)).toBeTruthy();
+  expect(screen.getByRole('link', { name: /試寫日記/ })).toBeTruthy();
+});
+
+test('departure night in Singapore is already day one in New Zealand: the flight must still show', () => {
+  show('2027-03-25T20:00:00+08:00');
+  expect(screen.getByText('NZ063')).toBeTruthy();
+  expect(screen.queryByRole('region', { name: '接下來' })).toBeNull(); // nowhere to drive yet
+});
+
+test('after landing the outbound flight is gone', () => {
+  show('2027-03-26T16:10:00+13:00');
+  expect(screen.queryByText('NZ063')).toBeNull();
+});
+
+test('during: tonight’s stay navigates to the real address, and logging an expense is one tap away', () => {
+  show('2027-03-28T10:00:00+13:00');
+  expect(screen.getByRole('link', { name: /住宿/ }).getAttribute('href')).toContain(encodeURIComponent('1 Test Road'));
+  expect(screen.getByRole('link', { name: '記一筆' }).getAttribute('href')).toBe('#/split/new');
+  expect(screen.queryByRole('link', { name: /今天的接龍日記/ })).toBeNull();
+});
+
+test('in the evening the diary asks to be written, until it is sealed', () => {
+  show('2027-03-28T19:30:00+13:00');
+  expect(screen.getByRole('link', { name: /今天的接龍日記/ }).getAttribute('href')).toBe('#/diary/d3');
+});
+
+test('the last day shows the flight home', () => {
+  show('2027-04-05T12:00:00+12:00');
+  expect(screen.getByText('NZ574')).toBeTruthy();
+});
+
+test('after: a real look back instead of a promise', () => {
+  show('2027-04-08T12:00:00+12:00');
+  expect(screen.getByText('歡迎回家')).toBeTruthy();
+  expect(screen.queryByText(/即將登場/)).toBeNull();
+  expect(screen.getByRole('link', { name: /D11/ }).getAttribute('href')).toBe('#/diary/d11');
+});

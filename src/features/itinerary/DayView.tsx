@@ -1,4 +1,5 @@
 import { Icon } from '../../components/Icon';
+import { md, weekday } from '../../lib/dates';
 import type { ActivityId, Day, Trip } from '../../trips/types';
 import type { ActivityStatusDoc } from '../activity/resolveActivity';
 import { RouteDiagram } from '../route/RouteDiagram';
@@ -7,9 +8,9 @@ import { resolveDay } from '../today/selectToday';
 import { DayItemList } from './DayItemList';
 import { Carousel, PlaceTile } from './PlaceCard';
 
-type Props = { trip: Trip; day: Day; statuses: Record<ActivityId, ActivityStatusDoc> };
+type Props = { trip: Trip; day: Day; statuses: Record<ActivityId, ActivityStatusDoc>; address?: string; onShowMap?(): void };
 
-export function DayView({ trip, day, statuses }: Props) {
+export function DayView({ trip, day, statuses, address, onShowMap }: Props) {
   const items = resolveDay(trip, day, statuses);
   const stay = day.stayId ? trip.stays[day.stayId] : undefined;
   const alternatives = [...new Set(day.items.map((i) => i.activityId && trip.activities[i.activityId]?.alternative).filter(Boolean))];
@@ -18,6 +19,7 @@ export function DayView({ trip, day, statuses }: Props) {
   return (
     <article class="day-view">
       <header class="day-head">
+        <p class="kicker">D{trip.days.indexOf(day) + 1}，{md(day.date)} 星期{weekday(day.date)}</p>
         <h2 class="day-title">{day.title}</h2>
         <p class="day-meta">
           {(day.driveHours || day.driveKm) && (
@@ -31,6 +33,9 @@ export function DayView({ trip, day, statuses }: Props) {
       </header>
 
       <RouteDiagram stops={day.routeStops.map((id) => trip.places[id]).filter(Boolean)} />
+      {onShowMap && (
+        <button type="button" class="text-link" onClick={onShowMap}><Icon name="pin" size={15} /> 看全程地圖</button>
+      )}
 
       <section class="section">
         <h3 class="section-title">行程</h3>
@@ -57,7 +62,7 @@ export function DayView({ trip, day, statuses }: Props) {
 
       <section class="section">
         <h3 class="section-title">今晚住宿</h3>
-        {stay ? <StayCard trip={trip} stay={stay} /> : <p class="callout">今晚在飛機上，回家囉</p>}
+        {stay ? <StayCard trip={trip} stay={stay} address={address} /> : <p class="callout">今晚在飛機上，回家囉</p>}
       </section>
     </article>
   );

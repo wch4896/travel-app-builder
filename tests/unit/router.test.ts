@@ -10,7 +10,7 @@ test('unknown or empty hashes fall back to today', () => {
   expect(parseHash('#/place/')).toEqual({ tab: 'today' });
 });
 
-test.each(['#/today', '#/itinerary', '#/itinerary/d3', '#/us', '#/split', '#/diary/d3', '#/diary/practice', '#/info', '#/place/franz-josef'])(
+test.each(['#/today', '#/itinerary', '#/itinerary/d3', '#/us', '#/split', '#/split/new', '#/diary/d3', '#/diary/practice', '#/info', '#/place/franz-josef'])(
   'round-trips %s',
   (h) => {
     expect(toHash(parseHash(h))).toBe(h);
@@ -20,7 +20,7 @@ test.each(['#/today', '#/itinerary', '#/itinerary/d3', '#/us', '#/split', '#/dia
 test('explore tab with an optional kind', () => {
   expect(parseHash('#/explore')).toEqual({ tab: 'explore', kind: 'spot' });
   expect(parseHash('#/explore/food')).toEqual({ tab: 'explore', kind: 'food' });
-  expect(parseHash('#/explore/stay')).toEqual({ tab: 'explore', kind: 'stay' });
+  expect(parseHash('#/explore/stay')).toEqual({ tab: 'info' });
   expect(parseHash('#/explore/bogus')).toEqual({ tab: 'today' });
   expect(toHash({ tab: 'explore', kind: 'food' })).toBe('#/explore/food');
 });

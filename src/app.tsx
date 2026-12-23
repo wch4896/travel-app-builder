@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { BottomNav } from './components/BottomNav';
 import { OfflineBanner } from './components/OfflineBanner';
 import { TripSwitcher } from './components/TripSwitcher';
 import { useActivityStatuses } from './features/activity/useActivityStatus';
 import { InfoView } from './features/info/InfoView';
+import { usePrivateDetails } from './features/info/usePrivateDetails';
 import { ItineraryView } from './features/itinerary/ItineraryView';
 import { PlaceDetail } from './features/itinerary/PlaceDetail';
 import { JoinView } from './features/join/JoinView';
@@ -20,7 +21,7 @@ import { currentUid } from './lib/firebase';
 import { useOnline } from './lib/useOnline';
 import { type Session, type SessionStore, useSessions } from './lib/session';
 import { pruneStore } from './lib/sessionGuard';
-import { type Route, useRoute } from './router';
+import { type Route, toHash, useRoute } from './router';
 import { memberByName } from './trips/labels';
 import { useTrip } from './trips/useTrip';
 
@@ -39,19 +40,26 @@ function TripApp({ session, store, route, onSwitch, onAdd }: TripAppProps) {
   const expenses = useExpenses(session.tripId);
   const online = useOnline();
   const me = { uid: session.uid, name: session.name };
-  const header = (
-    <header class="app-header">
-      <TripSwitcher store={store} onSwitch={onSwitch} onAdd={onAdd} />
-      <a class="avatar" href="#/info" aria-label={`${session.name}，旅程資訊`}>{[...session.name][0]?.toUpperCase()}</a>
-    </header>
-  );
+  const priv = usePrivateDetails(session.tripId);
+
+  // A place opens on top of the page it was tapped on, so closing it returns to the same spot.
+  const under = useRef<Route>({ tab: 'itinerary' });
+  if (route.tab !== 'place') under.current = route;
+  const page = under.current;
+  const pageKey = page.tab === 'split' ? '#/split' : toHash(page);
+  const shown = useRef(pageKey);
+  useLayoutEffect(() => {
+    if (shown.current === pageKey) return;
+    shown.current = pageKey;
+    window.scrollTo(0, 0);
+  }, [pageKey]);
 
   if (tripState.status !== 'ready') {
     return (
       <>
-        {header}
         <main class="app-main placeholder">
           <p>{tripState.status === 'loading' ? '載入旅程中…' : '這趟旅程載入失敗，連上網路後再打開一次'}</p>
+          {tripState.status !== 'loading' && <TripSwitcher store={store} onSwitch={onSwitch} onAdd={onAdd} />}
         </main>
       </>
     );
@@ -60,15 +68,13 @@ function TripApp({ session, store, route, onSwitch, onAdd }: TripAppProps) {
   const { trip } = tripState;
 
   let view;
-  switch (route.tab) {
+  const stays = priv.status === 'ready' ? priv.data.stays : undefined;
+  switch (page.tab) {
     case 'itinerary':
-      view = <ItineraryView trip={trip} dayId={route.dayId} statuses={statuses} />;
-      break;
-    case 'place':
-      view = <ItineraryView trip={trip} statuses={statuses} />;
+      view = <ItineraryView trip={trip} dayId={page.dayId} statuses={statuses} stays={stays} />;
       break;
     case 'explore':
-      view = <ExploreView trip={trip} kind={route.kind} />;
+      view = <ExploreView trip={trip} kind={page.kind} />;
       break;
     case 'split':
       view = (
@@ -77,6 +83,8 @@ function TripApp({ session, store, route, onSwitch, onAdd }: TripAppProps) {
           me={memberByName(trip, session.name)?.id ?? trip.members[0].id}
           expenses={expenses}
           online={online}
+          adding={page.add}
+          onAdded={() => location.replace('#/split')}
           onSave={(draft, id) => void saveExpense(trip.id, me, draft, id)}
           onDelete={(id) => void setExpenseDeleted(trip.id, me, id, true)}
           onRestore={(id) => void setExpenseDeleted(trip.id, me, id, false)}
@@ -84,10 +92,10 @@ function TripApp({ session, store, route, onSwitch, onAdd }: TripAppProps) {
       );
       break;
     case 'diary': {
-      const day = trip.days.find((d) => d.id === route.dayId);
+      const day = trip.days.find((d) => d.id === page.dayId);
       view =
-        day || route.dayId === 'practice' ? (
-          <DiaryScreen key={route.dayId} trip={trip} day={day} me={me} online={online} />
+        day || page.dayId === 'practice' ? (
+          <DiaryScreen key={page.dayId} trip={trip} day={day} me={me} online={online} />
         ) : (
           <UsView trip={trip} me={me} stamps={stamps} />
         );
@@ -97,21 +105,20 @@ function TripApp({ session, store, route, onSwitch, onAdd }: TripAppProps) {
       view = <UsView trip={trip} me={me} stamps={stamps} />;
       break;
     case 'info':
-      view = <InfoView trip={trip} session={session} />;
+      view = <InfoView trip={trip} session={session} priv={priv} store={store} onSwitch={onSwitch} onAdd={onAdd} />;
       break;
     default:
-      view = <TodayView trip={trip} session={session} statuses={statuses} />;
+      view = <TodayView trip={trip} session={session} statuses={statuses} stamps={stamps} expenses={expenses} priv={priv} />;
   }
   return (
     <>
       <OfflineBanner pendingWrites={pendingWrites} />
       {error && <div class="sync-error" role="status">天候狀態同步失敗，請確認網路後重新打開 app</div>}
-      {header}
       <main class="app-main">{view}</main>
       {route.tab === 'place' && (
         <PlaceDetail trip={trip} place={trip.places[route.placeId]} me={me} stamps={stamps} onClose={() => (history.length > 1 ? history.back() : (location.hash = '#/itinerary'))} />
       )}
-      <BottomNav route={route} />
+      <BottomNav route={page} />
     </>
   );
 }
