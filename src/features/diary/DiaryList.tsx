@@ -3,7 +3,7 @@ import { Icon } from '../../components/Icon';
 import { md } from '../../lib/dates';
 import type { Trip } from '../../trips/types';
 import { readVolumes, seriesName, volumeName } from './book';
-import { BookCover } from './BookCover';
+import { BookCover, SecretCover } from './BookCover';
 import { diaryState } from './diary';
 
 export function DiaryCard({ href, title, text, icon = 'pen' }: { href: string; title: string; text: string; icon?: 'pen' | 'book' }) {
@@ -37,13 +37,14 @@ export function DiaryShelf({ trip, now, wrap }: { trip: Trip; now: Date; wrap?: 
   return (
     <ul class={`shelf${wrap ? ' is-wrapped' : ''}`} ref={shelf} aria-label={seriesName(trip)}>
       {vols.map(({ day, n, phase, closeTime }) => {
-        const cover = <BookCover art={day.cover} series={seriesName(trip)} volume={volumeName(n)} title={day.title} />;
+        const cover = phase !== 'sealed' ? <SecretCover series={seriesName(trip)} volume={volumeName(n)} /> : <BookCover art={day.cover} series={seriesName(trip)} volume={volumeName(n)} title={day.title} />;
         const fresh = phase === 'sealed' && !read.includes(day.id);
         return (
           <li key={day.id} class={`vol is-${phase}`}>
             {phase === 'sealed' ? (
               <a href={`#/diary/${day.id}`} aria-label={`D${n} ${volumeName(n)}：${day.title}${fresh ? '，還沒看' : ''}`}>
                 {cover}
+                {fresh && <span class="vol-wrap" aria-hidden="true"><SecretCover series={seriesName(trip)} volume={volumeName(n)} /></span>}
                 {fresh && <b class="vol-new">新刊</b>}
               </a>
             ) : (

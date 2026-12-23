@@ -27,26 +27,41 @@ export function rateToTWD(currency: Currency, rates: Partial<Record<Currency, nu
 
 export const toTWD = (amount: number, rate: number) => Math.round(amount * rate);
 
-/** An even split in whole dollars; the leftover dollars go to the first people listed. */
-export function shares(amountTWD: number, memberIds: string[]): Record<string, number> {
-  const n = memberIds.length;
-  const base = Math.floor(amountTWD / n);
-  let left = amountTWD - base * n;
-  const out: Record<string, number> = {};
-  for (const id of memberIds) {
-    out[id] = base + (left > 0 ? 1 : 0);
-    left--;
-  }
-  return out;
+/** What each of `n` people pays: the same whole amount for all, rounded up so the payer is never short. */
+export const shareOf = (amountTWD: number, n: number) => Math.ceil(amountTWD / n);
+
+/** Something one person bought for themselves: it counts as their spending but nobody owes anything. */
+export const isPersonal = (e: Expense) => e.splitMemberIds.length === 1 && e.splitMemberIds[0] === e.payerMemberId;
+
+type Spent = { category: Category; amount: number };
+
+/** One person's spending: their share of what was split, and what they bought for themselves. */
+export const spentBy = (expenses: Expense[], id: string): Spent[] =>
+  expenses.filter((e) => !e.deleted && e.splitMemberIds.includes(id)).map((e) => ({ category: e.category, amount: shareOf(e.amountTWD, e.splitMemberIds.length) }));
+
+const ORDER: Category[] = ['fuel', 'grocery', 'food', 'activity', 'stay', 'other'];
+
+/** Totals per category in a fixed order, without empty ones. Whole percentages that add up to 100. */
+export function byCategory(items: Spent[]): (Spent & { percent: number })[] {
+  const total = items.reduce((s, x) => s + x.amount, 0);
+  const rows = ORDER.map((category) => ({ category, amount: items.filter((x) => x.category === category).reduce((s, x) => s + x.amount, 0) }))
+    .filter((r) => r.amount > 0)
+    .map((r) => ({ ...r, percent: Math.floor((r.amount / total) * 100), rest: ((r.amount / total) * 100) % 1 }));
+  let left = 100 - rows.reduce((s, r) => s + r.percent, 0);
+  for (const r of [...rows].sort((a, b) => b.rest - a.rest)) if (left-- > 0) r.percent++;
+  return rows.map(({ rest: _, ...r }) => r);
 }
 
-/** Each person's net position in TWD: paid minus their shares. Positive means they get money back. */
+/** Each person's net position in TWD: what the others owe them minus what they owe. Positive means they get money back. */
 export function balances(expenses: Expense[], memberIds: string[]): Record<string, number> {
   const net: Record<string, number> = Object.fromEntries(memberIds.map((id) => [id, 0]));
   for (const e of expenses) {
     if (e.deleted || !e.splitMemberIds.length) continue;
-    net[e.payerMemberId] = (net[e.payerMemberId] ?? 0) + e.amountTWD;
-    for (const [id, share] of Object.entries(shares(e.amountTWD, e.splitMemberIds))) net[id] = (net[id] ?? 0) - share;
+    const share = shareOf(e.amountTWD, e.splitMemberIds.length);
+    for (const id of e.splitMemberIds) {
+      net[id] = (net[id] ?? 0) - share;
+      net[e.payerMemberId] = (net[e.payerMemberId] ?? 0) + share;
+    }
   }
   return net;
 }

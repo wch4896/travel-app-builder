@@ -5,7 +5,7 @@ const TABS: { tab: Route['tab']; href: string; label: string; icon: IconName }[]
   { tab: 'today', href: '#/today', label: '今天', icon: 'today' },
   { tab: 'itinerary', href: '#/itinerary', label: '行程', icon: 'itinerary' },
   { tab: 'split', href: '#/split', label: '分帳', icon: 'wallet' },
-  { tab: 'us', href: '#/us', label: '我們', icon: 'us' },
+  { tab: 'us', href: '#/us', label: '回憶', icon: 'book' },
   { tab: 'info', href: '#/info', label: '資訊', icon: 'ticket' },
 ];
 

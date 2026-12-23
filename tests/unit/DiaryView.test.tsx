@@ -10,9 +10,9 @@ const segs = [
 ];
 const base = { trip: nz2027, day, me: { uid: 'u1', name: 'Paul' }, segments: segs, onTake: vi.fn(), onRelease: vi.fn(), onAdd: vi.fn() };
 
-test('open, pen free: how many parts so far, but not what they say', () => {
+test('open, pen free: how much is written so far, but not what it says', () => {
   render(<DiaryView {...base} now={at('12:00:00')} pen={null} />);
-  expect(screen.getByText(/已經接了 2 段/)).toBeTruthy();
+  expect(screen.getByText('2 個人寫了 29 個字')).toBeTruthy();
   expect(screen.queryByText(/溫泉/)).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: '拿筆接下一句' }));
   expect(base.onTake).toHaveBeenCalled();
@@ -24,10 +24,11 @@ test('someone else holds the pen: wait, without saying who', () => {
   expect(screen.queryByRole('button', { name: '拿筆接下一句' })).toBeNull();
 });
 
-test('holding the pen: only the previous sentence, then write and send', () => {
+test('holding the pen: only the last ten characters, then write and send', () => {
   const onAdd = vi.fn();
   render(<DiaryView {...base} onAdd={onAdd} now={at('12:00:00')} pen={{ uid: 'u1', expiresAt: at('12:05:00') }} />);
-  expect(screen.getByText('結果 Mason 在溫泉裡睡著了')).toBeTruthy();
+  expect(screen.getByText('…on 在溫泉裡睡著了')).toBeTruthy();
+  expect(document.body.innerHTML).not.toContain('結果');
   expect(screen.queryByText(/冰川停飛/)).toBeNull();
   const box = screen.getByLabelText('你的這一段');
   fireEvent.input(box, { target: { value: '短' } });
@@ -47,7 +48,7 @@ test('sealed: the whole story, in order, with no names', () => {
   expect(screen.queryByText(/冰川停飛/)).toBeNull(); // the book is still closed
   fireEvent.click(screen.getByRole('button', { name: /翻開第 3 集/ }));
   const story = screen.getByRole('article');
-  expect(story.textContent).toMatch(/冰川停飛.*睡著了/);
+  expect(story.textContent).toMatch(/冰川停飛.*睡著了。/);
   expect(story.textContent).not.toMatch(/u2|u3/);
 });
 

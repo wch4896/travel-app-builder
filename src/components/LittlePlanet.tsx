@@ -1,5 +1,5 @@
 import type { Sky } from '../lib/sky';
-import { Sheep } from './Sheep';
+import { Critter } from './Animals';
 import { Cloud, SkyArt, Stops, Tree } from './SkyArt';
 
 const CX = 195;
@@ -45,7 +45,7 @@ const Temple = () => (
   <g fill="#d8584a"><path d="M-34-52Q0-42 34-52V-43Q0-34-34-43Z" stroke="#d8584a" stroke-width="4" stroke-linejoin="round" /><rect x="-26" y="-32" width="52" height="7" rx="2" /><path d="M-24-44h8V5h-10ZM16-44h8L26 5H16Z" /></g>
 );
 
-/** A sheep with a suitcase walking round a small world: any trip could be next. Decoration only. */
+/** Five friends walking round a small world, the giraffe in front: any trip could be next. Decoration only. */
 export function LittlePlanet({ sky }: { sky: Sky }) {
   return (
     <svg class="roadtrip planet" viewBox="0 0 390 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
@@ -65,11 +65,17 @@ export function LittlePlanet({ sky }: { sky: Sky }) {
         </g>
         <On deg={34}><Peaks /></On><On deg={84}><City /></On><On deg={138}><Camp /></On><On deg={190}><Beach /></On><On deg={242}><Lighthouse /></On><On deg={290}><Temple /></On><On deg={328}><Tree x={-14} y={4} s={0.8} /><Tree x={16} y={4} s={0.6} /></On>
       </g>
-      <g class="walker">
-        <ellipse cx="196" cy="262" rx="34" ry="4" fill="#17302f" opacity="0.18" />
-        <Sheep x={194} y={262} s={1.25} hat="#ffc04d" />
-        <g class="case"><path d="M142 244V230h14v14" fill="none" stroke="#6b4a33" stroke-width="4" stroke-linejoin="round" /><rect x="132" y="240" width="34" height="24" rx="6" fill="#e8685a" /><path d="M141 240v24M157 240v24" stroke="#fffaf0" stroke-width="3" /></g>
-      </g>
+      {([['bear', -30, 0.8], ['sheep', -20.500, 0.74], ['bunny', -11, 0.74]] as const).map(([animal, deg, s], i) => (
+        <On key={animal} deg={deg}>
+          <ellipse cy="1" rx="22" ry="3" fill="#17302f" opacity="0.18" />
+          <g class={`walker walker-${i + 1}`}><Critter animal={animal} x={0} y={0} s={s} /></g>
+        </On>
+      ))}
+      <On deg={4}>
+        <ellipse cy="1" rx="32" ry="4" fill="#17302f" opacity="0.18" />
+        <g class="walker"><Critter animal="giraffe" x={0} y={0} s={1.05} hat="#ffc04d" /><Critter animal="mouse" x={-13} y={-46} s={0.5} /></g>
+        <g class="case"><path d="M36-20V-34h12v14" fill="none" stroke="#6b4a33" stroke-width="4" stroke-linejoin="round" /><rect x="27" y="-24" width="30" height="22" rx="6" fill="#e8685a" /><path d="M35-24v22M49-24v22" stroke="#fffaf0" stroke-width="3" /></g>
+      </On>
       <g class="jet"><path d="M-150 10Q-70 2-22 4" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" opacity="0.9" /><path d="M-20 8-26-10h8l10 9H18q12 1 14 7-2 5-14 5H-12q-6 0-8-3Z" fill="#fffaf0" /><path d="M8 4-6 20h-8L-6 4Z" fill="#e8685a" /><path d="M20 1h6" stroke="#2f7f87" stroke-width="4" stroke-linecap="round" /></g>
     </svg>
   );

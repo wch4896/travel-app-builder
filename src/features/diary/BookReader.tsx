@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Icon } from '../../components/Icon';
-import { Sheep } from '../../components/Sheep';
+import { Critter } from '../../components/Animals';
 import type { CoverArt } from '../../trips/types';
 import { paginate } from './book';
 import { BookCover } from './BookCover';
@@ -62,7 +62,7 @@ export function BookReader({ art, series, volume, title, date, parts, onOpen, af
       </>
     ) : (
       <div class="leaf-end">
-        <svg viewBox="0 0 90 70" width="140" aria-hidden="true"><circle cx="45" cy="35" r="35" fill="#bfe3d6" /><Sheep x={42} y={60} s={0.85} hat="#ff8a00" /></svg>
+        <svg viewBox="0 0 90 70" width="140" aria-hidden="true"><circle cx="45" cy="35" r="35" fill="#bfe3d6" /><Critter animal="giraffe" x={40} y={66} s={0.55} hat="#ff8a00" /></svg>
         {parts.length ? <><strong>{volume}，完</strong><span>{parts.length} 段，大家輪流接成的。</span></> : <strong>這一天沒有人寫日記。</strong>}
       </div>
     );

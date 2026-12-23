@@ -171,7 +171,7 @@ export function TodayView({ trip, session, statuses, stamps, expenses, priv }: P
         <section class="section">
           <h2 class="section-title">{waiting ? '先飛到紐西蘭' : '今晚的飛機'}</h2>
           <FlightCard title={waiting ? '去程' : '回程'} legs={flight.group[flight.way]} warning={waiting ? lateNightWarning(flight.group.outbound[0], trip.startDate.slice(0, 4)) : null} />
-          <a class="text-link" href="#/info">訂位代號與行李 <Icon name="chevron" size={15} /></a>
+          <a class="text-link" href="#/info">訂位代號 <Icon name="chevron" size={15} /></a>
         </section>
       )}
 

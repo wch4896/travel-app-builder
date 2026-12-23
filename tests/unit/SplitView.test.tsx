@@ -53,3 +53,34 @@ test('before the first expense there is no zero balance and no empty list, only 
   expect(screen.queryByRole('heading', { name: '明細' })).toBeNull();
   expect(screen.getByText(/已刪除 1 筆/)).toBeTruthy();
 });
+
+test('the overview: what we spent, the average each, and which kinds; then the same for me alone', () => {
+  const list = [rec('晚餐', 1000, 'paul'), rec('加油', 1000, 'paul', { category: 'fuel' }), rec('明信片', 300, 'mason', { category: 'other', splitMemberIds: ['mason'] })];
+  render(<SplitView {...props} expenses={list} />);
+  const box = screen.getByRole('region', { name: '花費總覽' });
+  expect(box.textContent).toContain('NT$2,000');
+  expect(box.textContent).toContain('平均每人 NT$400');
+  expect(within(box).getByRole('button', { name: /油錢.*50%.*NT\$1,000/ })).toBeTruthy();
+  fireEvent.click(within(box).getByRole('button', { name: '我的' }));
+  expect(box.textContent).toContain('NT$700');
+  expect(within(box).getByRole('button', { name: /其他.*43%.*NT\$300/ })).toBeTruthy();
+});
+
+test('the average is the amount each person actually owes, not a dollar off', () => {
+  render(<SplitView {...props} expenses={[rec('加油', 1781, 'paul', { category: 'fuel' })]} />);
+  expect(screen.getByRole('region', { name: '花費總覽' }).textContent).toContain('平均每人 NT$357');
+});
+
+test('tapping a kind of spending shows its amount in the middle of the ring', () => {
+  render(<SplitView {...props} expenses={[rec('晚餐', 600, 'paul'), rec('加油', 400, 'paul', { category: 'fuel' })]} />);
+  const row = screen.getByRole('button', { name: /餐廳.*60%/ });
+  fireEvent.click(row);
+  expect(row.getAttribute('aria-pressed')).toBe('true');
+  expect(document.querySelector('.donut-center')?.textContent).toBe('餐廳NT$600');
+});
+
+test('someone else’s personal spending stays off my list', () => {
+  render(<SplitView {...props} expenses={[rec('晚餐', 1000, 'paul'), rec('巧克力', 90, 'paul', { splitMemberIds: ['paul'] })]} />);
+  expect(screen.queryByText('巧克力')).toBeNull();
+  expect(screen.getByRole('region', { name: '花費總覽' }).textContent).toContain('NT$1,000');
+});

@@ -70,12 +70,12 @@ test('record an expense in TWD and see it in the list', async ({ page }) => {
 test('practice diary: take the pen, add a part, read it back', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-09T12:00:00+13:00'));
   await join(page);
-  await page.getByRole('link', { name: '我們' }).click();
+  await page.getByRole('link', { name: '回憶' }).click();
   await page.getByRole('link', { name: /試寫日記/ }).click();
   await page.getByRole('button', { name: '拿筆接下一句' }).click();
   await page.getByLabel('你的這一段').fill('出發前先來試寫一段看看會怎樣。');
   await page.getByRole('button', { name: '接上去' }).click();
-  await expect(page.getByText('今天已經接了 1 段')).toBeVisible();
+  await expect(page.getByText('1 個人寫了 15 個字')).toBeVisible();
   await page.getByRole('button', { name: '看它變成一本書' }).click();
   await page.getByRole('button', { name: /翻開/ }).click();
   await expect(page.getByRole('article')).toContainText('出發前先來試寫一段看看會怎樣。');
@@ -83,7 +83,7 @@ test('practice diary: take the pen, add a part, read it back', async ({ page }) 
 
 test('looking at a place and closing it returns to where I was', async ({ page }) => {
   await join(page);
-  await page.getByRole('link', { name: '我們' }).click();
+  await page.getByRole('link', { name: '回憶' }).click();
   await page.getByRole('button', { name: /看全部/ }).click();
   const place = page.locator('.passport-page').last();
   await place.scrollIntoViewIfNeeded();
@@ -91,7 +91,7 @@ test('looking at a place and closing it returns to where I was', async ({ page }
   expect(y).toBeGreaterThan(200);
   await place.click();
   await page.getByRole('button', { name: /關閉|返回/ }).click();
-  await expect(page.getByRole('heading', { name: '我們' })).toBeAttached();
+  await expect(page.getByRole('heading', { name: '回憶' })).toBeAttached();
   expect(Math.abs((await page.evaluate(() => scrollY)) - y)).toBeLessThan(5);
   await page.getByRole('link', { name: '行程', exact: true }).click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);

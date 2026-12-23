@@ -1,4 +1,4 @@
-import { diaryState, lastSentence, penState, segmentProblem } from '../../src/features/diary/diary';
+import { diaryState, lastWords, penState, finishSentence, progress, segmentProblem } from '../../src/features/diary/diary';
 import { nz2027 } from '../../src/trips/nz-2027';
 
 const nz = (iso: string) => new Date(`${iso}+13:00`); // NZDT in late March
@@ -18,17 +18,19 @@ describe('when a day’s diary can be written and read (NZ time)', () => {
   });
 });
 
-describe('only the previous sentence is shown', () => {
-  test('the last sentence of the last part, with its punctuation', () => {
-    expect(lastSentence('早上冰川停飛。大家去吃了漢堡！結果 Mason 吃了兩個')).toBe('結果 Mason 吃了兩個');
-    expect(lastSentence('天氣超好。我們出發了！')).toBe('我們出發了！');
-    expect(lastSentence('第一行\n第二行')).toBe('第二行');
+describe('only the last ten characters are shown', () => {
+  test('the end of the last part, marked as cut off', () => {
+    expect(lastWords('早上冰川停飛。大家去吃了漢堡！結果每人都吃了兩個')).toBe('…結果每人都吃了兩個'.replace('…', '…！'));
+    expect([...lastWords('很'.repeat(80))]).toHaveLength(11);
   });
-  test('a long sentence shows only its last 60 characters', () => {
-    const long = '很'.repeat(80);
-    expect(lastSentence(long)).toBe(`…${'很'.repeat(60)}`);
+  test('line breaks become spaces, and ten characters or fewer show whole', () => {
+    expect(lastWords('第一行\n第二行')).toBe('第一行 第二行');
+    expect(lastWords('')).toBe('');
   });
-  test('nothing yet', () => expect(lastSentence('')).toBe(''));
+});
+
+test('how much is written so far: people and characters, spaces not counted', () => {
+  expect(progress([{ authorUid: 'a', text: '天氣 很好' }, { authorUid: 'b', text: '出發' }, { authorUid: 'a', text: '到了\n' }])).toEqual({ people: 2, chars: 8 });
 });
 
 describe('one pen, one writer at a time', () => {
@@ -48,4 +50,14 @@ test('a part is 10 to 200 characters', () => {
   expect(segmentProblem('太短了')).toMatch(/至少 10 個字/);
   expect(segmentProblem('剛好十個字的一段話啊')).toBeNull();
   expect(segmentProblem('字'.repeat(201))).toMatch(/200/);
+});
+
+test('a part left hanging gets its full stop, so the next writer starts a new sentence', () => {
+  expect(finishSentence('大家都睡著了')).toBe('大家都睡著了。');
+  expect(finishSentence('然後我們就出發了， ')).toBe('然後我們就出發了。');
+  expect(finishSentence('Best day ever')).toBe('Best day ever.');
+});
+
+test('a part that already has an ending keeps it', () => {
+  for (const t of ['太好吃了！', '真的嗎？', '等等…', '他說「走吧」', '好開心～', '超美的😍']) expect(finishSentence(t)).toBe(t);
 });

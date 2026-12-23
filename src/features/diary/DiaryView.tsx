@@ -4,7 +4,8 @@ import type { Day, Trip } from '../../trips/types';
 import { md } from '../../lib/dates';
 import { markVolumeRead, seriesName, volumeName } from './book';
 import { BookReader } from './BookReader';
-import { type DiaryPhase, diaryState, lastSentence, MAX_CHARS, type Pen, penState, segmentProblem } from './diary';
+import { type DiaryPhase, diaryState, finishSentence, lastWords, MAX_CHARS, type Pen, penState, progress, segmentProblem, TAIL_CHARS } from './diary';
+import { SpellPage } from './SpellPage';
 
 export type Segment = { id: string; text: string; authorUid: string; createdAt: Date };
 
@@ -23,7 +24,7 @@ type Props = {
   onAdd(text: string): void;
 };
 
-/** One day's relay diary: take the pen, see only the last sentence, add yours; read it all after it is sealed. */
+/** One day's relay diary: take the pen, see only the last few characters, add yours. Everything else stays in unreadable letters until it is sealed. */
 export function DiaryView({ trip, day, me, now, pen, segments, offlineWriting, onTake, onRelease, onAdd }: Props) {
   const [text, setText] = useState('');
   const [peek, setPeek] = useState(false);
@@ -61,7 +62,7 @@ export function DiaryView({ trip, day, me, now, pen, segments, offlineWriting, o
           volume={day ? volumeName(dayN) : '試閱本'}
           title={day ? day.title : '出發前的練習'}
           date={day ? md(day.date) : '練習用'}
-          parts={ordered}
+          parts={ordered.map((s) => ({ ...s, text: finishSentence(s.text) }))}
           onOpen={() => day && markVolumeRead(trip.id, day.id)}
           after={practice ? (
             <button type="button" class="btn btn-secondary" onClick={() => setPeek(false)}>回去接著寫</button>
@@ -76,15 +77,17 @@ export function DiaryView({ trip, day, me, now, pen, segments, offlineWriting, o
     );
   }
 
+  const so = progress(ordered);
   const writing = pens === 'mine' || offlineWriting;
   if (!writing) {
     return (
       <div class="diary">
         {header}
         <section class="diary-waiting">
-          <p class="diary-count">{ordered.length ? `今天已經接了 ${ordered.length} 段` : '今天還沒有人寫'}</p>
+          {ordered.length > 0 && <SpellPage parts={ordered} />}
+          <p class="diary-count">{ordered.length ? `${so.people} 個人寫了 ${so.chars} 個字` : '今天還沒有人寫'}</p>
           <p class="muted">
-            {practice ? '一次一個人寫，只看得到上一句。正式的日記要等當天封筆才能翻開，這本隨時可以。' : `一次一個人寫，只看得到上一句。${closeTime} 封筆後，今天這一集才會出刊。`}
+            寫進去的字會變成看不懂的符文。輪到你時，只有最後 {TAIL_CHARS} 個字會現形。{practice ? '正式的日記要等當天封筆才能全部解開，這本隨時可以。' : `${closeTime} 封筆後，整本才會解開。`}
           </p>
           {pens === 'taken' ? (
             <p class="pen-busy" role="status">有人正在寫…</p>
@@ -101,7 +104,7 @@ export function DiaryView({ trip, day, me, now, pen, segments, offlineWriting, o
     );
   }
 
-  const previous = ordered.length ? lastSentence(ordered[ordered.length - 1].text) : '';
+  const previous = ordered.length ? lastWords(ordered[ordered.length - 1].text) : '';
   const problem = segmentProblem(text);
   const count = [...text.trim()].length;
   return (
@@ -109,10 +112,12 @@ export function DiaryView({ trip, day, me, now, pen, segments, offlineWriting, o
       {header}
       <section class="diary-write">
         {previous ? (
-          <blockquote class="diary-prev">
-            <span class="muted">上一句</span>
-            <p>{previous}</p>
-          </blockquote>
+          <SpellPage parts={ordered}>
+            <blockquote class="spell-tail">
+              <p>{previous}</p>
+              <footer>前面還有 {Math.max(0, so.chars - TAIL_CHARS)} 個字，封筆後才看得懂</footer>
+            </blockquote>
+          </SpellPage>
         ) : (
           <p class="diary-first">今天的第一句由你開始</p>
         )}

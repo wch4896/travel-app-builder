@@ -1,37 +1,25 @@
 import { useState } from 'preact/hooks';
 import { Photo } from '../../components/Photo';
 import type { Trip } from '../../trips/types';
-import { memberByName } from '../../trips/labels';
 import { diaryState } from '../diary/diary';
 import { DiaryCard, DiaryShelf, PracticeDiaryCard } from '../diary/DiaryList';
-import { leaderboard, passportPages, type Stamp } from '../stamps/passport';
+import { passportPages, type Stamp } from '../stamps/passport';
 import { StampMark } from '../stamps/StampMark';
 
 type Props = { trip: Trip; me: { uid: string; name: string }; stamps: Stamp[]; now?: Date };
 
-/** Everything the group shares: the relay diary, my passport of stamps, and how everyone is doing. */
+/** What is kept from the trip: the relay diary and my passport of stamps. */
 export function UsView({ trip, me, stamps, now = new Date() }: Props) {
   const pages = passportPages(trip, stamps, me.uid);
   const done = pages.filter((p) => p.stamp).length;
   const planned = pages.filter((p) => p.dayN).length;
-  const board = leaderboard(stamps);
-  const myId = memberByName(trip, me.name)?.id;
   const [all, setAll] = useState(false);
   // Collected stamps first, then the next few still to get; the whole list is one tap away.
   const short = [...pages.filter((p) => p.stamp), ...pages.filter((p) => !p.stamp).slice(0, 6 - (done % 3))];
   const shown = all ? pages : short;
   return (
     <div class="us">
-      <h1 class="page-title">我們</h1>
-      <ul class="crew" aria-label="同行的人">
-        {trip.members.map((m) => (
-          <li key={m.id} class={m.id === myId ? 'is-me' : undefined}>
-            <span class="crew-face" aria-hidden="true">{m.emoji}</span>
-            <span>{m.name}{m.id === myId && <span class="visually-hidden">（你）</span>}</span>
-          </li>
-        ))}
-      </ul>
-
+      <h1 class="page-title">回憶</h1>
       <DiarySection trip={trip} now={now} />
 
       <section class="section passport">
@@ -65,21 +53,6 @@ export function UsView({ trip, me, stamps, now = new Date() }: Props) {
         )}
         {done === 0 && <p class="muted passport-hint">到了景點打開它的介紹頁，按「蓋章」就會出現在這裡。</p>}
       </section>
-
-      {board.length > 0 && (
-        <section class="section">
-          <h2 class="section-title">大家蓋了幾個</h2>
-          <ol class="board">
-            {board.map((r) => (
-              <li key={r.uid} class={`board-row${r.uid === me.uid ? ' is-me' : ''}`}>
-                <span class="board-name">{r.name}</span>
-                <span class="board-count">{r.count}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-
     </div>
   );
 }
@@ -93,11 +66,11 @@ function DiarySection({ trip, now }: { trip: Trip; now: Date }) {
     <section class="section">
       <h2 class="section-title">接龍日記</h2>
       {open && (
-        <DiaryCard href={`#/diary/${open.day.id}`} title="今天的接龍日記" text={`一次一個人寫，只看得到上一句，${open.closeTime} 出刊`} />
+        <DiaryCard href={`#/diary/${open.day.id}`} title="今天的接龍日記" text={`一次一個人寫，只看得到最後 10 個字，${open.closeTime} 出刊`} />
       )}
       {!started && (
         <>
-          <p class="section-sub">出發當天開始，每天一集。大家輪流接著寫，晚上封筆才能翻開。</p>
+          <p class="section-sub">出發當天開始，每天一本魔法書。大家輪流接著寫，內容和封面都要等晚上封筆才會現形。</p>
           <PracticeDiaryCard />
         </>
       )}

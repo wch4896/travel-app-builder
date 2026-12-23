@@ -9,7 +9,9 @@ export type Currency = 'NZD' | 'TWD' | 'SGD';
 /** Rough part of day, used when the itinerary has no exact time. */
 export type Period = '上午' | '下午' | '晚上';
 
-export interface Member { id: MemberId; name: string; emoji: string; color: string }
+/** Each traveller is one of these in the drawings. */
+export type Animal = 'giraffe' | 'bunny' | 'bear' | 'mouse' | 'sheep';
+export interface Member { id: MemberId; name: string; animal: Animal; color: string }
 
 export interface PlaceImage { src: string; author: string; license: string; sourceUrl: string; /** Shows the kind of thing, not this very place. */ illustrative?: true; /** What it shows, when that is the surroundings and not the place itself. */ shows?: string }
 
@@ -130,7 +132,6 @@ export interface FlightGroup {
   memberIds: MemberId[];
   outbound: FlightLeg[];
   inbound: FlightLeg[];
-  baggage: string;
 }
 
 export interface CarRental {

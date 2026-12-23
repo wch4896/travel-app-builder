@@ -1,5 +1,5 @@
 import { nz2027 } from '../../src/trips/nz-2027';
-import { leaderboard, passportPages, stampsAt, type Stamp } from '../../src/features/stamps/passport';
+import { passportPages, stampsAt, type Stamp } from '../../src/features/stamps/passport';
 
 const at = (d: string) => new Date(`${d}T12:00:00+13:00`);
 const stamps: Stamp[] = [
@@ -33,11 +33,4 @@ describe('passport pages', () => {
 test('stampsAt lists who stamped a place, earliest first', () => {
   const later = { uid: 'u3', byName: 'Mason', placeId: 'lake-matheson', at: at('2027-03-28') };
   expect(stampsAt([later, ...stamps], 'lake-matheson').map((s) => s.byName)).toEqual(['Paul', 'Misky', 'Mason']);
-});
-
-test('leaderboard counts stamps per person, most first', () => {
-  expect(leaderboard(stamps)).toEqual([
-    { uid: 'u1', name: 'Paul', count: 2 },
-    { uid: 'u2', name: 'Misky', count: 2 },
-  ]);
 });

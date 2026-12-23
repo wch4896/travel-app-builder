@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { Sky } from '../lib/sky';
-import { Sheep, SheepHead } from './Sheep';
+import { AnimalHead, Kea } from './Animals';
+import { Sheep } from './Sheep';
 import { Cloud, SkyArt, Stops, Tree } from './SkyArt';
 
 const P = 480; // everything that scrolls repeats after this many units
@@ -38,7 +39,7 @@ const Fence = ({ x, y }: { x: number; y: number }) => (
   <path transform={`translate(${x} ${y})`} d="M0 0V-24M24 0V-24M48 0V-24M-7-18H55M-7-9H55" stroke="#fffaf0" stroke-width="4.5" stroke-linecap="round" opacity="0.9" />
 );
 
-/** Five sheep on a road trip past a lake and hills, by day or by night. Tap the van and they call out. Decoration only; stands still when motion is reduced. */
+/** Five friends on a road trip past a lake and hills, by day or by night: a giraffe drives, a kea has landed on the bags. Tap the van and they say hello. Decoration only; stands still when motion is reduced. */
 export function RoadTrip({ sky }: { sky: Sky }) {
   const night = sky === 'night';
   const [honk, setHonk] = useState(false);
@@ -97,24 +98,25 @@ export function RoadTrip({ sky }: { sky: Sky }) {
       <ellipse cx="190" cy="391" rx="128" ry="11" fill="url(#rt-shade)" />
       <g class="puffs" fill="var(--sc-dust)"><circle cx="70" cy="380" r="7" /><circle cx="70" cy="380" r="5" /><circle cx="70" cy="380" r="8" /></g>
       <g class="van-body">
-        <rect x="124" y="237" width="46" height="18" rx="5" fill="#8a5a3b" /><rect x="174" y="231" width="34" height="24" rx="5" fill="#f2907f" /><path d="M112 257H232" stroke="#17302f" stroke-width="5" stroke-linecap="round" />
+        <rect x="124" y="237" width="46" height="18" rx="5" fill="#8a5a3b" /><rect x="174" y="231" width="34" height="24" rx="5" fill="#f2907f" /><path d="M112 257H200" stroke="#17302f" stroke-width="5" stroke-linecap="round" />
         <path d="M100 262H226q17 0 26 17l16 30 18 7q9 4 9 14v32q0 14-14 14H100q-16 0-16-16V278q0-16 16-16Z" fill="url(#rt-van)" />
         <path d="M94 268q3-3 8-3H224q12 0 19 9" fill="none" stroke="#ffd29a" stroke-width="3" stroke-linecap="round" opacity="0.85" />
         <path d="M84 334H295v28q0 14-14 14H100q-16 0-16-16Z" fill="#fffaf0" />
         <path d="M102 274h34v42h-34q-6 0-6-6v-30q0-6 6-6ZM143 274h42v42h-42ZM192 274h32q11 0 17 10l16 32h-65Z" fill="url(#rt-glass)" />
         <clipPath id="rt-w"><path d="M102 262h34v54h-34q-6 0-6-6v-48ZM143 262h42v54h-42ZM192 262h40l25 54h-65Z" /></clipPath>
         <g clip-path="url(#rt-w)">
-          <g class="nod"><SheepHead x={114} y={303} s={0.86} hat="#12805c" /></g>
-          <g class="nod nod-2"><SheepHead x={154} y={305} s={0.8} hat="#f2907f" /><SheepHead x={175} y={303} s={0.8} /></g>
-          <g class="nod nod-3"><SheepHead x={216} y={304} s={0.88} hat="#2f7fb0" /></g>
+          <g class="nod"><AnimalHead animal="sheep" x={110} y={305} s={0.7} /></g><g class="nod nod-3"><AnimalHead animal="bear" x={126} y={306} s={0.62} /></g>
+          <g class="nod nod-2"><AnimalHead animal="bunny" x={154} y={307} s={0.72} /><AnimalHead animal="mouse" x={173} y={308} s={0.6} /></g>
+          <path d="M200 320q0-16 12-18h10q14 2 16 18Z" fill="#f8cb63" /><path d="M212 306V262h17v44Z" fill="#f8cb63" /><path d="M213 286l8-2 2 8-7 3ZM222 270l7 0v8l-6 0ZM206 308l7-3 4 6-6 4ZM224 304l8 1 0 8-7-1Z" fill="#c9793a" /><path d="M243 298l-6 17" stroke="#17302f" stroke-width="4" stroke-linecap="round" />
           <path class="glint" d="M70 320 100 262h12L82 320ZM88 320l30-58h5l-30 58Z" fill="#fff" opacity="0.5" />
         </g>
         <path d="M139 268V372M188.500 268V372" stroke="#d96f00" stroke-width="3" /><path d="M198 328h12M150 328h12" stroke="#17302f" stroke-width="4" stroke-linecap="round" />
         <circle cx="286" cy="332" r="7" fill="#ffe7a3" />{night && <path d="M293 329 440 306V384L293 340Z" class="beam" fill="url(#rt-beam)" />}
         <rect x="278" y="360" width="22" height="9" rx="4.500" fill="#17302f" /><rect x="78" y="360" width="22" height="9" rx="4.500" fill="#17302f" />
       </g>
-      {honk && <g class="baa"><path d="M238 170h64q12 0 12 12v14q0 12-12 12h-42l-14 14 2-14h-10q-12 0-12-12v-14q0-12 12-12Z" fill="#fffaf0" /><text x="270" y="195" text-anchor="middle">咩～</text></g>}
-      <g class="roof-sheep"><SheepHead x={220} y={243} s={0.86} hat="#ffc04d" /></g>
+      {honk && <g class="baa"><path d="M268 176h92q12 0 12 12v14q0 12-12 12h-92q-10 0-12-9l-12-4 12-6v-7q0-12 12-12Z" fill="#fffaf0" /><text x="314" y="202" text-anchor="middle">Kia ora！</text></g>}
+      <g class="driver"><rect x="205" y="257" width="31" height="6" rx="3" fill="#17302f" /><path d="M212 262 214 214h14l1 48Z" fill="#f8cb63" /><path d="M213 246l8-2 1 8-9 3ZM221 230l7-1 1 9-7 1ZM214 226l5-1 1 7-6 1Z" fill="#c9793a" /><AnimalHead animal="giraffe" x={222} y={204} s={0.95} hat="#2f7fb0" /></g>
+      <g class="roof-rider"><Kea x={146} y={237} s={0.8} /></g>
       {[128, 250].map((x) => (
         <g key={x} transform={`translate(${x} 374)`}>
           <circle r="19" fill="#17302f" /><g class="wheel"><circle r="9.500" fill="#fffaf0" /><path d="M0-9V9M-9 0H9" stroke="#17302f" stroke-width="2.500" /></g>

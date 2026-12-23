@@ -41,3 +41,11 @@ test('at closing time the day joins them, marked new until it has been opened', 
   expect(screen.getAllByText('新刊')).toHaveLength(1);
   expect(screen.getByRole('link', { name: /第 3 集.*還沒看/ })).toBeTruthy();
 });
+
+test('a cover stays a secret until its day is over', () => {
+  render(<DiaryShelf trip={nz2027} now={new Date('2027-03-28T20:59:00+13:00')} />);
+  const vols = within(screen.getByRole('list', { name: '南島接龍記' })).getAllByRole('listitem');
+  expect(vols[1].textContent).toContain(nz2027.days[1].title);
+  expect(vols[2].textContent).not.toContain(nz2027.days[2].title);
+  expect(vols[2].querySelector('.cover.is-secret')).toBeTruthy();
+});

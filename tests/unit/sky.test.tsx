@@ -25,9 +25,9 @@ test('a scene paints itself for the hour', () => {
   expect(container.textContent).toBe('dusk');
 });
 
-test('tapping the van makes the sheep call out', () => {
+test('tapping the van makes everyone say hello', () => {
   const { container } = render(<RoadTrip sky="day" />);
   fireEvent.click(container.querySelector('.van')!);
   expect(container.querySelector('.van')!.classList.contains('is-honking')).toBe(true);
-  expect(container.textContent).toContain('咩');
+  expect(container.textContent).toContain('Kia ora');
 });

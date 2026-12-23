@@ -17,13 +17,26 @@ export function diaryState(trip: Trip, day: Day, now: Date): { phase: DiaryPhase
   return { phase: 'open', closeTime };
 }
 
-/** The one sentence a writer gets to see: the end of the story so far, at most 60 characters. */
-export function lastSentence(text: string): string {
-  const parts = text.trim().match(/[^。！？!?\n]+[。！？!?]*/g) ?? [];
-  const last = (parts[parts.length - 1] ?? '').trim();
-  const chars = [...last];
-  return chars.length > 60 ? `…${chars.slice(-60).join('')}` : last;
+export const TAIL_CHARS = 10;
+
+/** All a writer gets to see of the story: its last ten characters. */
+export function lastWords(text: string): string {
+  const chars = [...text.trim().replace(/\s+/g, ' ')];
+  return chars.length > TAIL_CHARS ? `…${chars.slice(-TAIL_CHARS).join('')}` : chars.join('');
 }
+
+/** Closes a part that was left without an ending, so parts read as separate sentences in the book. */
+export function finishSentence(text: string): string {
+  const t = text.trim().replace(/[，、；,;]+$/, '');
+  if (!/[\p{L}\p{N}]$/u.test(t)) return t;
+  return t + (/\p{Script=Han}/u.test(t) ? '。' : '.');
+}
+
+/** How much has been written, which may be told while the words themselves stay hidden. */
+export const progress = (parts: { text: string; authorUid: string }[]) => ({
+  people: new Set(parts.map((p) => p.authorUid)).size,
+  chars: parts.reduce((n, p) => n + [...p.text.replace(/\s/g, '')].length, 0),
+});
 
 export type Pen = { uid: string; expiresAt: Date } | null;
 
