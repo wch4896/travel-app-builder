@@ -25,7 +25,7 @@ const food = (id: string, name: string, nameEn: string, region: RegionId, lat: n
 const list: Place[] = [
   // ---- Christchurch ----
   place('chc-airport', 'transport', '基督城國際機場', 'Christchurch International Airport', 'chc', -43.4895, 172.5323, 'Christchurch Airport'),
-  place('go-rentals', 'transport', 'Go Rentals 機場門市', 'Go Rentals Christchurch Airport', 'chc', -43.4912, 172.5409, 'Go Rentals Christchurch Airport'),
+  place('snap-rentals', 'transport', 'Snap Rentals 機場門市', 'Snap Rentals Christchurch Airport', 'chc', -43.4741, 172.5570, '170 Orchard Road, Harewood, Christchurch'),
   place('chc-supermarket', 'shop', '基督城超市採買', "Pak'nSave Riccarton", 'chc', -43.5309, 172.5927, "Pak'nSave Riccarton Christchurch"),
   place('chc-city', 'spot', '基督城市區', 'Christchurch Central City', 'chc', -43.5321, 172.6362, 'Christchurch Central City'),
   place('avon-punting', 'spot', '雅芳河撐篙船', 'Punting on the Avon', 'chc', -43.5306, 172.6268, 'Punting on the Avon Christchurch'),

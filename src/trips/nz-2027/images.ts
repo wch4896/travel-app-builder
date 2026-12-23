@@ -145,12 +145,12 @@ export const images: Record<string, PlaceImage[]> = {
       "illustrative": true
     }
   ],
-  "go-rentals": [
+  "snap-rentals": [
     {
-      "src": "/places/go-rentals.webp",
-      "author": "Mr.choppers",
-      "license": "CC BY-SA 3.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Kia_Carnival_LX_in_Silky_Silver,_front_left_(cropped).jpg",
+      "src": "/places/snap-rentals.webp",
+      "author": "LuvsMG481",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2008_Mitsubishi_Delica_(JDM_Import)_front.jpg",
       "illustrative": true
     }
   ],

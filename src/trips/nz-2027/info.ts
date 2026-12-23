@@ -26,14 +26,14 @@ export const flights: FlightGroup[] = [
 ];
 
 export const car: CarRental = {
-  company: 'Go Rentals',
-  model: 'Kia Carnival Hybrid 8 人座油電',
-  pickup: '3/26 17:00 基督城機場',
-  dropoff: '4/5 17:00 基督城機場（預計 16:30 抵達還車）',
-  placeId: 'go-rentals',
-  insurance: '零自負額全險（含道路救援）',
+  company: 'Snap Rentals',
+  model: 'Mitsubishi Delica（透過 Planit 預訂）',
+  pickup: '3/26 落地後到機場門市，17:30 前',
+  dropoff: '4/5 16:30 機場門市，17:30 前',
+  placeId: 'snap-rentals',
+  insurance: '方案待確認。基本只含有限保障，零自負額要加購 Simply Better Cover',
   documents: '台灣駕照正本＋國際駕照，第二駕駛需登記',
-  status: 'pending',
+  status: 'booked',
 };
 
 export const drivingRules: string[] = [
@@ -46,6 +46,7 @@ export const drivingRules: string[] = [
 export const emergency: EmergencyContact[] = [
   { label: '紐西蘭緊急電話（警察、救護、消防）', phone: '111', note: '全天候免付費' },
   { label: '非緊急警政專線', phone: '105', note: '輕微事故、失物詢問' },
+  { label: '租車公司 Snap Rentals', phone: '+6492752438', note: '班機延誤、趕不上 17:30 取車，或車子有狀況' },
   { label: '駐紐西蘭台北經濟文化辦事處（威靈頓）急難救助', phone: '+64274495300', note: '護照遺失、緊急領務' },
   { label: '駐奧克蘭台北經濟文化辦事處急難救助', phone: '+64272712700', note: '奧克蘭轉機時的急難' },
   { label: '外交部旅外國人急難救助專線', phone: '+886800085095', note: '24 小時中文接聽' },

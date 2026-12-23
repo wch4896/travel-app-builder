@@ -123,3 +123,9 @@ test('every day has its own diary cover', () => {
   expect(covers).not.toContain(undefined);
   expect(new Set(covers).size).toBe(covers.length);
 });
+
+test('the car is the Snap Rentals Delica, everywhere it is mentioned', () => {
+  expect(nz2027.car).toMatchObject({ company: 'Snap Rentals', status: 'booked', placeId: 'snap-rentals' });
+  expect(JSON.stringify({ ...nz2027, basemap: null })).not.toMatch(/Go Rentals|go-rentals|Carnival/);
+  expect(nz2027.days.flatMap((d) => d.items).filter((i) => i.placeId === 'snap-rentals')).toHaveLength(2);
+});
