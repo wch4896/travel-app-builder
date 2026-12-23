@@ -111,3 +111,15 @@ test('placeVisits says which days a place is on, as plan or as rainy-day backup'
   expect(placeVisits(nz2027, 'lake-matheson')).toEqual([{ dayId: 'd2', dayN: 2, date: '2027-03-27', label: '馬瑟森湖鏡面倒影', when: '下午', backup: false }]);
   expect(placeVisits(nz2027, 'ice-bar')).toEqual([{ dayId: 'd8', dayN: 8, date: '2027-04-02', label: '', when: '', backup: true }]);
 });
+
+test('the plan follows Notion: no Milford Sound, Skyline on 3/31, skydiving booked for 3/29 at 09:30', () => {
+  expect(JSON.stringify({ ...nz2027, basemap: null })).not.toMatch(/米佛|milford/i);
+  expect(nz2027.activities['skyline'].slots.map((s) => s.dayId)).toEqual(['d6']);
+  expect(nz2027.activities['skydive'].slots.map((s) => `${s.dayId} ${s.time}`)).toEqual(['d4 09:30', 'd4 下午', 'd5 上午', 'd8 上午', 'd8 下午']);
+});
+
+test('every day has its own diary cover', () => {
+  const covers = nz2027.days.map((d) => d.cover);
+  expect(covers).not.toContain(undefined);
+  expect(new Set(covers).size).toBe(covers.length);
+});

@@ -76,7 +76,8 @@ test('practice diary: take the pen, add a part, read it back', async ({ page }) 
   await page.getByLabel('你的這一段').fill('出發前先來試寫一段看看會怎樣。');
   await page.getByRole('button', { name: '接上去' }).click();
   await expect(page.getByText('今天已經接了 1 段')).toBeVisible();
-  await page.getByRole('button', { name: '讀整篇' }).click();
+  await page.getByRole('button', { name: '看它變成一本書' }).click();
+  await page.getByRole('button', { name: /翻開/ }).click();
   await expect(page.getByRole('article')).toContainText('出發前先來試寫一段看看會怎樣。');
 });
 

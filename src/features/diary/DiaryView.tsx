@@ -1,6 +1,9 @@
 import { useState } from 'preact/hooks';
 import { Icon } from '../../components/Icon';
 import type { Day, Trip } from '../../trips/types';
+import { md } from '../../lib/dates';
+import { markVolumeRead, seriesName, volumeName } from './book';
+import { BookReader } from './BookReader';
 import { type DiaryPhase, diaryState, lastSentence, MAX_CHARS, type Pen, penState, segmentProblem } from './diary';
 
 export type Segment = { id: string; text: string; authorUid: string; createdAt: Date };
@@ -20,11 +23,6 @@ type Props = {
   onAdd(text: string): void;
 };
 
-function md(date: string) {
-  const [, m, d] = date.split('-').map(Number);
-  return `${m}/${d}`;
-}
-
 /** One day's relay diary: take the pen, see only the last sentence, add yours; read it all after it is sealed. */
 export function DiaryView({ trip, day, me, now, pen, segments, offlineWriting, onTake, onRelease, onAdd }: Props) {
   const [text, setText] = useState('');
@@ -37,7 +35,7 @@ export function DiaryView({ trip, day, me, now, pen, segments, offlineWriting, o
 
   const header = (
     <header class="diary-head">
-      <p class="diary-kicker">{day ? `D${dayN}・${md(day.date)}` : '練習用，出發前隨便寫'}</p>
+      <p class="diary-kicker">{day ? `${seriesName(trip)} ${volumeName(dayN)}，${md(day.date)}` : '練習用，出發前隨便寫'}</p>
       <h1 class="diary-title">{day ? day.title : '試寫日記'}</h1>
     </header>
   );
@@ -46,26 +44,34 @@ export function DiaryView({ trip, day, me, now, pen, segments, offlineWriting, o
     return (
       <div class="diary">
         {header}
-        <p class="diary-note">這一天的日記在 {md(day!.date)} 當天開放，{closeTime} 封筆。</p>
+        <p class="diary-note">這一天的日記在 {md(day!.date)} 當天開放，{closeTime} 封筆後才能翻開。</p>
       </div>
     );
   }
 
   if (phase === 'sealed') {
+    const next = day && trip.days[dayN];
+    const nextOut = next && diaryState(trip, next, now).phase === 'sealed';
     return (
-      <div class="diary">
-        {header}
-        {ordered.length ? (
-          <article class="diary-story">
-            {ordered.map((s) => <p key={s.id}>{s.text}</p>)}
-          </article>
-        ) : (
-          <p class="diary-note">這一天沒有人寫日記。</p>
-        )}
-        <p class="muted diary-foot">{ordered.length} 段，大家輪流接成的。</p>
-        {practice && (
-          <button type="button" class="btn btn-secondary diary-back" onClick={() => setPeek(false)}>回去接著寫</button>
-        )}
+      <div class="diary diary-reading">
+        <h1 class="visually-hidden">{day ? day.title : '試寫日記'}</h1>
+        <BookReader
+          art={day ? day.cover : 'practice'}
+          series={seriesName(trip)}
+          volume={day ? volumeName(dayN) : '試閱本'}
+          title={day ? day.title : '出發前的練習'}
+          date={day ? md(day.date) : '練習用'}
+          parts={ordered}
+          onOpen={() => day && markVolumeRead(trip.id, day.id)}
+          after={practice ? (
+            <button type="button" class="btn btn-secondary" onClick={() => setPeek(false)}>回去接著寫</button>
+          ) : (
+            <>
+              {nextOut && <a class="btn btn-primary" href={`#/diary/${next.id}`}>看{volumeName(dayN + 1)}</a>}
+              <a class="btn btn-secondary" href="#/us">回書架</a>
+            </>
+          )}
+        />
       </div>
     );
   }
@@ -78,7 +84,7 @@ export function DiaryView({ trip, day, me, now, pen, segments, offlineWriting, o
         <section class="diary-waiting">
           <p class="diary-count">{ordered.length ? `今天已經接了 ${ordered.length} 段` : '今天還沒有人寫'}</p>
           <p class="muted">
-            {practice ? '一次一個人寫，只看得到上一句。正式的日記要封筆後才能讀，這篇隨時可以讀。' : `一次一個人寫，只看得到上一句。${closeTime} 封筆後大家一起讀。`}
+            {practice ? '一次一個人寫，只看得到上一句。正式的日記要等當天封筆才能翻開，這本隨時可以。' : `一次一個人寫，只看得到上一句。${closeTime} 封筆後，今天這一集才會出刊。`}
           </p>
           {pens === 'taken' ? (
             <p class="pen-busy" role="status">有人正在寫…</p>
@@ -88,7 +94,7 @@ export function DiaryView({ trip, day, me, now, pen, segments, offlineWriting, o
             </button>
           )}
           {practice && (
-            <button type="button" class="btn btn-secondary diary-take" onClick={() => setPeek(true)}>讀整篇</button>
+            <button type="button" class="btn btn-secondary diary-take" onClick={() => setPeek(true)}>看它變成一本書</button>
           )}
         </section>
       </div>

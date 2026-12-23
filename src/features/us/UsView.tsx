@@ -3,7 +3,7 @@ import { Photo } from '../../components/Photo';
 import type { Trip } from '../../trips/types';
 import { memberByName } from '../../trips/labels';
 import { diaryState } from '../diary/diary';
-import { DiaryCard, PracticeDiaryCard, SealedDiaries } from '../diary/DiaryList';
+import { DiaryCard, DiaryShelf, PracticeDiaryCard } from '../diary/DiaryList';
 import { leaderboard, passportPages, type Stamp } from '../stamps/passport';
 import { StampMark } from '../stamps/StampMark';
 
@@ -93,15 +93,15 @@ function DiarySection({ trip, now }: { trip: Trip; now: Date }) {
     <section class="section">
       <h2 class="section-title">接龍日記</h2>
       {open && (
-        <DiaryCard href={`#/diary/${open.day.id}`} title="今天的接龍日記" text={`一次一個人寫，只看得到上一句，${open.closeTime} 封筆`} />
+        <DiaryCard href={`#/diary/${open.day.id}`} title="今天的接龍日記" text={`一次一個人寫，只看得到上一句，${open.closeTime} 出刊`} />
       )}
       {!started && (
         <>
-          <p class="section-sub">出發當天開始，每天一篇，大家輪流接著寫。</p>
+          <p class="section-sub">出發當天開始，每天一集。大家輪流接著寫，晚上封筆才能翻開。</p>
           <PracticeDiaryCard />
         </>
       )}
-      <SealedDiaries trip={trip} now={now} />
+      <DiaryShelf trip={trip} now={now} />
     </section>
   );
 }

@@ -25,4 +25,5 @@ export const nz2027: Trip = {
   drivingRules,
   basemap,
   emergency,
+  diarySeries: '南島接龍記',
 };

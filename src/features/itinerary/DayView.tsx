@@ -5,16 +5,22 @@ import type { ActivityId, Day, Trip } from '../../trips/types';
 import type { ActivityStatusDoc } from '../activity/resolveActivity';
 import { RouteDiagram } from '../route/RouteDiagram';
 import { StayCard } from '../stays/StayCard';
-import { resolveDay } from '../today/selectToday';
+import { type ResolvedItem, resolveDay } from '../today/selectToday';
 import { DayItemList } from './DayItemList';
 import { Carousel, PlaceTile } from './PlaceCard';
 
 type Props = { trip: Trip; day: Day; statuses: Record<ActivityId, ActivityStatusDoc>; address?: string; onShowMap?(): void };
 
+/** Not a spare slot, nor one that was moved or called off. */
+const happening = (i: ResolvedItem) => !i.slotState || !['standby', 'superseded', 'unneeded', 'cancelled'].includes(i.slotState);
+
 export function DayView({ trip, day, statuses, address, onShowMap }: Props) {
   const items = resolveDay(trip, day, statuses);
   const stay = day.stayId ? trip.stays[day.stayId] : undefined;
-  const alternatives = [...new Set(day.items.map((i) => i.activityId && trip.activities[i.activityId]?.alternative).filter(Boolean))];
+  const alternatives = [...new Set(items.filter(happening).map((i) => {
+    const activity = trip.activities[i.activityId ?? ''];
+    return activity?.slots.find((s) => s.id === i.slotId)?.alternative ?? activity?.alternative;
+  }).filter(Boolean))];
   const backups = day.backups.map((id) => trip.places[id]).filter(Boolean);
   const food = day.food.map((id) => trip.places[id]).filter(Boolean);
   return (

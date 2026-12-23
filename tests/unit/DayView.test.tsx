@@ -43,3 +43,14 @@ test('the part of the day is written once, where it changes', () => {
   render(<DayView trip={nz2027} day={day('d3')} statuses={{}} />);
   expect(screen.getAllByText('下午')).toHaveLength(1);
 });
+
+test('what non-jumpers do instead shows only on the day of the jump, and fits the town', () => {
+  const { unmount } = render(<DayView trip={nz2027} day={day('d8')} statuses={{}} />);
+  expect(screen.queryByText(/不跳傘的人/)).toBeNull();
+  unmount();
+  const moved = render(<DayView trip={nz2027} day={day('d8')} statuses={{ skydive: { status: 'rescheduled', slotId: 'skydive-5', updatedBy: 'paul', updatedAt: new Date(0) } }} />);
+  expect(screen.getByText(/不跳傘的人/).textContent).toMatch(/皇后鎮/);
+  moved.unmount();
+  render(<DayView trip={nz2027} day={day('d4')} statuses={{}} />);
+  expect(screen.getByText(/不跳傘的人/).textContent).toMatch(/迷惑世界/);
+});

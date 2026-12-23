@@ -1,5 +1,6 @@
 import type { Activity } from '../types';
 
+const nzoneAlternative = '不跳傘的人：皇后鎮湖畔散步、逛街';
 const skydivers = ['paul', 'misky', 'charlie'];
 
 const list: Activity[] = [
@@ -24,12 +25,11 @@ const list: Activity[] = [
     participants: skydivers,
     alternative: '不跳傘的人：迷惑世界、孤獨樹湖畔散步、Rippon 酒莊品酒（需官網預約）',
     slots: [
-      { id: 'skydive-1', dayId: 'd3', time: '下午', label: '第 1 次機會：Skydive Wanaka 下午場', provider: 'Skydive Wanaka' },
-      { id: 'skydive-2', dayId: 'd4', time: '上午', label: '第 2 次機會：Skydive Wanaka 上午場', provider: 'Skydive Wanaka' },
-      { id: 'skydive-3', dayId: 'd4', time: '下午', label: '第 3 次機會：Skydive Wanaka 下午場', provider: 'Skydive Wanaka' },
-      { id: 'skydive-4', dayId: 'd5', time: '上午', label: '第 4 次機會：Skydive Wanaka 上午場', provider: 'Skydive Wanaka' },
-      { id: 'skydive-5', dayId: 'd8', time: '上午', label: '第 5 次機會：NZONE 皇后鎮上午場', provider: 'NZONE' },
-      { id: 'skydive-6', dayId: 'd8', time: '下午', label: '第 6 次機會：NZONE 皇后鎮下午場', provider: 'NZONE' },
+      { id: 'skydive-2', dayId: 'd4', time: '09:30', label: '正式場次：Skydive Wanaka 09:30，12,000 呎', provider: 'Skydive Wanaka' },
+      { id: 'skydive-3', dayId: 'd4', time: '下午', label: '改期 1：Skydive Wanaka 同日下午場', provider: 'Skydive Wanaka' },
+      { id: 'skydive-4', dayId: 'd5', time: '上午', label: '改期 2：Skydive Wanaka 上午場', provider: 'Skydive Wanaka' },
+      { id: 'skydive-5', dayId: 'd8', time: '上午', label: '最後備案：NZONE 皇后鎮上午場', provider: 'NZONE', alternative: nzoneAlternative },
+      { id: 'skydive-6', dayId: 'd8', time: '下午', label: '最後備案：NZONE 皇后鎮下午場', provider: 'NZONE', alternative: nzoneAlternative },
     ],
   },
   {
@@ -52,14 +52,6 @@ const list: Activity[] = [
     slots: [{ id: 'glowworm-1', dayId: 'd5', time: '晚上', label: 'RealNZ 晚場', provider: 'RealNZ' }],
   },
   {
-    id: 'milford',
-    name: '米佛峽灣巴士＋遊船',
-    placeId: 'milford-sound',
-    weatherDependent: false,
-    tentative: true,
-    slots: [{ id: 'milford-1', dayId: 'd6', time: '08:00', label: '蒂阿瑙 08:00 巴士出發' }],
-  },
-  {
     id: 'dart-river',
     name: 'Dart River Funyak＋噴射快艇',
     placeId: 'dart-river',
@@ -71,7 +63,7 @@ const list: Activity[] = [
     name: 'Skyline 纜車＋斜坡滑車',
     placeId: 'skyline',
     weatherDependent: false,
-    slots: [{ id: 'skyline-1', dayId: 'd8', time: '彈性', label: '時間彈性，可現場買票' }],
+    slots: [{ id: 'skyline-1', dayId: 'd6', time: '下午', label: '官網買票，滑車選下午時段' }],
   },
 ];
 

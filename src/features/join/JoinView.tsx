@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { RoadTrip } from '../../components/RoadTrip';
 import { useOnline } from '../../lib/useOnline';
 import { parseInviteCode, type Session } from '../../lib/session';
 import { tripEntry } from '../../trips/registry';
@@ -64,12 +65,13 @@ export function JoinView({ onJoined, join, onCancel }: Props) {
 
   return (
     <main class="join">
-      <section class="join-hero">
-        <img class="join-photo" src="/places/lake-pukaki.webp" alt="" aria-hidden="true" />
-        <div class="join-shade" aria-hidden="true" />
+      <section class="scene join-hero">
+        <RoadTrip />
+        <div class="scene-text">
         <p class="join-kicker">{entry ? `${entry.emoji} ${entry.startDate.slice(0, 4)}` : 'Kia ora'}</p>
         <h1 class="join-title">{entry ? entry.title : '加入你們的旅程'}</h1>
         <p class="join-lede">{entry ? '最後一步，告訴大家你是誰。' : '輸入朋友給你的邀請碼，行程、地圖和大家的進度就會出現在這裡。'}</p>
+        </div>
       </section>
 
       <section class="join-sheet">

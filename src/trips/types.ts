@@ -39,7 +39,7 @@ export interface Place {
   weatherUrl?: string;
 }
 
-export interface ActivitySlot { id: string; dayId: DayId; time: string; label: string; provider?: string }
+export interface ActivitySlot { id: string; dayId: DayId; time: string; label: string; provider?: string; /** Overrides the activity's own `alternative`. */ alternative?: string }
 
 export interface Activity {
   id: ActivityId;
@@ -66,8 +66,12 @@ export interface DayItem {
   note?: string;
 }
 
+/** The drawing on a day's diary cover. */
+export type CoverArt = 'van' | 'glacier' | 'tree' | 'parachute' | 'glowworm' | 'gondola' | 'raft' | 'leaves' | 'peak' | 'church' | 'plane' | 'practice';
+
 export interface Day {
   id: DayId;
+  cover?: CoverArt;
   date: string;
   title: string;
   driveHours?: number;
@@ -143,4 +147,6 @@ export interface Trip {
   drivingRules: string[];
   basemap?: Basemap;
   emergency: EmergencyContact[];
+  /** Name of the book series the daily diaries make up. */
+  diarySeries?: string;
 }

@@ -249,17 +249,6 @@ export const placeContent: Record<string, Pick<Place, 'summary' | 'rating' | 'ta
       "國寶瀕危鳥類"
     ]
   },
-  "milford-sound": {
-    "summary": "穿行於冰川雕鑿的壯闊峽灣中，近距離衝入斯特靈瀑布巨浪水氣，尋找野生海豹、海豚與峽灣企鵝。",
-    "rating": {
-      "score": 4.7,
-      "count": "1,240"
-    },
-    "tags": [
-      "米佛峽灣",
-      "世界第八大奇蹟"
-    ]
-  },
   "glenorchy": {
     "summary": "坐落於瓦卡蒂普湖最北端的小木屋，背景是倒映湖中的壯麗雪山，是無數明信片取景經典。",
     "rating": {
@@ -794,9 +783,9 @@ export const placeContent: Record<string, Pick<Place, 'summary' | 'rating' | 'ta
     ]
   },
   "te-anau": {
-    "summary": "前往米佛峽灣前的最後一個小鎮，湖畔步道、螢火蟲洞碼頭與超市都在鎮中心。",
+    "summary": "南島最大湖邊的安靜小鎮，湖畔步道、螢火蟲洞碼頭與超市都在鎮中心。",
     "tags": [
-      "峽灣門戶"
+      "湖畔小鎮"
     ]
   },
   "teanau-lakeside": {
@@ -865,7 +854,7 @@ export const stayContent: Record<string, Pick<Stay, 'title' | 'subtitle' | 'summ
   "stay-te-anau": {
     "title": "Te Anau 蒂阿瑙溫馨住宅",
     "subtitle": "Te Anau Lakeside Residence",
-    "summary": "安靜舒適住宅，位置極佳，步行即可抵達 RealNZ 蒂阿瑙螢火蟲遊船碼頭與湖畔餐廳，為明日清晨前往米佛峽灣儲備充沛體力。",
+    "summary": "安靜舒適住宅，位置極佳，步行即可抵達 RealNZ 蒂阿瑙螢火蟲遊船碼頭與湖畔餐廳，隔天睡飽再出發。",
     "address": "Te Anau 小鎮湖畔街區（離螢火蟲遊船碼頭步行 5 分鐘）"
   },
   "stay-queenstown": {
