@@ -2,6 +2,175 @@ import type { PlaceImage } from '../types';
 
 // Openly licensed photos from Wikimedia Commons, resized to 800px WebP (public/places/).
 export const images: Record<string, PlaceImage[]> = {
+  "food-chop-shop": [
+    {
+      "src": "/places/food-chop-shop.webp",
+      "author": "Biser Todorov",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_poached_eggs_on_bread.jpg",
+      "illustrative": true
+    }
+  ],
+  "food-big-fig": [
+    {
+      "src": "/places/food-big-fig.webp",
+      "author": "Kent Wang from Barcelona, Spain",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andorra_(42695280575).jpg",
+      "illustrative": true
+    }
+  ],
+  "food-betsey-jane": [
+    {
+      "src": "/places/food-betsey-jane.webp",
+      "author": "Kgbo",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lamb_shank_at_the_Southern_Hotel,_Toowoomba,_Queensland_2024,_01.jpg",
+      "illustrative": true
+    }
+  ],
+  "food-fat-duck": [
+    {
+      "src": "/places/food-fat-duck.webp",
+      "author": "Peachyeung316",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lamb_Shank_with_Purple_vegetables_and_Potato.jpg",
+      "illustrative": true
+    }
+  ],
+  "food-shawtys": [
+    {
+      "src": "/places/food-shawtys.webp",
+      "author": "Ralph Daily",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:00_French_Toast.jpg",
+      "illustrative": true
+    }
+  ],
+  "food-hermitage-resto": [
+    {
+      "src": "/places/food-hermitage-resto.webp",
+      "author": "W. Bulach",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:00_1700_Aoraki_Mount_Cook,The_Hermitage_-_Mount-Cook-Nationalpark.jpg"
+    }
+  ],
+  "food-botswana": [
+    {
+      "src": "/places/food-botswana.webp",
+      "author": "pelican from Tokyo, Japan",
+      "license": "CC BY-SA 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beef_steak_(30715255916).jpg",
+      "illustrative": true
+    }
+  ],
+  "food-eriks-fish": [
+    {
+      "src": "/places/food-eriks-fish.webp",
+      "author": "Tim Reckmann from Hamm, Deutschland",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fish_and_Chips_(27926684872).jpg",
+      "illustrative": true
+    }
+  ],
+  "food-flame-grill": [
+    {
+      "src": "/places/food-flame-grill.webp",
+      "author": "N509FZ",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BBQ_pork_half_ribs_at_New_Yorker_Steak_and_Salad,_Beijing_Xitieying_(20210920190149).jpg",
+      "illustrative": true
+    }
+  ],
+  "food-paradiso-pizza": [
+    {
+      "src": "/places/food-paradiso-pizza.webp",
+      "author": "Missvain",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:L%27Oro_di_Napoli_-_January_2025_-_Sarah_Stierch_17.jpg",
+      "illustrative": true
+    }
+  ],
+  "food-miles-better": [
+    {
+      "src": "/places/food-miles-better.webp",
+      "author": "Grendelkhan",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meat_pie_and_mashed_potatoes_at_a_pub_in_Dublin.jpg",
+      "illustrative": true
+    }
+  ],
+  "food-snake-bite": [
+    {
+      "src": "/places/food-snake-bite.webp",
+      "author": "Scottb211 from Gaylord, Michigan, U.S.A.",
+      "license": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Book_of_Beer_(34037679593).jpg",
+      "illustrative": true
+    }
+  ],
+  "food-black-peak": [
+    {
+      "src": "/places/food-black-peak.webp",
+      "author": "AlphaLemur",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ice_cream_in_cones.jpg",
+      "illustrative": true
+    }
+  ],
+  "food-pembroke": [
+    {
+      "src": "/places/food-pembroke.webp",
+      "author": "Georges Seguin (Okki)",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mille-feuille_20100916.jpg",
+      "illustrative": true
+    }
+  ],
+  "food-hokitika-sandwich": [
+    {
+      "src": "/places/food-hokitika-sandwich.webp",
+      "author": "Logan Frick",
+      "license": "CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pastrami_Reuben_from_Brent%27s_Deli.jpg",
+      "illustrative": true
+    }
+  ],
+  "ice-bar": [
+    {
+      "src": "/places/ice-bar.webp",
+      "author": "Michelle Maria",
+      "license": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Ice_Bar_Queenstown,_New_Zealand_-_panoramio.jpg",
+      "illustrative": true
+    }
+  ],
+  "go-rentals": [
+    {
+      "src": "/places/go-rentals.webp",
+      "author": "Mr.choppers",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Kia_Carnival_LX_in_Silky_Silver,_front_left_(cropped).jpg",
+      "illustrative": true
+    }
+  ],
+  "chc-supermarket": [
+    {
+      "src": "/places/chc-supermarket.webp",
+      "author": "Andykatib",
+      "license": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pak%27nSave_supermarket_Dunedin,_10_Dec_2025.jpg",
+      "illustrative": true
+    }
+  ],
+  "chc-airport": [
+    {
+      "src": "/places/chc-airport.webp",
+      "author": "CHCBOY",
+      "license": "CC BY-SA 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_new_terminal_at_Christchurch.JPG"
+    }
+  ],
   "chc-city": [
     {
       "src": "/places/chc-city.webp",
