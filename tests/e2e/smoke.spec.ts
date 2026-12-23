@@ -48,6 +48,8 @@ test('a wrong code is rejected by the server and a retry with the right one work
 
 test('the trip switcher lists this trip and offers to join another', async ({ page }) => {
   await join(page);
+  await page.getByRole('link', { name: '資訊' }).click();
+  await expect(page.getByRole('link', { name: /111/ })).toHaveAttribute('href', 'tel:111');
   await page.getByRole('button', { name: /切換旅程/ }).click();
   await expect(page.getByRole('button', { name: /輸入邀請碼加入新旅程/ })).toBeVisible();
   await page.keyboard.press('Escape');
@@ -76,4 +78,20 @@ test('practice diary: take the pen, add a part, read it back', async ({ page }) 
   await expect(page.getByText('今天已經接了 1 段')).toBeVisible();
   await page.getByRole('button', { name: '讀整篇' }).click();
   await expect(page.getByRole('article')).toContainText('出發前先來試寫一段看看會怎樣。');
+});
+
+test('looking at a place and closing it returns to where I was', async ({ page }) => {
+  await join(page);
+  await page.getByRole('link', { name: '我們' }).click();
+  await page.getByRole('button', { name: /看全部/ }).click();
+  const place = page.locator('.passport-page').last();
+  await place.scrollIntoViewIfNeeded();
+  const y = await page.evaluate(() => scrollY);
+  expect(y).toBeGreaterThan(200);
+  await place.click();
+  await page.getByRole('button', { name: /關閉|返回/ }).click();
+  await expect(page.getByRole('heading', { name: '我們' })).toBeAttached();
+  expect(Math.abs((await page.evaluate(() => scrollY)) - y)).toBeLessThan(5);
+  await page.getByRole('link', { name: '行程', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
 });

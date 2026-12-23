@@ -18,24 +18,10 @@ export const flights: FlightGroup[] = [
   {
     id: 'sin',
     label: '新加坡出發',
-    memberIds: ['paul'],
+    memberIds: members.map((m) => m.id),
     outbound: [toChc],
     inbound: homeViaAkl,
     baggage: '每人託運 2 件（每件 ≤ 23kg）＋ 手提 7kg',
-  },
-  {
-    id: 'tpe',
-    label: '台灣出發（3/25 先飛新加坡會合）',
-    memberIds: ['misky', 'mason', 'mickey', 'charlie'],
-    outbound: [
-      { flightNo: '待補', from: 'TPE 桃園', to: 'SIN 新加坡樟宜', depart: '3/25', arrive: '3/25', note: '台灣飛新加坡的航班編號與時刻待補' },
-      toChc,
-    ],
-    inbound: [
-      ...homeViaAkl,
-      { flightNo: '待補', from: 'SIN 新加坡樟宜', to: 'TPE 桃園', depart: '4/6', arrive: '4/6', note: '新加坡回台灣的航班待補' },
-    ],
-    baggage: '每人託運 2 件（每件 ≤ 23kg）＋ 手提 7kg（台灣↔新加坡段請依該航班規定）',
   },
 ];
 

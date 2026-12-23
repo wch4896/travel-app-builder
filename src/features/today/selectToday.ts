@@ -75,6 +75,7 @@ export function selectToday(trip: Trip, now: Date, statuses: Record<ActivityId, 
   const nowMin = minutes(zonedTime(now, trip.timeZone)) ?? 0;
   // An exact-time item is "next" until it starts; a part-of-day item until that part ends.
   const nextItem = items.find((i) => {
+    if (i.slotState === 'standby') return false; // a backup, until the group moves the activity to it
     if (i.slotState && SKIP.has(i.slotState)) return false;
     if (i.time) return (minutes(i.time) ?? Infinity) > nowMin;
     return i.period ? PERIOD_END[i.period] > nowMin : true;

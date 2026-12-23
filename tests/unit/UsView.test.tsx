@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/preact';
+import { fireEvent, render, screen } from '@testing-library/preact';
 import { UsView } from '../../src/features/us/UsView';
 import { passportPages } from '../../src/features/stamps/passport';
 import { nz2027 } from '../../src/trips/nz-2027';
@@ -41,4 +41,14 @@ test('before the trip: the diary waits for day one', () => {
 test('before the trip there is a practice diary to try', () => {
   render(<UsView trip={nz2027} me={{ uid: 'u1', name: 'Paul' }} stamps={[]} now={new Date('2026-12-09T12:00:00+13:00')} />);
   expect(screen.getByRole('link', { name: /試寫日記/ }).getAttribute('href')).toBe('#/diary/practice');
+});
+
+test('the diary comes before the passport, which starts short', () => {
+  render(<UsView trip={nz2027} me={{ uid: 'u1', name: 'Paul' }} stamps={[]} />);
+  const h = screen.getAllByRole('heading', { level: 2 }).map((x) => x.textContent);
+  expect(h.indexOf('接龍日記')).toBeLessThan(h.indexOf('Paul 的護照'));
+  const places = () => screen.getAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('#/place/')).length;
+  expect(places()).toBe(6);
+  fireEvent.click(screen.getByRole('button', { name: /看全部/ }));
+  expect(places()).toBe(passportPages(nz2027, [], 'u1').length);
 });

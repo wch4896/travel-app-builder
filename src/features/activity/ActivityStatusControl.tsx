@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { md } from '../../lib/dates';
 import type { Activity, Trip } from '../../trips/types';
 import { type ActivityStatusDoc, resolveActivity } from './resolveActivity';
 
@@ -31,7 +32,10 @@ export function ActivityStatusControl({ trip, activity, status, me, onSet }: Pro
   const later = activity.slots.slice(activeIdx + 1);
   const slot = activity.slots[activeIdx];
   const who = status && (status.byName ?? trip.members.find((m) => m.id === status.updatedBy)?.name);
-  const dayOf = (dayId: string) => trip.days.find((d) => d.id === dayId);
+  const day = (dayId: string) => {
+    const d = trip.days.find((x) => x.id === dayId);
+    return d ? md(d.date) : '';
+  };
 
   const set = (next: Next) => {
     setFailed(false);
@@ -46,7 +50,7 @@ export function ActivityStatusControl({ trip, activity, status, me, onSet }: Pro
     <div class="status-control">
       <p class="status-now">
         <strong>{LABEL[r.status]}</strong>
-        {r.status !== 'cancelled' && slot && ` · ${dayOf(slot.dayId)?.date.slice(5) ?? ''} ${slot.label}`}
+        {r.status !== 'cancelled' && slot && ` · ${day(slot.dayId)} ${slot.label}`}
       </p>
       {status?.note && <p class="status-note">「{status.note}」</p>}
       {who && status && (
@@ -84,7 +88,7 @@ export function ActivityStatusControl({ trip, activity, status, me, onSet }: Pro
             {later.map((s) => (
               <label key={s.id} class="status-slot">
                 <input type="radio" name="slot" value={s.id} checked={target === s.id} onChange={() => setTarget(s.id)} />
-                {dayOf(s.dayId)?.date.slice(5)} {s.label}
+                {day(s.dayId)} {s.label}
               </label>
             ))}
           </fieldset>

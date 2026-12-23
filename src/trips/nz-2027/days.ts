@@ -5,7 +5,7 @@ export const days: Day[] = [
   {
     id: 'd1',
     date: '2027-03-26',
-    title: '基督城 ➔ 霍基蒂卡',
+    title: '基督城 → 霍基蒂卡',
     driveHours: 3.5,
     driveKm: 250,
     weatherUrl: 'https://www.metservice.com/towns-cities/locations/hokitika',
@@ -26,7 +26,7 @@ export const days: Day[] = [
   {
     id: 'd2',
     date: '2027-03-27',
-    title: '霍基蒂卡 ➔ 法蘭茲約瑟夫',
+    title: '霍基蒂卡 → 法蘭茲約瑟夫',
     driveHours: 2,
     driveKm: 135,
     weatherUrl: 'https://www.metservice.com/towns-cities/locations/franz-josef',
@@ -47,7 +47,7 @@ export const days: Day[] = [
   {
     id: 'd3',
     date: '2027-03-28',
-    title: '法蘭茲約瑟夫 ➔ 瓦納卡',
+    title: '法蘭茲約瑟夫 → 瓦納卡',
     driveHours: 3.5,
     driveKm: 285,
     weatherUrl: 'https://www.metservice.com/towns-cities/locations/wanaka',
@@ -85,7 +85,7 @@ export const days: Day[] = [
   {
     id: 'd5',
     date: '2027-03-30',
-    title: '瓦納卡 ➔ 蒂阿瑙',
+    title: '瓦納卡 → 蒂阿瑙',
     driveHours: 3,
     driveKm: 230,
     weatherUrl: 'https://www.metservice.com/towns-cities/locations/te-anau',
@@ -103,7 +103,7 @@ export const days: Day[] = [
   {
     id: 'd6',
     date: '2027-03-31',
-    title: '蒂阿瑙 ➔ 米佛峽灣 ➔ 皇后鎮',
+    title: '蒂阿瑙 → 米佛峽灣 → 皇后鎮',
     driveHours: 2,
     driveKm: 170,
     weatherUrl: 'https://www.metservice.com/towns-cities/locations/milford-sound',
@@ -160,7 +160,7 @@ export const days: Day[] = [
   {
     id: 'd9',
     date: '2027-04-03',
-    title: '皇后鎮 ➔ 庫克山 ➔ 特威澤爾',
+    title: '皇后鎮 → 庫克山 → 特威澤爾',
     driveHours: 4,
     driveKm: 330,
     weatherUrl: 'https://www.metservice.com/national-parks/aoraki-mount-cook',
@@ -180,7 +180,7 @@ export const days: Day[] = [
   {
     id: 'd10',
     date: '2027-04-04',
-    title: '庫克山 ➔ 特卡波 ➔ 費爾利',
+    title: '庫克山 → 特卡波 → 費爾利',
     driveHours: 2,
     driveKm: 160,
     weatherUrl: 'https://www.metservice.com/towns-cities/locations/lake-tekapo',
@@ -201,7 +201,7 @@ export const days: Day[] = [
   {
     id: 'd11',
     date: '2027-04-05',
-    title: '費爾利 ➔ 基督城 · 賦歸',
+    title: '費爾利 → 基督城 · 賦歸',
     driveHours: 3,
     driveKm: 190,
     weatherUrl: 'https://www.metservice.com/towns-cities/locations/christchurch',

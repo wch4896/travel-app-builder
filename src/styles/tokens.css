@@ -2,22 +2,24 @@
   /* Brand: the navy and orange from the original trip page, used with more restraint. */
   --ink: #0d2236;
   --ink-2: #4b5a69;
-  --ink-3: #8593a1;
+  --ink-3: #5c6b79;
   --navy: #002b49;
   --navy-deep: #001a2e;
   --orange: #ff8a00;
   --orange-press: #e67a00;
-  --orange-wash: #fff4e6;
+  --orange-ink: #a34f00; /* orange as text; the bright one is for fills and lines */
+  --on-orange: #00223b;
+  --orange-wash: #fff1de;
   --green: #12805c;
   --green-wash: #e8f6f0;
   --red: #c4320a;
   --red-wash: #fef1ec;
 
-  --page: #ffffff;
+  --page: #eff3f7;
   --surface: #ffffff;
-  --fill: #f3f5f7;
-  --fill-2: #e9edf1;
-  --line: #e6e9ed;
+  --fill: #e8edf2;
+  --fill-2: #d9e1e9;
+  --line: #dfe5eb;
   --scrim: rgba(0, 18, 32, 0.45);
 
   --r-xs: 8px;
@@ -26,7 +28,7 @@
   --r-lg: 24px;
   --r-pill: 999px;
 
-  --shadow-1: 0 1px 2px rgba(13, 34, 54, 0.06), 0 6px 16px rgba(13, 34, 54, 0.06);
+  --shadow-1: 0 1px 2px rgba(13, 34, 54, 0.05), 0 4px 14px rgba(13, 34, 54, 0.05);
   --shadow-2: 0 8px 28px rgba(13, 34, 54, 0.14);
   --shadow-bar: 0 -1px 0 var(--line);
 
@@ -42,7 +44,12 @@
   :root {
     --ink: #eef2f6;
     --ink-2: #b4c0cc;
-    --ink-3: #7d8a97;
+    --ink-3: #95a3b0;
+    --navy: #1b3f60;
+    --navy-deep: #12304b;
+    --orange-ink: #ffab4a;
+    --green: #58c79c;
+    --red: #ff8f70;
     --orange-wash: #3a2810;
     --green-wash: #10301f;
     --red-wash: #3a1810;
