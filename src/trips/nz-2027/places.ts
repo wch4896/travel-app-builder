@@ -74,9 +74,6 @@ const list: Place[] = [
   place('teanau-glowworm', 'spot', '蒂阿瑙螢火蟲洞', 'Te Anau Glowworm Caves (RealNZ)', 'teanau', -45.4159, 167.7187, 'RealNZ Te Anau Visitor Centre'),
   place('teanau-bird', 'spot', '蒂阿瑙鳥類保護區', 'Te Anau Bird Sanctuary', 'teanau', -45.4241, 167.7140, 'Te Anau Bird Sanctuary'),
   place('teanau-lakeside', 'spot', '蒂阿瑙湖畔步道', 'Te Anau Lakeside Walk', 'teanau', -45.4170, 167.7160, 'Te Anau Lakefront'),
-  place('milford-sound', 'spot', '米佛峽灣遊船', 'Milford Sound', 'teanau', -44.6715, 167.9256, 'Milford Sound Visitor Terminal', {
-    weatherUrl: 'https://www.metservice.com/towns-cities/locations/milford-sound',
-  }),
 
   // ---- Queenstown ----
   place('queenstown', 'spot', '皇后鎮', 'Queenstown', 'queenstown', -45.0312, 168.6626, 'Queenstown', {

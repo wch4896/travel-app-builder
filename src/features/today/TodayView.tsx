@@ -1,5 +1,6 @@
 import { Icon } from '../../components/Icon';
 import { Photo } from '../../components/Photo';
+import { RoadTrip } from '../../components/RoadTrip';
 import { RoadRibbon } from '../../components/RoadRibbon';
 import { md, weekday as wd } from '../../lib/dates';
 import { zonedTime } from '../../lib/nzTime';
@@ -13,7 +14,7 @@ import type { ActivityStatusDoc } from '../activity/resolveActivity';
 import { setActivityStatus } from '../activity/useActivityStatus';
 import { DayItemList } from '../itinerary/DayItemList';
 import { diaryState } from '../diary/diary';
-import { DiaryCard, PracticeDiaryCard, SealedDiaries } from '../diary/DiaryList';
+import { DiaryCard, DiaryShelf, PracticeDiaryCard } from '../diary/DiaryList';
 import { FlightCard } from '../info/FlightCard';
 import { flightOn, lateNightWarning } from '../info/flights';
 import type { PrivateState } from '../info/usePrivateDetails';
@@ -53,17 +54,19 @@ export function TodayView({ trip, session, statuses, stamps, expenses, priv }: P
 
   if (model.phase === 'before') {
     const flight = trip.flights[0];
-    const cover = trip.places['lake-pukaki'] ?? dayCover(trip, trip.days[0]);
     return (
       <div class="today">
-        <Hero place={cover}>
+        <section class="scene scene-count">
+          <RoadTrip />
+          <div class="scene-text">
           <p class="hero-kicker">Kia ora，{session.name}</p>
           <h1 class="hero-title">
             <span class="hero-num">{model.daysToGo}</span>
             <span class="hero-unit">天後出發</span>
           </h1>
           <p class="hero-sub">{md(trip.startDate)}–{md(trip.endDate)} · {trip.days.length} 天 · 自駕約 {totalKm.toLocaleString()} km</p>
-        </Hero>
+          </div>
+        </section>
 
         {flight && (
           <section class="section">
@@ -123,7 +126,7 @@ export function TodayView({ trip, session, statuses, stamps, expenses, priv }: P
         </section>
         <section class="section">
           <h2 class="section-title">一起寫的日記</h2>
-          <SealedDiaries trip={trip} now={now} />
+          <DiaryShelf trip={trip} now={now} wrap />
         </section>
       </div>
     );
@@ -134,6 +137,7 @@ export function TodayView({ trip, session, statuses, stamps, expenses, priv }: P
   const flight = flightOn(trip, day, now);
   const waiting = flight?.way === 'outbound'; // still flying in: nothing to drive to yet
   const diary = diaryState(trip, day, now);
+  const out = diary.phase === 'sealed' && !waiting;
   const evening = diary.phase === 'open' && !waiting && zonedTime(now, trip.timeZone) >= EVENING;
   const address = stay && priv.status === 'ready' ? priv.data.stays?.[stay.id]?.address : undefined;
   const nextPlace = nextItem?.placeId ? trip.places[nextItem.placeId] : undefined;
@@ -195,13 +199,19 @@ export function TodayView({ trip, session, statuses, stamps, expenses, priv }: P
         </section>
       )}
 
+      {out && (
+        <section class="evening">
+          <DiaryCard href={toHash({ tab: 'diary', dayId: day.id })} title={`第 ${dayNumber} 集出刊了`} text="今天的日記封筆了，翻開來看" icon="book" />
+        </section>
+      )}
+
       <nav class="quick" aria-label="常用">
         <a href="#/split/new"><Icon name="plus" size={20} />記一筆</a>
         {day.weatherUrl && <a href={day.weatherUrl} target="_blank" rel="noopener noreferrer"><Icon name="cloud" size={20} />天氣預報</a>}
         <a href={toHash({ tab: 'itinerary', dayId: day.id })}><Icon name="food" size={20} />備案與美食</a>
       </nav>
 
-      {evening && tonight}
+      {(evening || out) && tonight}
 
       <section class="section">
         <h2 class="section-title">今天的行程</h2>
@@ -225,7 +235,7 @@ export function TodayView({ trip, session, statuses, stamps, expenses, priv }: P
         </details>
       ))}
 
-      {!evening && tonight}
+      {!evening && !out && tonight}
 
       <section class="section">
         <h2 class="section-title">今天的路線</h2>

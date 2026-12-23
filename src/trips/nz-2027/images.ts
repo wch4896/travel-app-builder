@@ -387,14 +387,6 @@ export const images: Record<string, PlaceImage[]> = {
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_from_Lakefront_Lodge_over_lake.jpg"
     }
   ],
-  "milford-sound": [
-    {
-      "src": "/places/milford-sound.webp",
-      "author": "MurielBendel",
-      "license": "CC BY-SA 4.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milford_Sound_Mitre_Peak_Cabbage_tree_Toetoe.JPG"
-    }
-  ],
   "queenstown": [
     {
       "src": "/places/queenstown.webp",

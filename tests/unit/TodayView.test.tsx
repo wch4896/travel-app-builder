@@ -54,3 +54,9 @@ test('after: a real look back instead of a promise', () => {
   expect(screen.queryByText(/即將登場/)).toBeNull();
   expect(screen.getByRole('link', { name: /D11/ }).getAttribute('href')).toBe('#/diary/d11');
 });
+
+test('once the diary is sealed, today offers the new volume', () => {
+  show('2027-03-28T21:30:00+13:00');
+  expect(screen.queryByRole('link', { name: /今天的接龍日記/ })).toBeNull();
+  expect(screen.getByRole('link', { name: /第 3 集出刊了/ }).getAttribute('href')).toBe('#/diary/d3');
+});

@@ -24,6 +24,15 @@
   --land: #fbfcfa;
   --shore: #a9c3d2;
   --scrim: rgba(0, 18, 32, 0.45);
+  /* The road trip drawing */
+  --sc-sky-1: #aedcf0;
+  --sc-sky-2: #fdf0d5;
+  --sc-cloud: #ffffff;
+  --sc-peak: #a5c3d8;
+  --sc-hill-1: #94cba0;
+  --sc-hill-2: #64ae82;
+  --sc-tree: #3b8463;
+  --sc-road: #5d6f82;
 
   --r-xs: 8px;
   --r-sm: 12px;
@@ -64,6 +73,14 @@
     --water: #10293d;
     --land: #223648;
     --shore: #3c566b;
+    --sc-sky-1: #0c1c38;
+    --sc-sky-2: #35467a;
+    --sc-cloud: #41558a;
+    --sc-peak: #50659a;
+    --sc-hill-1: #2c5a5c;
+    --sc-hill-2: #1f4849;
+    --sc-tree: #173a40;
+    --sc-road: #1a2838;
     --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-2: 0 8px 28px rgba(0, 0, 0, 0.5);
   }

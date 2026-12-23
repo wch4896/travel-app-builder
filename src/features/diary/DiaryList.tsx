@@ -1,12 +1,15 @@
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import { Icon } from '../../components/Icon';
 import { md } from '../../lib/dates';
 import type { Trip } from '../../trips/types';
+import { readVolumes, seriesName, volumeName } from './book';
+import { BookCover } from './BookCover';
 import { diaryState } from './diary';
 
-export function DiaryCard({ href, title, text }: { href: string; title: string; text: string }) {
+export function DiaryCard({ href, title, text, icon = 'pen' }: { href: string; title: string; text: string; icon?: 'pen' | 'book' }) {
   return (
     <a class="diary-card" href={href} aria-label={`${title}，${text}`}>
-      <span class="diary-card-icon"><Icon name="pen" size={22} /></span>
+      <span class="diary-card-icon"><Icon name={icon} size={22} /></span>
       <span class="diary-card-body">
         <strong>{title}</strong>
         <span>{text}</span>
@@ -16,24 +19,40 @@ export function DiaryCard({ href, title, text }: { href: string; title: string; 
 }
 
 export const PracticeDiaryCard = () => (
-  <DiaryCard href="#/diary/practice" title="試寫日記" text="先練習怎麼接龍，這篇隨時可以讀" />
+  <DiaryCard href="#/diary/practice" title="試寫日記" text="練習怎麼接龍，寫完看它變成一本書" />
 );
 
-/** The days whose diary is sealed and can be read, latest first. */
-export function SealedDiaries({ trip, now }: { trip: Trip; now: Date }) {
-  const sealed = trip.days.map((day, i) => ({ day, n: i + 1 })).filter(({ day }) => diaryState(trip, day, now).phase === 'sealed').reverse();
-  if (sealed.length === 0) return null;
+/** The whole series on a shelf, one volume a day. A volume can be opened only once its day is sealed. */
+export function DiaryShelf({ trip, now, wrap }: { trip: Trip; now: Date; wrap?: boolean }) {
+  const read = readVolumes(trip.id);
+  const vols = trip.days.map((day, i) => ({ day, n: i + 1, ...diaryState(trip, day, now) }));
+  const latest = vols.filter((v) => v.phase === 'sealed').length - 1;
+  const shelf = useRef<HTMLUListElement>(null);
+  // Start at the newest volume instead of the first.
+  useLayoutEffect(() => {
+    const el = shelf.current;
+    const book = el?.children[Math.max(0, latest)] as HTMLElement | undefined;
+    if (el && book && !wrap) el.scrollLeft = book.offsetLeft - el.offsetLeft - 20;
+  }, [latest, wrap]);
   return (
-    <ul class="diary-days">
-      {sealed.map(({ day, n }) => (
-        <li key={day.id}>
-          <a href={`#/diary/${day.id}`} class="diary-day">
-            <span class="diary-day-n">D{n}</span>
-            <span class="diary-day-title">{day.title}</span>
-            <span class="muted">{md(day.date)}</span>
-          </a>
-        </li>
-      ))}
+    <ul class={`shelf${wrap ? ' is-wrapped' : ''}`} ref={shelf} aria-label={seriesName(trip)}>
+      {vols.map(({ day, n, phase, closeTime }) => {
+        const cover = <BookCover art={day.cover} series={seriesName(trip)} volume={volumeName(n)} title={day.title} />;
+        const fresh = phase === 'sealed' && !read.includes(day.id);
+        return (
+          <li key={day.id} class={`vol is-${phase}`}>
+            {phase === 'sealed' ? (
+              <a href={`#/diary/${day.id}`} aria-label={`D${n} ${volumeName(n)}：${day.title}${fresh ? '，還沒看' : ''}`}>
+                {cover}
+                {fresh && <b class="vol-new">新刊</b>}
+              </a>
+            ) : (
+              <span class="vol-shut">{cover}</span>
+            )}
+            <span class="vol-when">{phase === 'sealed' ? md(day.date) : phase === 'open' ? `今晚 ${closeTime} 出刊` : `${md(day.date)} 出刊`}</span>
+          </li>
+        );
+      })}
     </ul>
   );
 }

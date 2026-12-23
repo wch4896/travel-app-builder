@@ -44,6 +44,8 @@ test('the first writer of the day starts the story', () => {
 
 test('sealed: the whole story, in order, with no names', () => {
   render(<DiaryView {...base} now={at('21:30:00')} pen={null} />);
+  expect(screen.queryByText(/冰川停飛/)).toBeNull(); // the book is still closed
+  fireEvent.click(screen.getByRole('button', { name: /翻開第 3 集/ }));
   const story = screen.getByRole('article');
   expect(story.textContent).toMatch(/冰川停飛.*睡著了/);
   expect(story.textContent).not.toMatch(/u2|u3/);
@@ -67,9 +69,25 @@ describe('practice diary (no day)', () => {
     expect(screen.getByRole('heading', { name: '試寫日記' })).toBeTruthy();
     expect(screen.getByRole('button', { name: '拿筆接下一句' })).toBeTruthy();
     expect(screen.queryByText(/冰川停飛/)).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: '讀整篇' }));
+    fireEvent.click(screen.getByRole('button', { name: '看它變成一本書' }));
+    fireEvent.click(screen.getByRole('button', { name: /翻開/ }));
     expect(screen.getByRole('article').textContent).toMatch(/冰川停飛.*睡著了/);
+    fireEvent.click(screen.getByRole('button', { name: '下一頁' }));
     fireEvent.click(screen.getByRole('button', { name: '回去接著寫' }));
     expect(screen.queryByRole('article')).toBeNull();
   });
+});
+
+test('one minute before it is sealed nobody can open the book', () => {
+  render(<DiaryView {...base} now={at('20:59:00')} pen={null} />);
+  expect(screen.queryByRole('button', { name: /翻開/ })).toBeNull();
+});
+
+test('the last page closes the volume and leads back to the shelf', () => {
+  render(<DiaryView {...base} now={at('21:30:00')} pen={null} />);
+  fireEvent.click(screen.getByRole('button', { name: /翻開第 3 集/ }));
+  expect(screen.queryByRole('link', { name: '回書架' })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: '下一頁' }));
+  expect(screen.getByRole('article').textContent).toMatch(/第 3 集，完.*2 段/);
+  expect(screen.getByRole('link', { name: '回書架' }).getAttribute('href')).toBe('#/us');
 });
