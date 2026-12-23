@@ -1,4 +1,4 @@
-import type { Member, RegionId, Trip } from './types';
+import type { Member, Place, RegionId, Trip } from './types';
 
 export const REGION_LABEL: Record<RegionId, string> = {
   chc: '基督城',
@@ -31,3 +31,12 @@ export function placeVisits(trip: Trip, placeId: string): PlaceVisit[] {
   });
   return out;
 }
+
+/** Every day's stops in order, without consecutive repeats. */
+export function tripStops(trip: Trip): Place[] {
+  const ids = trip.days.flatMap((d) => d.routeStops).filter((id, i, a) => id !== a[i - 1]);
+  return ids.map((id) => trip.places[id]).filter(Boolean);
+}
+
+/** The start and the towns slept in, for a map of the whole trip. */
+export const townStops = (trip: Trip): string[] => [trip.days[0].routeStops[0], ...Object.values(trip.stays).map((s) => s.placeId)];

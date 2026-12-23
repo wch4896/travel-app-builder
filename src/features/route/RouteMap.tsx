@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { useOnline } from '../../lib/useOnline';
-import type { Place } from '../../trips/types';
+import type { Basemap, Place } from '../../trips/types';
 import { RouteDiagram } from './RouteDiagram';
 
-type Props = { stops: Place[]; caption?: string };
+type Props = { stops: Place[]; caption?: string; marks?: string[]; basemap?: Basemap };
 
 /** Interactive map while online (Leaflet, loaded on demand); the offline diagram otherwise. */
-export function RouteMap({ stops, caption }: Props) {
+export function RouteMap({ stops, caption, basemap, marks }: Props) {
   const online = useOnline();
   const el = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
@@ -44,7 +44,7 @@ export function RouteMap({ stops, caption }: Props) {
   if (!online || failed) {
     return (
       <div class="route-map-offline">
-        <RouteDiagram stops={stops} caption={caption} />
+        <RouteDiagram marks={marks} basemap={basemap} height={380} stops={stops} caption={caption} />
         {!online && <p class="muted">離線中，顯示路線示意圖</p>}
       </div>
     );

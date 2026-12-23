@@ -1,5 +1,6 @@
 import type { Trip } from '../types';
 import { activities } from './activities';
+import { basemap } from './basemap';
 import { days } from './days';
 import { car, drivingRules, emergency, flights, members } from './info';
 import { places } from './places';
@@ -22,5 +23,6 @@ export const nz2027: Trip = {
   flights,
   car,
   drivingRules,
+  basemap,
   emergency,
 };

@@ -11,7 +11,10 @@ export type Period = '上午' | '下午' | '晚上';
 
 export interface Member { id: MemberId; name: string; emoji: string; color: string }
 
-export interface PlaceImage { src: string; author: string; license: string; sourceUrl: string }
+export interface PlaceImage { src: string; author: string; license: string; sourceUrl: string; /** Shows the kind of thing, not this very place. */ illustrative?: true }
+
+/** Outlines to draw routes on without any network: rings of lng, lat, lng, lat… */
+export interface Basemap { credit: string; land: number[][]; lakes: number[][] }
 
 export interface Menu { mustTry: string[]; priceRange?: string; menuUrl?: string; hoursNote?: string }
 
@@ -138,5 +141,6 @@ export interface Trip {
   flights: FlightGroup[];
   car: CarRental;
   drivingRules: string[];
+  basemap?: Basemap;
   emergency: EmergencyContact[];
 }

@@ -1,5 +1,6 @@
 import { Icon } from '../../components/Icon';
 import { md, weekday } from '../../lib/dates';
+import { tripStops } from '../../trips/labels';
 import type { ActivityId, Day, Trip } from '../../trips/types';
 import type { ActivityStatusDoc } from '../activity/resolveActivity';
 import { RouteDiagram } from '../route/RouteDiagram';
@@ -32,10 +33,12 @@ export function DayView({ trip, day, statuses, address, onShowMap }: Props) {
         {day.note && <p class="day-note">{day.note}</p>}
       </header>
 
-      <RouteDiagram stops={day.routeStops.map((id) => trip.places[id]).filter(Boolean)} />
-      {onShowMap && (
-        <button type="button" class="text-link" onClick={onShowMap}><Icon name="pin" size={15} /> 看全程地圖</button>
-      )}
+      <RouteDiagram
+        stops={day.routeStops.map((id) => trip.places[id]).filter(Boolean)}
+        basemap={trip.basemap}
+        trip={tripStops(trip)}
+        caption={onShowMap && <button type="button" class="text-link" onClick={onShowMap}>看全程地圖</button>}
+      />
 
       <section class="section">
         <h3 class="section-title">行程</h3>

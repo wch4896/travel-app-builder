@@ -32,3 +32,14 @@ test('food recommendations show must-try dishes', () => {
   render(<DayView trip={nz2027} day={d} statuses={{}} />);
   expect(screen.getAllByText(new RegExp(withMenu.menu!.mustTry[0])).length).toBeGreaterThan(0);
 });
+
+test('backup slots nobody uses yet take one line, not one stop each', () => {
+  render(<DayView trip={nz2027} day={day('d3')} statuses={{}} />);
+  expect(screen.getAllByText(/冰川直升機健行/)).toHaveLength(1);
+  expect(screen.getByText(/冰川直升機健行/).closest('li')!.textContent).toMatch(/備案.*上午.*下午/);
+});
+
+test('the part of the day is written once, where it changes', () => {
+  render(<DayView trip={nz2027} day={day('d3')} statuses={{}} />);
+  expect(screen.getAllByText('下午')).toHaveLength(1);
+});

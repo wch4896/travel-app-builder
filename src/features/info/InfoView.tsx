@@ -60,7 +60,7 @@ export function InfoView({ trip, session, priv, store, onSwitch, onAdd }: Props)
       <section class="sos">
         <h2 class="visually-hidden">緊急電話</h2>
         <a class="sos-call" href={`tel:${sos.phone}`}>
-          <Icon name="phone" size={22} />
+          <span class="sos-icon"><Icon name="phone" size={22} /></span>
           <span class="sos-text"><strong>緊急撥 {sos.phone}</strong><span>{sos.label}，{sos.note}</span></span>
         </a>
         <details class="fold">
@@ -80,10 +80,12 @@ export function InfoView({ trip, session, priv, store, onSwitch, onAdd }: Props)
         <h2 class="section-title">航班</h2>
         {trip.flights.map((g) => (
           <div key={g.id} class="flight-group">
-            <Secret value={data.flightPnr?.[g.id]} label="訂位代號" />
+            <div class="panel flight-extra">
+              <Secret value={data.flightPnr?.[g.id]} label="訂位代號" />
+              <p>行李：{g.baggage}</p>
+            </div>
             <FlightCard title="去程" legs={g.outbound} warning={lateNightWarning(g.outbound[0], trip.startDate.slice(0, 4))} />
             <FlightCard title="回程" legs={g.inbound} />
-            <p class="muted">行李：{g.baggage}</p>
           </div>
         ))}
       </section>

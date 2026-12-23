@@ -74,7 +74,7 @@ function TripApp({ session, store, route, onSwitch, onAdd }: TripAppProps) {
       view = <ItineraryView trip={trip} dayId={page.dayId} statuses={statuses} stays={stays} />;
       break;
     case 'explore':
-      view = <ExploreView trip={trip} kind={page.kind} />;
+      view = <ExploreView trip={trip} key={page.kind} kind={page.kind} />;
       break;
     case 'split':
       view = (

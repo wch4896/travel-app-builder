@@ -6,7 +6,7 @@ import { zonedTime } from '../../lib/nzTime';
 import { useNow } from '../../lib/useNow';
 import type { Session } from '../../lib/session';
 import { toHash } from '../../router';
-import { mapsUrl } from '../../trips/labels';
+import { mapsUrl, townStops, tripStops } from '../../trips/labels';
 import type { ActivityId, Day, Place, Trip } from '../../trips/types';
 import { ActivityStatusControl } from '../activity/ActivityStatusControl';
 import type { ActivityStatusDoc } from '../activity/resolveActivity';
@@ -63,7 +63,6 @@ export function TodayView({ trip, session, statuses, stamps, expenses, priv }: P
             <span class="hero-unit">天後出發</span>
           </h1>
           <p class="hero-sub">{md(trip.startDate)}–{md(trip.endDate)} · {trip.days.length} 天 · 自駕約 {totalKm.toLocaleString()} km</p>
-          <RoadRibbon total={trip.days.length} current={-1} />
         </Hero>
 
         {flight && (
@@ -82,7 +81,8 @@ export function TodayView({ trip, session, statuses, stamps, expenses, priv }: P
         </section>
 
         <section class="section">
-          <h2 class="section-title">每天去哪裡</h2>
+          <h2 class="section-title">十一天繞南島一圈</h2>
+          <RouteDiagram stops={tripStops(trip)} basemap={trip.basemap} height={400} marks={townStops(trip)} />
           <div class="carousel" role="list" aria-label="每日預覽">
             {trip.days.map((d, i) => {
               const c = dayCover(trip, d);
@@ -141,6 +141,13 @@ export function TodayView({ trip, session, statuses, stamps, expenses, priv }: P
     ...new Set(items.filter((i) => i.activityId && trip.activities[i.activityId]?.weatherDependent).map((i) => i.activityId!)),
   ].map((id) => trip.activities[id]);
 
+  const tonight = (
+    <section class="section">
+      <h2 class="section-title">今晚住哪</h2>
+      {stay ? <StayCard trip={trip} stay={stay} address={address} /> : <p class="callout">今晚搭機回家，一路順風</p>}
+    </section>
+  );
+
   return (
     <div class="today">
       <Hero place={dayCover(trip, day)} compact>
@@ -194,14 +201,20 @@ export function TodayView({ trip, session, statuses, stamps, expenses, priv }: P
         <a href={toHash({ tab: 'itinerary', dayId: day.id })}><Icon name="food" size={20} />備案與美食</a>
       </nav>
 
+      {evening && tonight}
+
       <section class="section">
         <h2 class="section-title">今天的行程</h2>
         <DayItemList trip={trip} items={items} highlight={nextItem} />
       </section>
 
       {weatherActivities.map((a) => (
-        <section class="panel weather-panel" key={a.id}>
-          <h2 class="panel-title"><Icon name="cloud" size={18} /> {a.name}</h2>
+        <details class="panel weather-panel fold" key={a.id}>
+          <summary>
+            <Icon name="cloud" size={20} />
+            <span class="fold-title">{a.name}<small>更新狀態或改期</small></span>
+            <Icon name="chevron" size={16} />
+          </summary>
           <ActivityStatusControl
             trip={trip}
             activity={a}
@@ -209,17 +222,14 @@ export function TodayView({ trip, session, statuses, stamps, expenses, priv }: P
             me={{ uid: session.uid, name: session.name }}
             onSet={(next) => setActivityStatus(trip.id, a.id, next)}
           />
-        </section>
+        </details>
       ))}
 
-      <section class="section">
-        <h2 class="section-title">今晚住哪</h2>
-        {stay ? <StayCard trip={trip} stay={stay} address={address} /> : <p class="callout">今晚搭機回家，一路順風</p>}
-      </section>
+      {!evening && tonight}
 
       <section class="section">
         <h2 class="section-title">今天的路線</h2>
-        <RouteDiagram stops={day.routeStops.map((id) => trip.places[id]).filter(Boolean)} caption={day.driveKm ? `全程約 ${day.driveKm} km` : undefined} />
+        <RouteDiagram stops={day.routeStops.map((id) => trip.places[id]).filter(Boolean)} basemap={trip.basemap} trip={tripStops(trip)} />
       </section>
     </div>
   );

@@ -1,11 +1,18 @@
-/** Title of the 行程 tab with its two views: day by day, or all places. */
-export function ItineraryHeader({ view }: { view: 'days' | 'places' }) {
+const VIEWS = [
+  { view: 'days', href: '#/itinerary', label: '每天' },
+  { view: 'spot', href: '#/explore/spot', label: '景點' },
+  { view: 'food', href: '#/explore/food', label: '美食' },
+] as const;
+
+/** Title of the 行程 tab with its three views: day by day, all sights, all food. */
+export function ItineraryHeader({ view }: { view: (typeof VIEWS)[number]['view'] }) {
   return (
     <header class="page-head">
       <h1 class="page-title">行程</h1>
       <nav class="switch" aria-label="檢視方式">
-        <a href="#/itinerary" aria-current={view === 'days' ? 'true' : undefined}>每天</a>
-        <a href="#/explore/spot" aria-current={view === 'places' ? 'true' : undefined}>找地點</a>
+        {VIEWS.map((v) => (
+          <a key={v.view} href={v.href} aria-current={v.view === view ? 'true' : undefined}>{v.label}</a>
+        ))}
       </nav>
     </header>
   );

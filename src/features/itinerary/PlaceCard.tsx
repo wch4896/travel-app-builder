@@ -33,14 +33,21 @@ type RowProps = {
   state?: 'next' | 'muted' | 'done';
 };
 
+/** True when the title already says where it is, so the place name would only repeat it. */
+const says = (title: string, name: string) => title.includes(name) || name.includes(title.replace(/（.*?）/g, ''));
+
+/** Keeps "約 3 小時" on one line. */
+const unbroken = (s: string) => s.replace(/約 ([\d.]+) 小時/g, '約\u00a0$1\u00a0小時');
+
 /** One stop in a day: time, thumbnail, what happens, and a one-tap route there. */
 export function PlaceRow({ place, title, time, tags, note, state }: RowProps) {
   const body = (
     <>
       {place ? <Photo place={place} class="row-thumb" /> : <div class="row-thumb row-thumb-dot" aria-hidden="true" />}
       <span class="row-text">
-        <span class="row-title">{title}</span>
-        {place && place.name !== title && <span class="row-sub">{place.name}</span>}
+        {time && <span class="row-time">{time}</span>}
+        <span class="row-title">{unbroken(title)}</span>
+        {place && !says(title, place.name) && <span class="row-sub">{place.name}</span>}
         {note && <span class="row-note">{note}</span>}
         {tags && <span class="row-tags">{tags}</span>}
       </span>
@@ -48,7 +55,6 @@ export function PlaceRow({ place, title, time, tags, note, state }: RowProps) {
   );
   return (
     <li class={`row${state ? ` is-${state}` : ''}`}>
-      <span class="row-time">{time}</span>
       {place ? (
         <a class="row-main" href={toHash({ tab: 'place', placeId: place.id })}>{body}</a>
       ) : (
@@ -66,6 +72,7 @@ export function PlaceTile({ place, wide }: { place: Place; wide?: boolean }) {
       <span class="tile-media">
         <Photo place={place} />
         {place.tags?.[0] && <span class="tile-badge">{place.tags[0]}</span>}
+        {place.images?.[0]?.illustrative && <span class="photo-note">示意照</span>}
       </span>
       <span class="tile-head">
         <span class="tile-title">{place.name}</span>
@@ -84,7 +91,10 @@ export function PlaceTile({ place, wide }: { place: Place; wide?: boolean }) {
 export function PlaceListItem({ place }: { place: Place }) {
   return (
     <a class="list-item" href={toHash({ tab: 'place', placeId: place.id })}>
-      <Photo place={place} class="list-thumb" />
+      <span class="list-media">
+        <Photo place={place} class="list-thumb" />
+        {place.images?.[0]?.illustrative && <span class="photo-note">示意照</span>}
+      </span>
       <span class="list-text">
         <span class="list-title">{place.name}</span>
         <span class="list-meta">
