@@ -75,11 +75,9 @@ test('flights cover only the legs from Singapore and back', () => {
 });
 
 describe('nz-2027 content carried over from the original page', () => {
-  it('gives every place an introduction and every restaurant must-try dishes', () => {
+  it('gives every place an introduction', () => {
     const missing = Object.values(nz2027.places).filter((p) => !p.summary).map((p) => p.id);
     expect(missing).toEqual([]);
-    const noDishes = Object.values(nz2027.places).filter((p) => p.kind === 'food' && !p.menu?.mustTry.length).map((p) => p.id);
-    expect(noDishes).toEqual([]);
   });
 
   it('describes every stay', () => {

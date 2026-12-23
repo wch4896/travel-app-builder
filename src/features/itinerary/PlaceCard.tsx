@@ -2,19 +2,10 @@ import type { ComponentChildren } from 'preact';
 import { Icon } from '../../components/Icon';
 import { Photo } from '../../components/Photo';
 import { toHash } from '../../router';
-import { mapsUrl } from '../../trips/labels';
-import type { Place } from '../../trips/types';
+import { closedOnDate, mapsUrl } from '../../trips/labels';
+import type { Menu, Place } from '../../trips/types';
 
-export function Rating({ place, compact }: { place: Place; compact?: boolean }) {
-  if (!place.rating) return null;
-  return (
-    <span class="rating" aria-label={`Google 評分 ${place.rating.score}，${place.rating.count} 則評論`}>
-      <Icon name="star" size={13} />
-      {place.rating.score.toFixed(1)}
-      {!compact && <span class="rating-count">（{place.rating.count}）</span>}
-    </span>
-  );
-}
+const dishNames = (menu: Menu, n: number) => `推薦 ${menu.dishes.slice(0, n).map((d) => d.zh).join('、')}`;
 
 export function NavIconButton({ place }: { place: Place }) {
   return (
@@ -66,20 +57,20 @@ export function PlaceRow({ place, title, time, tags, note, state }: RowProps) {
 }
 
 /** Photo-first card for carousels and the explore lists. */
-export function PlaceTile({ place, wide }: { place: Place; wide?: boolean }) {
+export function PlaceTile({ place, wide, date }: { place: Place; wide?: boolean; /** The day it is offered for, to warn when it is shut. */ date?: string }) {
+  const shut = date && closedOnDate(place, date);
   return (
     <a class={`tile${wide ? ' tile-wide' : ''}`} href={toHash({ tab: 'place', placeId: place.id })}>
       <span class="tile-media">
         <Photo place={place} />
-        {place.tags?.[0] && <span class="tile-badge">{place.tags[0]}</span>}
+        {shut ? <span class="tile-badge is-shut">當天公休</span> : place.tags?.[0] && <span class="tile-badge">{place.tags[0]}</span>}
         {place.images?.[0]?.illustrative && <span class="photo-note">示意照</span>}
       </span>
       <span class="tile-head">
         <span class="tile-title">{place.name}</span>
-        <Rating place={place} compact />
       </span>
-      {place.menu?.mustTry.length ? (
-        <span class="tile-sub">必點 {place.menu.mustTry.slice(0, 2).join('、')}</span>
+      {place.menu ? (
+        <span class="tile-sub">{dishNames(place.menu, 2)}</span>
       ) : (
         <span class="tile-sub">{place.summary ?? place.nameEn}</span>
       )}
@@ -98,10 +89,9 @@ export function PlaceListItem({ place }: { place: Place }) {
       <span class="list-text">
         <span class="list-title">{place.name}</span>
         <span class="list-meta">
-          <Rating place={place} compact />
-          {place.tags?.[0] && <span>{place.tags[0]}</span>}
+            {place.tags?.[0] && <span>{place.tags[0]}</span>}
         </span>
-        <span class="list-sub">{place.menu?.mustTry.length ? `必點 ${place.menu.mustTry.join('、')}` : place.summary}</span>
+        <span class="list-sub">{place.menu ? dishNames(place.menu, 3) : place.summary}</span>
       </span>
     </a>
   );

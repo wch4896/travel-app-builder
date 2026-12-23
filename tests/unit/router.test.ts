@@ -20,7 +20,7 @@ test.each(['#/today', '#/itinerary', '#/itinerary/d3', '#/us', '#/split', '#/spl
 test('explore tab with an optional kind', () => {
   expect(parseHash('#/explore')).toEqual({ tab: 'explore', kind: 'spot' });
   expect(parseHash('#/explore/food')).toEqual({ tab: 'explore', kind: 'food' });
-  expect(parseHash('#/explore/stay')).toEqual({ tab: 'info' });
+  expect(parseHash('#/explore/stay')).toEqual({ tab: 'explore', kind: 'stay' });
   expect(parseHash('#/explore/bogus')).toEqual({ tab: 'today' });
   expect(toHash({ tab: 'explore', kind: 'food' })).toBe('#/explore/food');
 });

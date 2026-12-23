@@ -2,11 +2,9 @@ import { useState } from 'preact/hooks';
 import { Tag } from '../../components/Tag';
 import { Icon } from '../../components/Icon';
 import { TripSwitcher } from '../../components/TripSwitcher';
-import { md } from '../../lib/dates';
 import type { Session, SessionStore } from '../../lib/session';
 import { mapsUrl } from '../../trips/labels';
 import type { Trip } from '../../trips/types';
-import { StayCard } from '../stays/StayCard';
 import { FlightCard } from './FlightCard';
 import { lateNightWarning } from './flights';
 import type { PrivateState } from './usePrivateDetails';
@@ -41,7 +39,7 @@ function Secret({ value, label }: { value?: string; label: string }) {
   );
 }
 
-/** Everything to look up: help first, then flights, car, stays, bookings and driving rules. */
+/** Everything to look up: help first, then flights, car, bookings and driving rules. */
 export function InfoView({ trip, session, priv, store, onSwitch, onAdd }: Props) {
   const data = priv.status === 'ready' ? priv.data : {};
   const [sos, ...others] = trip.emergency;
@@ -88,25 +86,6 @@ export function InfoView({ trip, session, priv, store, onSwitch, onAdd }: Props)
             <FlightCard title="回程" legs={g.inbound} />
           </div>
         ))}
-      </section>
-
-      <section class="section">
-        <h2 class="section-title">住宿</h2>
-        <div class="panel stay-folds">
-          {Object.values(trip.stays).map((s) => {
-            const first = trip.days.find((d) => d.id === s.dayIds[0]);
-            return (
-              <details key={s.id} class="fold">
-                <summary>
-                  <span class="fold-date">{first && md(first.date)}</span>
-                  <span class="fold-title">{s.city}<small>{s.dayIds.length} 晚{s.status === 'pending' ? '，等房東確認' : ''}</small></span>
-                  <Icon name="chevron" size={16} />
-                </summary>
-                <StayCard trip={trip} stay={s} address={data.stays?.[s.id]?.address} />
-              </details>
-            );
-          })}
-        </div>
       </section>
 
       <section class="section">

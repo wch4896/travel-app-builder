@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/preact';
-import { TodayView } from '../../src/features/today/TodayView';
+import { dayCover, TodayView } from '../../src/features/today/TodayView';
 import { nz2027 } from '../../src/trips/nz-2027';
 
 const session = { tripId: 'nz-2027', name: 'Mason', uid: 'u1' };
@@ -59,4 +59,21 @@ test('once the diary is sealed, today offers the new volume', () => {
   show('2027-03-28T21:30:00+13:00');
   expect(screen.queryByRole('link', { name: /今天的接龍日記/ })).toBeNull();
   expect(screen.getByRole('link', { name: /第 3 集出刊了/ }).getAttribute('href')).toBe('#/diary/d3');
+});
+
+test('during: what to eat today is on the page, with places that are shut today last', () => {
+  show('2027-03-30T10:00:00+13:00'); // a Tuesday: The Fat Duck is closed
+  const names = screen.getAllByRole('link').map((a) => a.textContent ?? '').filter((t) => /La Toscana|Miles Better|Fat Duck/.test(t));
+  expect(names).toHaveLength(3);
+  expect(names[2]).toMatch(/當天公休.*Fat Duck/);
+});
+
+test('on the way in there is nothing to eat yet', () => {
+  show('2027-03-25T20:00:00+08:00');
+  expect(screen.queryByRole('heading', { name: '今天吃什麼' })).toBeNull();
+});
+
+test('a day is not pictured by an activity it only holds a spare slot for', () => {
+  expect(dayCover(nz2027, nz2027.days[3])?.id).toBe('skydive-wanaka'); // the booked jump
+  expect(dayCover(nz2027, nz2027.days[4])?.id).not.toBe('skydive-wanaka'); // the fallback morning
 });

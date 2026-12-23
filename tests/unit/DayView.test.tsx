@@ -25,12 +25,9 @@ test('a superseded slot is struck through with its reason', () => {
   expect(within(item).getByText('已改期')).toBeTruthy();
 });
 
-test('food recommendations show must-try dishes', () => {
-  const d = day('d6');
-  const withMenu = d.food.map((id) => nz2027.places[id]).find((p) => p.menu?.mustTry.length);
-  if (!withMenu) return;
-  render(<DayView trip={nz2027} day={d} statuses={{}} />);
-  expect(screen.getAllByText(new RegExp(withMenu.menu!.mustTry[0])).length).toBeGreaterThan(0);
+test('food recommendations show dishes to order', () => {
+  render(<DayView trip={nz2027} day={day('d6')} statuses={{}} />);
+  expect(screen.getByText(/峽灣野生鹿肉堡/)).toBeTruthy();
 });
 
 test('backup slots nobody uses yet take one line, not one stop each', () => {

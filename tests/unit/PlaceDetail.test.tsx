@@ -13,9 +13,9 @@ test('a sight: the 30-second read, the day it is on, and a stamp to press', () =
   expect(screen.getByRole('button', { name: '蓋章' })).toBeTruthy();
 });
 
-test('a restaurant: must-try dishes and a link to its menu photos and reviews on Google Maps, no stamp', () => {
+test('a restaurant: dishes to order and a link to its menu photos and reviews on Google Maps, no stamp', () => {
   show('food-fergburger');
-  expect(screen.getByText(/The Fergburger/)).toBeTruthy();
+  expect(screen.getByText('Sweet Bambi')).toBeTruthy();
   expect(screen.getByRole('link', { name: /菜單照片與評論/ }).getAttribute('href')).toContain('google.com/maps');
   expect(screen.queryByRole('button', { name: '蓋章' })).toBeNull();
 });
@@ -23,4 +23,9 @@ test('a restaurant: must-try dishes and a link to its menu photos and reviews on
 test('the shipped photo is credited', () => {
   show('otira-viaduct');
   expect(screen.getByText(/David Palmer/)).toBeTruthy();
+});
+
+test('a photo of the surroundings says so instead of passing for the place', () => {
+  show('glacier-hot-pools');
+  expect(screen.getByText(/溫泉所在的小鎮街景/)).toBeTruthy();
 });

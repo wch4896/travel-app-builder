@@ -7,12 +7,13 @@ import { zonedTime } from '../../lib/nzTime';
 import { useNow } from '../../lib/useNow';
 import type { Session } from '../../lib/session';
 import { toHash } from '../../router';
-import { mapsUrl, townStops, tripStops } from '../../trips/labels';
+import { dayFood, mapsUrl, townStops, tripStops } from '../../trips/labels';
 import type { ActivityId, Day, Place, Trip } from '../../trips/types';
 import { ActivityStatusControl } from '../activity/ActivityStatusControl';
 import type { ActivityStatusDoc } from '../activity/resolveActivity';
 import { setActivityStatus } from '../activity/useActivityStatus';
 import { DayItemList } from '../itinerary/DayItemList';
+import { Carousel, PlaceTile } from '../itinerary/PlaceCard';
 import { diaryState } from '../diary/diary';
 import { DiaryCard, DiaryShelf, PracticeDiaryCard } from '../diary/DiaryList';
 import { FlightCard } from '../info/FlightCard';
@@ -29,9 +30,10 @@ type Props = { trip: Trip; session: Session; statuses: Record<ActivityId, Activi
 /** From this hour the diary asks to be written. */
 const EVENING = '17:00';
 
-/** The photo that best stands for a day: its first sight with a photo, else the destination. */
+/** The photo that best stands for a day: its first sight with a photo, else the destination. Spare slots do not count. */
 export function dayCover(trip: Trip, day: Day): Place | undefined {
-  const ids = [...day.items.map((i) => i.placeId), ...day.routeStops.slice().reverse()];
+  const planned = day.items.filter((i) => !i.activityId || trip.activities[i.activityId]?.slots[0].id === i.slotId);
+  const ids = [...planned.map((i) => i.placeId), ...day.routeStops.slice().reverse()];
   const places = ids.map((id) => (id ? trip.places[id] : undefined)).filter((p): p is Place => !!p);
   return places.find((p) => p.kind === 'spot' && p.images?.length) ?? places.find((p) => p.images?.length) ?? places[0];
 }
@@ -85,7 +87,7 @@ export function TodayView({ trip, session, statuses, stamps, expenses, priv }: P
 
         <section class="section">
           <h2 class="section-title">十一天繞南島一圈</h2>
-          <RouteDiagram stops={tripStops(trip)} basemap={trip.basemap} height={400} marks={townStops(trip)} />
+          <RouteDiagram trip={trip} stops={tripStops(trip)} height={400} marks={townStops(trip)} />
           <div class="carousel" role="list" aria-label="每日預覽">
             {trip.days.map((d, i) => {
               const c = dayCover(trip, d);
@@ -141,6 +143,7 @@ export function TodayView({ trip, session, statuses, stamps, expenses, priv }: P
   const evening = diary.phase === 'open' && !waiting && zonedTime(now, trip.timeZone) >= EVENING;
   const address = stay && priv.status === 'ready' ? priv.data.stays?.[stay.id]?.address : undefined;
   const nextPlace = nextItem?.placeId ? trip.places[nextItem.placeId] : undefined;
+  const food = waiting ? [] : dayFood(trip, day);
   const weatherActivities = [
     ...new Set(items.filter((i) => i.activityId && trip.activities[i.activityId]?.weatherDependent).map((i) => i.activityId!)),
   ].map((id) => trip.activities[id]);
@@ -208,7 +211,7 @@ export function TodayView({ trip, session, statuses, stamps, expenses, priv }: P
       <nav class="quick" aria-label="常用">
         <a href="#/split/new"><Icon name="plus" size={20} />記一筆</a>
         {day.weatherUrl && <a href={day.weatherUrl} target="_blank" rel="noopener noreferrer"><Icon name="cloud" size={20} />天氣預報</a>}
-        <a href={toHash({ tab: 'itinerary', dayId: day.id })}><Icon name="food" size={20} />備案與美食</a>
+        <a href={toHash({ tab: 'itinerary', dayId: day.id })}><Icon name="itinerary" size={20} />雨天備案</a>
       </nav>
 
       {(evening || out) && tonight}
@@ -235,11 +238,18 @@ export function TodayView({ trip, session, statuses, stamps, expenses, priv }: P
         </details>
       ))}
 
+      {food.length > 0 && !out && (
+        <section class="section">
+          <h2 class="section-title">今天吃什麼</h2>
+          <Carousel label="美食">{food.map((p) => <PlaceTile key={p.id} place={p} date={day.date} />)}</Carousel>
+        </section>
+      )}
+
       {!evening && !out && tonight}
 
       <section class="section">
         <h2 class="section-title">今天的路線</h2>
-        <RouteDiagram stops={day.routeStops.map((id) => trip.places[id]).filter(Boolean)} basemap={trip.basemap} trip={tripStops(trip)} />
+        <RouteDiagram stops={day.routeStops.map((id) => trip.places[id]).filter(Boolean)} trip={trip} />
       </section>
     </div>
   );

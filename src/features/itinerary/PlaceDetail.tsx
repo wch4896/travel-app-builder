@@ -1,24 +1,23 @@
 import { useEffect, useState } from 'preact/hooks';
 import { Icon } from '../../components/Icon';
 import { Photo } from '../../components/Photo';
-import { mapsUrl, placeVisits, REGION_LABEL } from '../../trips/labels';
-import type { Place, Trip } from '../../trips/types';
+import { closedOnDate, mapsUrl, placeVisits, REGION_LABEL } from '../../trips/labels';
+import type { Menu, Place, Trip } from '../../trips/types';
 import type { Stamp } from '../stamps/passport';
 import { StampCard } from '../stamps/StampCard';
 import { addStamp, removeStamp } from '../stamps/useStamps';
-import { Rating } from './PlaceCard';
 
 type Props = { trip: Trip; place?: Place; me: { uid: string; name: string }; stamps: Stamp[]; onClose(): void };
 
-type Slide = { src: string; credit: { name: string; href?: string; license?: string }; illustrative?: boolean };
+type Slide = { src: string; credit: { name: string; href?: string; license?: string }; illustrative?: boolean; shows?: string };
 
 /** Swipeable photos shipped with the app, each credited to its photographer. */
 function Gallery({ place }: { place: Place }) {
-  const slides: Slide[] = (place.images ?? []).map((i) => ({ src: i.src, credit: { name: i.author, href: i.sourceUrl, license: i.license }, illustrative: i.illustrative }));
+  const slides: Slide[] = (place.images ?? []).map((i) => ({ src: i.src, credit: { name: i.author, href: i.sourceUrl, license: i.license }, illustrative: i.illustrative, shows: i.shows }));
   const [index, setIndex] = useState(0);
   useEffect(() => setIndex(0), [place.id, slides.length]);
   if (!slides.length) return <Photo place={place} eager />;
-  const { credit, illustrative } = slides[Math.min(index, slides.length - 1)];
+  const { credit, illustrative, shows } = slides[Math.min(index, slides.length - 1)];
   return (
     <>
       <div
@@ -34,9 +33,38 @@ function Gallery({ place }: { place: Place }) {
       </div>
       {slides.length > 1 && <span class="gallery-count">{index + 1} / {slides.length}</span>}
       <p class="gallery-credit">
-        {illustrative ? '示意照片，非現場實景：' : '照片：'}{credit.href ? <a href={credit.href} target="_blank" rel="noopener noreferrer">{credit.name}</a> : credit.name}
+        {illustrative ? '示意照片，非現場實景：' : shows ? `照片是${shows}，攝影：` : '照片：'}{credit.href ? <a href={credit.href} target="_blank" rel="noopener noreferrer">{credit.name}</a> : credit.name}
         {credit.license && `（${credit.license}）`}
       </p>
+    </>
+  );
+}
+
+/** What to order and why, when it is open, and what those picks rest on. */
+function MenuSection({ menu }: { menu: Menu }) {
+  return (
+    <>
+      <section class="detail-section">
+        <h3 class="section-title">推薦點這些</h3>
+        <ol class="dishes">
+          {menu.dishes.map((d) => (
+            <li key={d.name}>
+              <p class="dish-zh">{d.zh}{d.price && <span class="dish-price">{d.price}</span>}</p>
+              <p class="dish-name" lang="en">{d.name}</p>
+              <p class="dish-why">{d.why}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="dish-source">
+          依據：{menu.sourceUrl ? <a href={menu.sourceUrl} target="_blank" rel="noopener noreferrer">{menu.source}</a> : menu.source}（{menu.checked.replace(/-/g, '/')} 查）。價格是紐幣，出發前可能會變。
+        </p>
+      </section>
+      {(menu.hours || menu.booking) && (
+        <dl class="pairs detail-section">
+          {menu.hours && <div><dt>營業</dt><dd>{menu.hours}</dd></div>}
+          {menu.booking && <div><dt>訂位</dt><dd>{menu.booking}</dd></div>}
+        </dl>
+      )}
     </>
   );
 }
@@ -67,9 +95,8 @@ export function PlaceDetail({ trip, place, me, stamps, onClose }: Props) {
           <p class="detail-kicker">{REGION_LABEL[place.region]}</p>
           <h2 class="detail-title">{place.name}</h2>
           <p class="detail-en">{place.nameEn}</p>
-          {(place.rating || place.tags?.length) && (
+          {(place.tags?.length ?? 0) > 0 && (
             <p class="detail-meta">
-              <Rating place={place} />
               {place.tags?.map((t) => <span key={t} class="chip">{t}</span>)}
             </p>
           )}
@@ -84,7 +111,7 @@ export function PlaceDetail({ trip, place, me, stamps, onClose }: Props) {
                       <span class="visit-day">D{v.dayN}</span>
                       <span class="visit-text">
                         <strong>{m}/{d}{v.when && ` ${v.when}`}</strong>
-                        <span>{v.backup ? '下雨或停飛時的備案' : v.label}</span>
+                        <span>{v.food ? (closedOnDate(place, v.date) ? '這天推薦的餐廳，但當天公休' : '這天推薦的餐廳') : v.backup ? '下雨或停飛時的備案' : v.label}</span>
                       </span>
                       <Icon name="chevron" size={16} />
                     </a>
@@ -118,22 +145,15 @@ export function PlaceDetail({ trip, place, me, stamps, onClose }: Props) {
           {place.funFact && (
             <p class="callout"><strong>冷知識</strong> {place.funFact}</p>
           )}
-          {place.menu && (
-            <section class="detail-section">
-              <h3 class="section-title">必點</h3>
-              <ul class="dish-list">
-                {place.menu.mustTry.map((d) => <li key={d}>{d}</li>)}
-              </ul>
-              {place.menu.priceRange && <p class="muted">價位 {place.menu.priceRange}</p>}
-              {place.menu.hoursNote && <p class="muted">{place.menu.hoursNote}</p>}
-              {place.menu.menuUrl && <a class="text-link" href={place.menu.menuUrl} target="_blank" rel="noopener noreferrer">完整菜單 <Icon name="external" size={14} /></a>}
-            </section>
-          )}
+          {place.menu && <MenuSection menu={place.menu} />}
           {place.longIntro && (
             <details class="detail-more">
               <summary>更多介紹</summary>
               <p>{place.longIntro}</p>
             </details>
+          )}
+          {place.rating && (
+            <p class="dish-source">原行程頁記的 Google 評分 {place.rating.score.toFixed(1)}（{place.rating.count} 則），沒有重新核對，最新的看下面。</p>
           )}
           <a class="outline-link" href={mapsUrl(place.mapsQuery)} target="_blank" rel="noopener noreferrer">
             <Icon name="external" size={16} />

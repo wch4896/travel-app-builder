@@ -19,7 +19,7 @@ type Props = {
   after?: ComponentChildren;
 };
 
-const TURN_MS = 480;
+const TURN_MS = 680; // as long as the leaf animation in views.css
 
 /** One volume: the closed book waits to be tapped, its cover swings open, then pages turn. */
 export function BookReader({ art, series, volume, title, date, parts, onOpen, after }: Props) {
