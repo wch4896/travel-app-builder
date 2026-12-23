@@ -1,11 +1,13 @@
-import { useState } from 'preact/hooks';
+import { useLayoutEffect, useState } from 'preact/hooks';
 import { Icon } from '../../components/Icon';
 import type { Day, Trip } from '../../trips/types';
-import { clock12, md } from '../../lib/dates';
+import { clock12, md, span } from '../../lib/dates';
+import { zonedTime } from '../../lib/nzTime';
 import { markVolumeRead, seriesName, volumeName } from './book';
 import { BookReader } from './BookReader';
 import { type DiaryPhase, diaryState, finishSentence, countWords, lastWords, MAX_CHARS, MAX_WORDS, type Pen, penState, progress, segmentProblem, TAIL_WORDS } from './diary';
 import { Grimoire } from './Grimoire';
+import { NightRoom } from './NightRoom';
 
 export type Segment = { id: string; text: string; authorUid: string; createdAt: Date };
 
@@ -30,14 +32,31 @@ export function DiaryView({ trip, day, me, now, pen, segments, offlineWriting, o
   const [peek, setPeek] = useState(false);
   const practice = !day;
   const { phase, closeTime } = day ? diaryState(trip, day, now) : { phase: (peek ? 'sealed' : 'open') as DiaryPhase, closeTime: '' };
+  // The whole screen goes dark while the words are secret; the finished book is read in ordinary light.
+  const dark = phase !== 'sealed';
+  useLayoutEffect(() => {
+    if (!dark) return;
+    const root = document.documentElement;
+    const bar = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const was = bar?.content;
+    root.dataset.room = 'night';
+    if (bar) bar.content = '#0a0918';
+    return () => {
+      delete root.dataset.room;
+      if (bar && was) bar.content = was;
+    };
+  }, [dark]);
+  const wall = zonedTime(now, trip.timeZone);
   const ordered = [...segments].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
   const dayN = day ? trip.days.indexOf(day) + 1 : 0;
   const pens = penState(pen, me.uid, now);
 
   const header = (
     <header class="diary-head">
+      <NightRoom time={wall} />
       <p class="diary-kicker">{day ? `${seriesName(trip)} ${volumeName(dayN)}，${md(day.date)}` : '練習用，出發前隨便寫'}</p>
       <h1 class="diary-title">{day ? day.title : '試寫日記'}</h1>
+      {day && phase === 'open' && <p class="diary-left">{`還有 ${span(wall, closeTime)}解開`}</p>}
     </header>
   );
 

@@ -623,7 +623,7 @@
 .diary { display: grid; gap: 18px; padding: 20px 0 24px; }
 .diary-head { padding-top: 4px; }
 .diary-kicker { color: var(--orange-ink); font-weight: 700; font-family: var(--font-display); font-size: var(--t-sm); margin: 0; }
-.diary-title { font-size: var(--t-xl); line-height: 1.25; margin: 4px 0 0; }
+.diary-title { word-break: keep-all; overflow-wrap: anywhere; font-size: var(--t-xl); line-height: 1.25; margin: 4px 0 0; }
 .diary-note { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; color: var(--ink-2); margin: 0; }
 .diary-waiting { display: grid; gap: 10px; text-align: center; }
 .diary-count { font-size: var(--t-lg); font-weight: 700; font-family: var(--font-display); margin: 0; }
@@ -631,41 +631,57 @@
 .diary-take { justify-self: center; margin-top: 8px; gap: 8px; }
 .pen-busy { margin: 8px 0 0; font-weight: 700; font-family: var(--font-display); color: var(--ink-2); }
 .diary-write { display: grid; gap: 12px; }
-/* The spell book: an open volume bound in green leather, written in letters nobody can read yet */
+/* The night room, where the secret book is written */
+.room { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: radial-gradient(90% 42% at 50% 44%, rgba(255, 176, 74, 0.17), transparent 75%), linear-gradient(180deg, #0a0918 0, #17112f 48%, #0d0a1c 100%); }
+.room-art { position: absolute; z-index: -1; pointer-events: none; left: 50%; top: env(safe-area-inset-top); width: 100%; max-width: 720px; height: 300px; transform: translateX(-50%); overflow: visible; }
+.room-shelf { position: fixed; z-index: -1; pointer-events: none; overflow: visible; left: 50%; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom)); width: 100%; max-width: 720px; height: 150px; transform: translateX(-50%); }
+.room-dial { animation: spin 120s linear infinite; }
+.room-candle { animation: hover 6s ease-in-out infinite; }
+.room-fire { transform-box: fill-box; transform-origin: 50% 100%; animation: fire 1.3s ease-in-out infinite; }
+@keyframes hover { 50% { transform: translateY(-7px); } }
+@keyframes fire { 0%, 100% { transform: none; } 30% { transform: scale(0.9, 1.12) rotate(-3deg); } 65% { transform: scale(1.06, 0.92) rotate(3deg); } }
+[data-room='night'] .diary-head { min-height: 118px; padding-right: 128px; }
+[data-room='night'] .diary-kicker { color: #e8c273; }
+.diary-left { margin: 6px 0 0; font: 600 var(--t-sm)/1.4 var(--font); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+/* The spell book: black leather and black paper, written in glowing letters nobody can read yet */
 .grim-wrap { display: grid; justify-items: center; gap: 10px; }
 .grim {
-  --ink-brown: #4c3017; --gilt: #d9a441;
+  --glow: #cbbcff;
   position: relative; width: 100%; max-width: 560px; box-sizing: border-box; aspect-ratio: 10 / 7.2; padding: 9px 9px 12px; display: grid; grid-template-columns: 1fr 1fr;
-  border-radius: 10px; background: radial-gradient(120% 120% at 50% 30%, #1b6a70, #0a3a40); box-shadow: inset 0 0 0 1.5px rgba(255, 210, 122, 0.5), 0 14px 30px rgba(10, 40, 42, 0.28); perspective: 1500px; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  border-radius: 10px; background: radial-gradient(120% 120% at 50% 30%, #2b2347, #0b0916); box-shadow: inset 0 0 0 1.5px rgba(232, 194, 115, 0.65), 0 0 46px rgba(150, 120, 255, 0.28), 0 18px 34px rgba(0, 0, 0, 0.6); perspective: 1500px; touch-action: pan-y; user-select: none; -webkit-user-select: none;
 }
-.grim::before { content: ''; position: absolute; inset: 7px 5px 8px; border-radius: 5px; background: repeating-linear-gradient(90deg, #cdb483 0 1px, #f4e6c4 1px 3px); } /* the edges of the pages underneath */
+.grim::before { content: ''; position: absolute; inset: 7px 5px 8px; border-radius: 5px; background: repeating-linear-gradient(90deg, #06050d 0 1px, #3a3158 1px 3px); } /* the edges of the pages underneath */
 .grim-corner { position: absolute; z-index: 3; width: 20px; height: 20px; background: linear-gradient(135deg, #ffe3a0, #c58a28); clip-path: polygon(0 0, 100% 0, 0 100%); border-top-left-radius: 8px; }
 .grim-corner:nth-child(1) { left: -2px; top: -2px; } .grim-corner:nth-child(2) { right: -2px; top: -2px; transform: rotate(90deg); } .grim-corner:nth-child(3) { right: -2px; bottom: -2px; transform: rotate(180deg); } .grim-corner:nth-child(4) { left: -2px; bottom: -2px; transform: rotate(-90deg); }
 .grim-ribbon { position: absolute; z-index: 3; left: calc(50% - 5px); bottom: -14px; width: 10px; height: 26px; background: #bd3a20; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
-.grim-page { position: relative; overflow: hidden; min-width: 0; box-sizing: border-box; padding: 5.5% 7%; color: var(--ink-brown); background-color: #f5e8c8; cursor: pointer; container-type: inline-size; text-align: center; }
-.grim-page.is-left { border-radius: 4px 0 0 4px; background-image: linear-gradient(270deg, rgba(76, 48, 23, 0.42), rgba(76, 48, 23, 0.08) 12%, transparent 30%), radial-gradient(90% 70% at 0 100%, rgba(160, 110, 40, 0.3), transparent 60%); }
-.grim-page.is-right { border-radius: 0 4px 4px 0; background-image: linear-gradient(90deg, rgba(76, 48, 23, 0.42), rgba(76, 48, 23, 0.08) 12%, transparent 30%), radial-gradient(90% 70% at 100% 0, rgba(160, 110, 40, 0.26), transparent 60%); }
+.grim-page { position: relative; overflow: hidden; min-width: 0; box-sizing: border-box; padding: 5.5% 7%; color: var(--glow); background-color: #151128; cursor: pointer; container-type: inline-size; text-align: center; }
+.grim-page.is-left { border-radius: 4px 0 0 4px; background-image: linear-gradient(270deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.2) 12%, transparent 32%), radial-gradient(90% 70% at 30% 40%, rgba(110, 84, 200, 0.28), transparent 70%); }
+.grim-page.is-right { border-radius: 0 4px 4px 0; background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.2) 12%, transparent 32%), radial-gradient(90% 70% at 70% 40%, rgba(110, 84, 200, 0.28), transparent 70%); }
+.grim-page::after { content: ''; position: absolute; inset: 3.5%; border: 1px solid rgba(232, 194, 115, 0.28); border-radius: 3px; pointer-events: none; }
 .grim-page p { margin: 0; }
 .grim-page > div { height: 100%; display: flex; flex-direction: column; align-items: center; }
-.grim-head { font: 700 clamp(12px, 8cqw, 16px)/1.3 var(--font-display); color: #8c2f16; }
+.grim-head { font: 700 clamp(12px, 8cqw, 16px)/1.3 var(--font-display); color: #e8c273; }
 .grim-runes { display: block; width: 100%; flex: 1; min-height: 0; margin-top: 5%; }
 .grim-runes.is-faded { flex: none; opacity: 0.4; }
-.grim-ink { fill: none; stroke: currentColor; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; opacity: 0.82; }
-.grim-initial { fill: none; stroke: #8c2f16; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-.grim-initial > rect { fill: #f0c766; stroke: #a86f1c; } .grim-initial > path { stroke: #fff3d0; stroke-width: 0.9; }
-.is-new .grim-ink { animation: conjure 1.5s var(--ease-out) both; }
+.grim-ink { fill: none; stroke: currentColor; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; animation: rune-glow 4.5s ease-in-out infinite alternate; }
+.grim-runes { filter: drop-shadow(0 0 3px rgba(160, 130, 255, 0.75)); }
+@keyframes rune-glow { from { opacity: 0.62; } to { opacity: 1; } }
+.grim-initial { fill: none; stroke: #ffe3a0; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.grim-initial > rect { fill: #35265f; stroke: #e8c273; } .grim-initial > path { stroke: #7d63c9; stroke-width: 0.9; }
+.is-new .grim-ink { animation: conjure 1.5s var(--ease-out) both, rune-glow 4.5s 1.5s ease-in-out infinite alternate; }
 .grim-leaf .grim-ink { animation: none; }
 .grim-tail { margin: auto 0; padding: 0; }
-.grim-tail p { font: 700 clamp(15px, 11.5cqw, 24px)/1.45 var(--font-display); overflow-wrap: anywhere; text-shadow: 0 0 14px #ffd27a, 0 0 4px #fff3d0; animation: conjure 1.1s 0.25s var(--ease-out) both; }
+.grim-tail p { font: 700 clamp(15px, 11.5cqw, 24px)/1.45 var(--font-display); overflow-wrap: anywhere; color: #fff0c9; text-shadow: 0 0 16px rgba(255, 190, 90, 0.9); animation: conjure 1.1s 0.25s var(--ease-out) both; }
 .grim-plate, .grim-next, .grim-rule { justify-content: center; gap: 4%; }
-.grim-plate svg { width: 56%; fill: none; stroke: #a86f1c; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.grim-plate svg path:first-of-type { fill: #f0c766; }
+.grim-plate svg { width: 56%; fill: none; stroke: #e8c273; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.grim-plate svg path:first-of-type { fill: #35265f; }
+.grim-plate strong { color: #ffe3a0; }
 .grim-plate strong { font: 700 clamp(15px, 11cqw, 22px)/1.3 var(--font-display); }
 .grim-plate span, .grim-next > p:last-child, .grim-rule { font-size: clamp(12px, 8.5cqw, 16px); line-height: 1.45; }
-.grim-rule p + p { padding-top: 5%; border-top: 1px solid rgba(168, 111, 28, 0.45); }
+.grim-rule p + p { padding-top: 5%; border-top: 1px solid rgba(232, 194, 115, 0.35); }
 .grim-rule p { width: 88%; }
-.grim-quill { width: 34%; fill: #f0c766; stroke: #7a4a16; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: quill 3.2s ease-in-out infinite; transform-origin: 20% 88%; }
-.grim-next .grim-live { flex: 1; width: 100%; font-size: clamp(13px, 9cqw, 18px); line-height: 1.55; text-align: left; overflow-wrap: anywhere; }
+.grim-quill { width: 34%; fill: #35265f; stroke: #ffe3a0; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: quill 3.2s ease-in-out infinite; transform-origin: 20% 88%; }
+.grim-next .grim-live { color: #fff0c9; text-shadow: 0 0 10px rgba(255, 190, 90, 0.55); flex: 1; width: 100%; font-size: clamp(13px, 9cqw, 18px); line-height: 1.55; text-align: left; overflow-wrap: anywhere; }
 .grim-leaf { position: absolute; z-index: 2; left: 50%; right: 9px; top: 9px; bottom: 12px; transform-origin: 0 50%; transform-style: preserve-3d; pointer-events: none; animation: grim-turn 0.76s cubic-bezier(0.45, 0.05, 0.35, 1) both; }
 .grim-leaf.is-prev { animation-direction: reverse; }
 .grim-leaf .grim-page { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
@@ -819,7 +835,7 @@
 .book-body { position: relative; flex: 0 1 400px; min-width: 0; max-width: 400px; aspect-ratio: 5 / 7; perspective: 1500px; transform: scale(0.8); transition: transform 0.8s var(--ease-out); }
 .book.is-open .book-body { transform: none; }
 .book-edge { position: absolute; inset: 5px -5px -5px 4px; border-radius: 3px 10px 10px 3px; background: repeating-linear-gradient(90deg, #e9dfca 0 1px, #fffaf0 1px 3px); box-shadow: 0 16px 36px rgba(15, 60, 62, 0.25); }
-.book-paper, .book-leaf { position: absolute; inset: 0; border-radius: 3px 10px 10px 3px; background: linear-gradient(90deg, rgba(76, 48, 23, 0.34), rgba(76, 48, 23, 0.06) 7%, transparent 16%), radial-gradient(80% 60% at 100% 100%, rgba(160, 110, 40, 0.2), transparent 65%), #f9eed3; color: #33261a; outline: none; }
+.book-paper, .book-leaf { position: absolute; inset: 0; border-radius: 3px 10px 10px 3px; background: linear-gradient(90deg, rgba(76, 48, 23, 0.18), transparent 8%), #fffaf0; color: #2a2f36; outline: none; }
 .leaf { height: 100%; box-sizing: border-box; overflow-y: auto; padding: 26px 24px 24px 32px; font-size: var(--t-lg); line-height: 1.85; }
 .leaf p { margin: 0 0 0.35em; text-indent: 2em; overflow-wrap: anywhere; text-autospace: normal; }
 .leaf.is-revealing { animation: conjure 1.5s 1s var(--ease-out) both; }
@@ -867,6 +883,7 @@
   .roadtrip *, .jet, .book-leaf, .book-front::after { animation: none !important; }
   .book-body, .book-front, .book-paper::after { transition: none; }
   .book-leaf, .grim-leaf, .grim-spark, .book-runes { display: none; }
+  .room-art *, .room-shelf *, .grim-ink { animation: none !important; }
 }
 
 /* ───────── What to order ───────── */
@@ -900,3 +917,4 @@
 .stay-state.is-pending { color: var(--orange-ink); font-weight: 700; font-family: var(--font-display); }
 .stay-bare { box-shadow: none; border-radius: 0; border-top: 1px solid var(--line); }
 @media (max-width: 379px) { .switch a { padding: 0 12px; } }
+[data-room='night'] .btn-primary { color: #1c1230; }

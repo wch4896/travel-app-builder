@@ -95,6 +95,16 @@
   }
 }
 
+/* The diary's night room: dark whatever the theme, with violet shadows and candle gold. */
+[data-room='night'] {
+  color-scheme: dark;
+  --ink: #f1edff; --ink-2: #c5bddf; --ink-3: #a59cc4;
+  --lake: #e8c273; --lake-press: #d3ab58; --lake-ink: #f0cf8a; --lake-wash: #33294f;
+  --orange-ink: #ffb26b; --orange-wash: #3a2a17;
+  --page: #0a0918; --surface: #1c1735; --fill: #2a2247; --fill-2: #37305a; --line: #3a315c;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
 /* The drawn landscapes take their colours from the hour, whatever the theme. */
 .scene {
   --sc-ink: #17302f; --sc-ink-2: #35514f;

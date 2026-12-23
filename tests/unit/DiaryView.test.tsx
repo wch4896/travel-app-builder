@@ -118,3 +118,22 @@ test('the last page closes the volume and leads back to the shelf', () => {
   expect(screen.getByRole('article').textContent).toMatch(/第 3 集，完.*2 棒/);
   expect(screen.getByRole('link', { name: '回書架' }).getAttribute('href')).toBe('#/us');
 });
+
+describe('the night room', () => {
+  const room = () => document.documentElement.dataset.room;
+  test('writing happens in the dark; reading is back in ordinary light', () => {
+    const { rerender, unmount } = render(<DiaryView {...base} now={at('12:00:00')} pen={null} />);
+    expect(room()).toBe('night');
+    rerender(<DiaryView {...base} now={at('21:00:00')} pen={null} />);
+    expect(room()).toBeUndefined();
+    rerender(<DiaryView {...base} now={at('12:00:00')} pen={null} />);
+    unmount();
+    expect(room()).toBeUndefined();
+  });
+  test('the clock on the wall counts down to the unlocking', () => {
+    const { rerender } = render(<DiaryView {...base} now={at('17:40:00')} pen={null} />);
+    expect(screen.getByText('還有 3 小時 20 分解開')).toBeTruthy();
+    rerender(<DiaryView {...base} now={at('20:59:30')} pen={null} />);
+    expect(screen.getByText('還有 1 分解開')).toBeTruthy();
+  });
+});
