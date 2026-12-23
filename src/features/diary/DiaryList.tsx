@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'preact/hooks';
 import { Icon } from '../../components/Icon';
-import { md } from '../../lib/dates';
+import { clock12, md } from '../../lib/dates';
 import type { Trip } from '../../trips/types';
 import { readVolumes, seriesName, volumeName } from './book';
 import { BookCover, SecretCover } from './BookCover';
@@ -50,7 +50,7 @@ export function DiaryShelf({ trip, now, wrap }: { trip: Trip; now: Date; wrap?: 
             ) : (
               <span class="vol-shut">{cover}</span>
             )}
-            <span class="vol-when">{phase === 'sealed' ? md(day.date) : phase === 'open' ? `今晚 ${closeTime} 出刊` : `${md(day.date)} 出刊`}</span>
+            <span class="vol-when">{phase === 'sealed' ? md(day.date) : phase === 'open' ? `今晚 ${clock12(closeTime)}可以看` : `${md(day.date)} 晚上 ${clock12(closeTime)}`}</span>
           </li>
         );
       })}

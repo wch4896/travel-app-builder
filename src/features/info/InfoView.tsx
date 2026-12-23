@@ -93,9 +93,11 @@ export function InfoView({ trip, session, priv, store, onSwitch, onAdd }: Props)
         <h2 class="section-title">航班</h2>
         {trip.flights.map((g) => (
           <div key={g.id} class="flight-group">
-            <div class="panel flight-extra">
-              <Secret value={data.flightPnr?.[g.id]} label="訂位代號" />
-            </div>
+            {data.flightPnr?.[g.id] && (
+              <div class="panel flight-extra">
+                <Secret value={data.flightPnr[g.id]} label="訂位代號" />
+              </div>
+            )}
             <FlightCard title="去程" legs={g.outbound} warning={lateNightWarning(g.outbound[0], trip.startDate.slice(0, 4))} />
             <FlightCard title="回程" legs={g.inbound} />
           </div>

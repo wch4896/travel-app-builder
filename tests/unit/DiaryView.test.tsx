@@ -6,16 +6,42 @@ const day = nz2027.days[2]; // 3/28
 const at = (t: string) => new Date(`2027-03-28T${t}+13:00`);
 const segs = [
   { id: 's1', text: '早上冰川停飛。大家改去泡溫泉！', authorUid: 'u2', createdAt: at('09:00:00') },
-  { id: 's2', text: '結果 Mason 在溫泉裡睡著了', authorUid: 'u3', createdAt: at('10:00:00') },
+  { id: 's2', text: '結果吃完飯以後 Mason 在溫泉裡睡著了', authorUid: 'u3', createdAt: at('10:00:00') },
 ];
 const base = { trip: nz2027, day, me: { uid: 'u1', name: 'Paul' }, segments: segs, onTake: vi.fn(), onRelease: vi.fn(), onAdd: vi.fn() };
 
 test('open, pen free: how much is written so far, but not what it says', () => {
   render(<DiaryView {...base} now={at('12:00:00')} pen={null} />);
-  expect(screen.getByText('2 個人寫了 29 個字')).toBeTruthy();
+  expect(screen.getByText('2 個人接了 2 棒，共 28 個字')).toBeTruthy();
   expect(screen.queryByText(/溫泉/)).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: '拿筆接下一句' }));
   expect(base.onTake).toHaveBeenCalled();
+});
+
+test('it says when tonight it can be read, and that everyone may write again and again', () => {
+  render(<DiaryView {...base} now={at('12:00:00')} pen={null} />);
+  expect(screen.getByText(/今晚 9 點/)).toBeTruthy();
+  expect(screen.getByText(/想寫幾次都可以/)).toBeTruthy();
+});
+
+describe('the spell book', () => {
+  test('one page per turn, opened where the story stopped, leafing back to the first', () => {
+    render(<DiaryView {...base} now={at('12:00:00')} pen={null} />);
+    const book = screen.getByRole('group', { name: '還沒解開的日記' });
+    expect(book.textContent).toMatch(/第 2 棒/);
+    expect(book.textContent).toMatch(/第 3 棒/);
+    expect(book.textContent).not.toMatch(/第 1 棒/);
+    expect((screen.getByRole('button', { name: '下一頁' }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: '上一頁' }));
+    expect(book.textContent).toMatch(/第 1 棒/);
+    expect(book.textContent).not.toMatch(/冰川|溫泉/);
+  });
+  test('what I write appears on the page as I write it', () => {
+    render(<DiaryView {...base} now={at('12:00:00')} pen={{ uid: 'u1', expiresAt: at('12:05:00') }} />);
+    fireEvent.input(screen.getByLabelText('你的這一段'), { target: { value: 'paul 很棒' } });
+    expect(screen.getByRole('group', { name: '還沒解開的日記' }).textContent).toContain('paul 很棒');
+    expect((screen.getByRole('button', { name: '接上去' }) as HTMLButtonElement).disabled).toBe(false);
+  });
 });
 
 test('someone else holds the pen: wait, without saying who', () => {
@@ -27,7 +53,7 @@ test('someone else holds the pen: wait, without saying who', () => {
 test('holding the pen: only the last ten characters, then write and send', () => {
   const onAdd = vi.fn();
   render(<DiaryView {...base} onAdd={onAdd} now={at('12:00:00')} pen={{ uid: 'u1', expiresAt: at('12:05:00') }} />);
-  expect(screen.getByText('…on 在溫泉裡睡著了')).toBeTruthy();
+  expect(screen.getByText('…以後 Mason 在溫泉裡睡著了')).toBeTruthy();
   expect(document.body.innerHTML).not.toContain('結果');
   expect(screen.queryByText(/冰川停飛/)).toBeNull();
   const box = screen.getByLabelText('你的這一段');
@@ -89,6 +115,6 @@ test('the last page closes the volume and leads back to the shelf', () => {
   fireEvent.click(screen.getByRole('button', { name: /翻開第 3 集/ }));
   expect(screen.queryByRole('link', { name: '回書架' })).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: '下一頁' }));
-  expect(screen.getByRole('article').textContent).toMatch(/第 3 集，完.*2 段/);
+  expect(screen.getByRole('article').textContent).toMatch(/第 3 集，完.*2 棒/);
   expect(screen.getByRole('link', { name: '回書架' }).getAttribute('href')).toBe('#/us');
 });

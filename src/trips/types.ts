@@ -47,8 +47,8 @@ export interface Place {
   lng: number;
   mapsQuery: string;
   summary?: string;
-  /** Google Maps rating as shown on the original trip page. */
-  rating?: { score: number; count: string };
+  /** Google's score, where it was read and when (YYYY-MM-DD). */
+  rating?: { score: number; count: number; source: string; checked: string };
   tags?: string[];
   highlights?: string[];
   funFact?: string;

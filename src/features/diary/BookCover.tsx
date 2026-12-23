@@ -68,7 +68,6 @@ export function SecretCover({ series, volume }: Pick<Props, 'series' | 'volume'>
         <text x="60" y="75" text-anchor="middle">？</text>
       </svg>
       <span class="cover-top"><span class="cover-series">{series}</span><span class="cover-vol">{volume}</span></span>
-      <span class="cover-title">封面還沒揭曉</span>
     </span>
   );
 }

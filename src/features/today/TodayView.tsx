@@ -3,7 +3,7 @@ import { Photo } from '../../components/Photo';
 import { RoadTrip } from '../../components/RoadTrip';
 import { Scene } from '../../components/Scene';
 import { RoadRibbon } from '../../components/RoadRibbon';
-import { md, weekday as wd } from '../../lib/dates';
+import { clock12, md, weekday as wd } from '../../lib/dates';
 import { zonedTime } from '../../lib/nzTime';
 import { useNow } from '../../lib/useNow';
 import type { Session } from '../../lib/session';
@@ -199,7 +199,7 @@ export function TodayView({ trip, session, statuses, stamps, expenses, priv }: P
 
       {evening && (
         <section class="evening">
-          <DiaryCard href={toHash({ tab: 'diary', dayId: day.id })} title="今天的接龍日記" text={`換你接一段，${diary.closeTime} 封筆後一起讀`} />
+          <DiaryCard href={toHash({ tab: 'diary', dayId: day.id })} title="今天的接龍日記" text={`換你接一段，今晚 ${clock12(diary.closeTime)}一起看`} />
         </section>
       )}
 

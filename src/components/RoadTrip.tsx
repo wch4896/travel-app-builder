@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Sky } from '../lib/sky';
 import { AnimalHead, Kea } from './Animals';
 import { Sheep } from './Sheep';
+import { Passer } from './Sights';
 import { Cloud, SkyArt, Stops, Tree } from './SkyArt';
 
 const P = 480; // everything that scrolls repeats after this many units
@@ -39,7 +40,7 @@ const Fence = ({ x, y }: { x: number; y: number }) => (
   <path transform={`translate(${x} ${y})`} d="M0 0V-24M24 0V-24M48 0V-24M-7-18H55M-7-9H55" stroke="#fffaf0" stroke-width="4.5" stroke-linecap="round" opacity="0.9" />
 );
 
-/** Five friends on a road trip past a lake and hills, by day or by night: a giraffe drives, a kea has landed on the bags. Tap the van and they say hello. Decoration only; stands still when motion is reduced. */
+/** Five friends on a road trip past a lake and hills, by day or by night: a giraffe drives, a kea has landed on the bags, and the sights of New Zealand go by. Tap the van and they say hello; tap a sight for its name. Decoration only; stands still when motion is reduced. */
 export function RoadTrip({ sky }: { sky: Sky }) {
   const night = sky === 'night';
   const [honk, setHonk] = useState(false);
@@ -77,17 +78,18 @@ export function RoadTrip({ sky }: { sky: Sky }) {
       <rect x="-1500" y="222" width="3400" height="92" fill="url(#rt-mist)" />
       <rect x="-1500" y="273" width="3400" height="60" fill="url(#rt-lake)" />
       <g class="glimmer" stroke="#fff" stroke-width="2" stroke-linecap="round">{[-300, -150, 18, 176, 236, 330, 470, 610].map((x, i) => <path key={x} d={`M${x} ${279 + (i % 3) * 5}h${16 + (i % 2) * 14}`} />)}</g>
+      <Passer lane="lake" y={287} s={0.62} />
       <g class="scroll scroll-mid">
         <path d={hills(298, [[200, 22], [160, 13], [120, 18]])} fill="url(#rt-h1)" />
         {tiles.map((t) => <g key={t} transform={`translate(${t} 0)`}><Tree x={52} y={292} s={0.6} /><Tree x={78} y={288} s={0.78} /><Tree x={268} y={296} s={0.6} /><Tree x={420} y={290} s={0.7} /></g>)}
       </g>
+      <Passer lane="hill" y={306} s={0.95} />
       <g class="scroll scroll-near">
         <path d={hills(338, [[240, 15], [240, 10]])} fill="url(#rt-h2)" />
         {tiles.map((t) => (
           <g key={t} transform={`translate(${t} 0)`}>
             <Fence x={20} y={338} /><Fence x={68} y={338} />
             <g class={night ? 'doze' : 'hop'}><Sheep x={196} y={340} s={0.78} />{night && <Zzz x={226} y={296} />}</g>
-            <g class={night ? 'doze' : 'hop hop-2'}><Sheep x={330} y={338} s={0.62} flip /></g>
           </g>
         ))}
         <path d={`M${-3 * P} 344H${4 * P}V600H${-3 * P}Z`} fill="url(#rt-road)" />
@@ -123,6 +125,7 @@ export function RoadTrip({ sky }: { sky: Sky }) {
         </g>
       ))}
       </g>
+      <Passer lane="road" y={412} s={0.92} />
       <g class="scroll scroll-front">{tiles.map((t) => <g key={t} transform={`translate(${t} 0)`}><Verge x={70} hue="#8f7fd6" /><Verge x={300} s={0.8} hue="#e58ab4" /></g>)}</g>
     </svg>
   );

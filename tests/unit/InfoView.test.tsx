@@ -20,6 +20,11 @@ test('a loaded booking reference can be copied', () => {
   expect(screen.getAllByRole('button', { name: /複製/ }).length).toBeGreaterThan(0);
 });
 
+test('no empty card where a booking reference would go', () => {
+  const { container } = render(<InfoView {...base} priv={{ status: 'ready', data: {} }} />);
+  expect([...container.querySelectorAll('.panel')].filter((p) => !p.textContent?.trim())).toEqual([]);
+});
+
 test('emergency numbers are tappable', () => {
   render(<InfoView {...base} priv={{ status: 'missing' }} />);
   expect(screen.getByRole('link', { name: /111/ }).getAttribute('href')).toBe('tel:111');
