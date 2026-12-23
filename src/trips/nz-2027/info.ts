@@ -1,11 +1,11 @@
 import type { CarRental, EmergencyContact, FlightGroup, Member } from '../types';
 
 export const members: Member[] = [
-  { id: 'paul', name: 'Paul', emoji: '🧭', color: '#FF9000' },
-  { id: 'misky', name: 'Misky', emoji: '🌸', color: '#E4577A' },
-  { id: 'mason', name: 'Mason', emoji: '🏔️', color: '#2F80ED' },
-  { id: 'mickey', name: 'Mickey', emoji: '🐭', color: '#27AE60' },
-  { id: 'charlie', name: 'Charlie', emoji: '🐑', color: '#8E5CD9' },
+  { id: 'paul', name: 'Paul', animal: 'giraffe', color: '#FF9000' },
+  { id: 'misky', name: 'Misky', animal: 'bunny', color: '#E4577A' },
+  { id: 'mason', name: 'Mason', animal: 'bear', color: '#2F80ED' },
+  { id: 'mickey', name: 'Mickey', animal: 'mouse', color: '#27AE60' },
+  { id: 'charlie', name: 'Charlie', animal: 'sheep', color: '#8E5CD9' },
 ];
 
 const toChc = { flightNo: 'NZ063', from: 'SIN 新加坡樟宜 T3', to: 'CHC 基督城', depart: '3/26 00:30', arrive: '3/26 15:25', note: '直飛 · 波音 787-9 · 五人同班' };
@@ -21,7 +21,6 @@ export const flights: FlightGroup[] = [
     memberIds: members.map((m) => m.id),
     outbound: [toChc],
     inbound: homeViaAkl,
-    baggage: '每人託運 2 件（每件 ≤ 23kg）＋ 手提 7kg',
   },
 ];
 

@@ -38,3 +38,13 @@ test('cannot save without an amount; without rates only TWD works', () => {
   expect(screen.getByText(/還沒有匯率/)).toBeTruthy();
   expect((screen.getByRole('button', { name: '記下來' }) as HTMLButtonElement).disabled).toBe(true);
 });
+
+test('my own spending: no payer or split to choose', () => {
+  const onSave = vi.fn();
+  render(<ExpenseForm trip={nz2027} me="misky" rates={rates} onSave={onSave} onCancel={() => {}} />);
+  fireEvent.click(screen.getByRole('button', { name: '只算我的' }));
+  expect(screen.queryByText('誰付的')).toBeNull();
+  fireEvent.input(screen.getByLabelText('金額'), { target: { value: '10' } });
+  fireEvent.click(screen.getByRole('button', { name: '記下來' }));
+  expect(onSave.mock.calls[0][0]).toMatchObject({ payerMemberId: 'misky', splitMemberIds: ['misky'] });
+});

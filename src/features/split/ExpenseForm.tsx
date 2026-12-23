@@ -3,7 +3,7 @@ import { Icon } from '../../components/Icon';
 import type { Currency, Trip } from '../../trips/types';
 import { CATEGORIES, categoryOf, twd } from './categories';
 import type { Rates } from './fx';
-import { type Category, type Expense, rateToTWD, toTWD } from './settle';
+import { type Category, type Expense, isPersonal, rateToTWD, toTWD } from './settle';
 
 export type ExpenseDraft = Omit<Expense, 'id' | 'deleted'>;
 
@@ -28,6 +28,9 @@ export function ExpenseForm({ trip, me, rates, initial, onSave, onCancel, onDele
   const [payer, setPayer] = useState(initial?.payerMemberId ?? me);
   const [split, setSplit] = useState<string[]>(initial?.splitMemberIds ?? everyone);
 
+  // Mine alone: an expense already saved that way, or chosen here.
+  const [own, setOwn] = useState(!!initial && isPersonal({ ...initial, id: '' }) && initial.payerMemberId === me);
+
   const amount = Number(amountText.replace(/,/g, ''));
   const validAmount = amountText.trim() !== '' && Number.isFinite(amount) && amount > 0;
   // An edit keeps the rate it was recorded with unless the currency changes.
@@ -35,7 +38,7 @@ export function ExpenseForm({ trip, me, rates, initial, onSave, onCancel, onDele
   const liveRate = rates?.rates[currency] ? rateToTWD(currency, rates.rates) : undefined;
   const rate = currency === 'TWD' ? 1 : keepRate ?? liveRate;
   const amountTWD = validAmount && rate ? toTWD(amount, rate) : 0;
-  const canSave = validAmount && rate !== undefined && split.length > 0 && amountTWD > 0;
+  const canSave = validAmount && rate !== undefined && (own || split.length > 0) && amountTWD > 0;
 
   function save(e: Event) {
     e.preventDefault();
@@ -47,8 +50,8 @@ export function ExpenseForm({ trip, me, rates, initial, onSave, onCancel, onDele
       currency,
       rateToTWD: rate,
       amountTWD,
-      payerMemberId: payer,
-      splitMemberIds: everyone.filter((id) => split.includes(id)),
+      payerMemberId: own ? me : payer,
+      splitMemberIds: own ? [me] : everyone.filter((id) => split.includes(id)),
     });
   }
 
@@ -103,6 +106,11 @@ export function ExpenseForm({ trip, me, rates, initial, onSave, onCancel, onDele
         />
       </label>
 
+      <div class="segmented own-switch" role="group" aria-label="這筆算誰的">
+        <button type="button" aria-pressed={!own} onClick={() => setOwn(false)}>大家分</button>
+        <button type="button" aria-pressed={own} onClick={() => setOwn(true)}>只算我的</button>
+      </div>
+      {own ? <p class="muted own-note">記在你自己的花費裡，不分帳，也不會出現在別人的清單。</p> : <>
       <fieldset class="people">
         <legend>誰付的</legend>
         <div class="chips">
@@ -128,6 +136,7 @@ export function ExpenseForm({ trip, me, rates, initial, onSave, onCancel, onDele
           ))}
         </div>
       </fieldset>
+      </>}
 
       <div class="form-actions">
         <button type="submit" class="btn btn-primary btn-grow" disabled={!canSave}>記下來</button>

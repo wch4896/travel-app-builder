@@ -95,7 +95,6 @@ export function InfoView({ trip, session, priv, store, onSwitch, onAdd }: Props)
           <div key={g.id} class="flight-group">
             <div class="panel flight-extra">
               <Secret value={data.flightPnr?.[g.id]} label="訂位代號" />
-              <p>行李：{g.baggage}</p>
             </div>
             <FlightCard title="去程" legs={g.outbound} warning={lateNightWarning(g.outbound[0], trip.startDate.slice(0, 4))} />
             <FlightCard title="回程" legs={g.inbound} />

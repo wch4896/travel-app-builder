@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'preact/hooks';
 import { Icon } from '../../components/Icon';
-import { Sheep } from '../../components/Sheep';
+import { Avatar, Critter } from '../../components/Animals';
 import { Sheet } from '../../components/Sheet';
 import type { Trip } from '../../trips/types';
 import { categoryOf, twd } from './categories';
 import { type ExpenseDraft, ExpenseForm } from './ExpenseForm';
 import type { Rates } from './fx';
-import { balances, settleUp } from './settle';
+import { balances, isPersonal, settleUp } from './settle';
+import { SpendOverview } from './SpendOverview';
 import type { ExpenseRecord } from './useExpenses';
 
 type Props = {
@@ -39,12 +40,17 @@ export function SplitView({ trip, me, expenses, rates, onSave, onDelete, onResto
   };
   const [showDeleted, setShowDeleted] = useState(false);
   const name = (id: string) => trip.members.find((m) => m.id === id)?.name ?? id;
-  const live = expenses.filter((e) => !e.deleted);
-  const deleted = expenses.filter((e) => e.deleted);
+  const face = (id: string) => {
+    const m = trip.members.find((x) => x.id === id);
+    return m && <Avatar animal={m.animal} size={30} />;
+  };
+  // What others bought for themselves is theirs to look at, unless I am the one who wrote it down.
+  const visible = expenses.filter((e) => !isPersonal(e) || e.payerMemberId === me || e.createdByName === name(me));
+  const live = visible.filter((e) => !e.deleted);
+  const deleted = visible.filter((e) => e.deleted);
   const net = balances(live, trip.members.map((m) => m.id));
   const plan = settleUp(net);
   const mine = net[me] ?? 0;
-  const total = live.reduce((s, e) => s + e.amountTWD, 0);
 
   const groups: { label: string; items: ExpenseRecord[] }[] = [];
   for (const e of live) {
@@ -60,16 +66,18 @@ export function SplitView({ trip, me, expenses, rates, onSave, onDelete, onResto
 
       {live.length === 0 ? (
         <section class="split-start">
-          <svg viewBox="-34 -58 82 62" width="118" aria-hidden="true"><Sheep x={0} y={0} hat="#f58a1f" /></svg>
+          <svg viewBox="-40 -126 88 130" width="104" aria-hidden="true"><Critter animal="giraffe" x={0} y={0} /></svg>
           <h2>先記第一筆</h2>
-          <p>還沒有任何花費。住宿訂金、活動或租車先付了，現在就可以記，誰該給誰多少會自動算好。</p>
+          <p>還沒有任何花費。住宿訂金、活動或租車先付了，現在就可以記，誰該給誰多少會自動算好。自己買的也能記，不會算進分帳。</p>
         </section>
       ) : (
-        <section class="balance-card">
+        <>
+        <SpendOverview expenses={live} me={me} people={trip.members.length} />
+        {live.some((e) => !isPersonal(e)) && <section class="balance-card">
           <p class="balance-label">{mine > 0 ? '你可以收回' : mine < 0 ? '你要付' : '你目前'}</p>
           <p class="balance-amount">{mine === 0 ? '打平' : twd(mine)}</p>
-          <p class="balance-meta">全部花費 {twd(total)}，共 {live.length} 筆</p>
-        </section>
+        </section>}
+        </>
       )}
 
       {plan.length > 0 && (
@@ -79,13 +87,13 @@ export function SplitView({ trip, me, expenses, rates, onSave, onDelete, onResto
             {plan.map((t) => (
               <li key={`${t.from}-${t.to}`} class={t.from === me || t.to === me ? 'is-me' : undefined}>
                 <span class="transfer-who">
-                  {name(t.from)} <span class="transfer-arrow" aria-label="付給">→</span> {name(t.to)}
+                  {face(t.from)} {name(t.from)} <span class="transfer-arrow" aria-label="付給">→</span> {face(t.to)} {name(t.to)}
                 </span>
                 <span class="transfer-amount">{twd(t.amount)}</span>
               </li>
             ))}
           </ul>
-          <p class="muted fine">金額都以台幣計算，用最少的轉帳次數結清。</p>
+          <p class="muted fine">金額都以台幣計算，每人一樣多，除不盡就無條件進位。</p>
         </section>
       )}
 
@@ -104,7 +112,7 @@ export function SplitView({ trip, me, expenses, rates, onSave, onDelete, onResto
                       <span class="expense-text">
                         <strong>{e.title}</strong>
                         <span>
-                          {name(e.payerMemberId)} 付・{e.splitMemberIds.length === trip.members.length ? '全部平分' : `${e.splitMemberIds.length} 人分`}
+                          {isPersonal(e) ? `${e.payerMemberId === me ? '我' : name(e.payerMemberId)}自己的` : <>{name(e.payerMemberId)} 付・{e.splitMemberIds.length === trip.members.length ? '全部平分' : `${e.splitMemberIds.length} 人分`}</>}
                         </span>
                       </span>
                       <span class="expense-amount">

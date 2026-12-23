@@ -35,14 +35,3 @@ const byTime = (a: Stamp, b: Stamp) => a.at.getTime() - b.at.getTime();
 export function stampsAt(stamps: Stamp[], placeId: PlaceId): Stamp[] {
   return stamps.filter((s) => s.placeId === placeId).sort(byTime);
 }
-
-/** How many stamps each person has, most first. */
-export function leaderboard(stamps: Stamp[]): { uid: string; name: string; count: number }[] {
-  const by = new Map<string, { uid: string; name: string; count: number }>();
-  for (const s of stamps) {
-    const row = by.get(s.uid) ?? { uid: s.uid, name: s.byName, count: 0 };
-    row.count++;
-    by.set(s.uid, row);
-  }
-  return [...by.values()].sort((a, b) => b.count - a.count);
-}

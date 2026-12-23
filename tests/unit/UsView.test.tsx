@@ -18,10 +18,11 @@ test('my passport: progress, stamped pages show the stamp, others link to the pl
   expect(screen.getByRole('link', { name: /亞瑟通道/ }).getAttribute('href')).toBe('#/place/arthurs-pass');
 });
 
-test('everyone’s count, most stamps first', () => {
+test('no row of faces and no scoreboard: just the diary and my passport', () => {
   render(<UsView trip={nz2027} me={{ uid: 'u1', name: 'Paul' }} stamps={stamps} />);
-  const rows = screen.getAllByRole('listitem').filter((li) => li.classList.contains('board-row'));
-  expect(rows.map((r) => r.textContent)).toEqual(['Misky2', 'Paul1']);
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('回憶');
+  expect(screen.queryByRole('list', { name: '同行的人' })).toBeNull();
+  expect(screen.queryByText('大家蓋了幾個')).toBeNull();
 });
 
 test('during the trip: today’s diary leads to writing, sealed days can be read', () => {
