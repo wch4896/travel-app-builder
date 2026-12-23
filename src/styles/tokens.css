@@ -1,103 +1,121 @@
-:root {
-  /* Brand: the navy and orange from the original trip page, used with more restraint. */
-  --ink: #0d2236;
-  --ink-2: #4b5a69;
-  --ink-3: #5c6b79;
-  --navy: #002b49;
-  --navy-deep: #001a2e;
-  --orange: #ff8a00;
-  --orange-press: #e67a00;
-  --orange-ink: #a34f00; /* orange as text; the bright one is for fills and lines */
-  --on-orange: #00223b;
-  --orange-wash: #fff1de;
-  --green: #12805c;
-  --green-wash: #e8f6f0;
-  --red: #c4320a;
-  --red-wash: #fef1ec;
+/*
+ * Colours come from the trip itself: the deep green-blue of a glacial lake does the work
+ * (buttons, panels, selected things); the van's orange marks only where we are and what is next.
+ */
+@font-face { font-family: 'Round Latin'; src: url('./fonts/round-latin.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Round TC'; src: url('./fonts/round-tc.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 
-  --page: #eff3f7;
+:root {
+  color-scheme: light dark;
+  --ink: #17302f;
+  --ink-2: #48605d;
+  --ink-3: #5c706d;
+  --lake: #0f4f55;
+  --lake-deep: #0a3a40;
+  --lake-press: #0b4046;
+  --lake-ink: #0f6068; /* lake as text and icons */
+  --lake-wash: #dceceb;
+  --sun: #ffd27a; /* highlights on a lake panel */
+  --orange: #f58a1f;
+  --orange-ink: #a04c08; /* orange as text; the bright one is for fills and lines */
+  --on-orange: #17302f;
+  --orange-wash: #fdeedd;
+  --green: #22754f;
+  --green-wash: #e3f2e9;
+  --red: #bd3a20;
+  --red-wash: #fbeae5;
+
+  --page: #f1f5f3;
   --surface: #ffffff;
-  --fill: #e8edf2;
-  --fill-2: #d9e1e9;
-  --line: #dfe5eb;
-  --water: #d3e6f0;
-  --land: #fbfcfa;
-  --shore: #a9c3d2;
-  --scrim: rgba(0, 18, 32, 0.45);
-  /* The road trip drawing */
-  --sc-sky-1: #aedcf0;
-  --sc-sky-2: #fdf0d5;
-  --sc-cloud: #ffffff;
-  --sc-peak: #a5c3d8;
-  --sc-hill-1: #94cba0;
-  --sc-hill-2: #64ae82;
-  --sc-tree: #3b8463;
-  --sc-road: #6b7d90;
-  --sc-road-near: #4c5d70;
-  --sc-peak-shade: #6f93b0;
-  --sc-mist: #f3ead8;
-  --sc-hill-1-lit: #b9deac;
-  --sc-hill-2-lit: #86c98f;
-  --sc-verge: #3f8a63;
-  --sc-dust: #e9dcc4;
-  --sc-bird: #48647c;
+  --fill: #e6edeb;
+  --fill-2: #d8e2df;
+  --line: #dee6e3;
+  --water: #cde5e8;
+  --land: #fafbf8;
+  --shore: #9cbfc3;
+  --scrim: rgba(6, 30, 33, 0.45);
+
+  /* Type: five sizes for reading, two for display */
+  --t-xs: 12px;
+  --t-sm: 14px;
+  --t-md: 16px;
+  --t-lg: 18px;
+  --t-xl: 22px;
+  --t-2xl: 28px;
+  --t-3xl: 36px;
 
   --r-xs: 8px;
   --r-sm: 12px;
-  --r-md: 16px;
-  --r-lg: 24px;
+  --r-md: 18px;
+  --r-lg: 26px;
   --r-pill: 999px;
 
-  --shadow-1: 0 1px 2px rgba(13, 34, 54, 0.05), 0 4px 14px rgba(13, 34, 54, 0.05);
-  --shadow-2: 0 8px 28px rgba(13, 34, 54, 0.14);
+  --shadow-1: 0 1px 2px rgba(15, 60, 62, 0.05), 0 4px 16px rgba(15, 60, 62, 0.05);
+  --shadow-2: 0 8px 28px rgba(15, 60, 62, 0.16);
   --shadow-bar: 0 -1px 0 var(--line);
 
   --tap: 44px;
-  --nav-h: 62px;
+  --nav-h: 64px;
   --gutter: 20px;
 
-  --font: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font: 'Round Latin', -apple-system, BlinkMacSystemFont, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font-display: 'Round Latin', 'Round TC', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ink: #eef2f6;
-    --ink-2: #b4c0cc;
-    --ink-3: #95a3b0;
-    --navy: #1b3f60;
-    --navy-deep: #12304b;
-    --orange-ink: #ffab4a;
-    --green: #58c79c;
-    --red: #ff8f70;
-    --orange-wash: #3a2810;
-    --green-wash: #10301f;
-    --red-wash: #3a1810;
-    --page: #0b1520;
-    --surface: #132130;
-    --fill: #1a2a3a;
-    --fill-2: #23364a;
-    --line: #22323f;
-    --water: #10293d;
-    --land: #223648;
-    --shore: #3c566b;
-    --sc-sky-1: #0c1c38;
-    --sc-sky-2: #35467a;
-    --sc-cloud: #41558a;
-    --sc-peak: #50659a;
-    --sc-hill-1: #2c5a5c;
-    --sc-hill-2: #1f4849;
-    --sc-tree: #173a40;
-    --sc-road: #22334a;
-    --sc-road-near: #131f2e;
-    --sc-peak-shade: #2c3d6b;
-    --sc-mist: #41558a;
-    --sc-hill-1-lit: #3c7070;
-    --sc-hill-2-lit: #2b5c58;
-    --sc-verge: #10292e;
-    --sc-dust: #41558a;
-    --sc-bird: #0c1c38;
+    --ink: #e9f1ef;
+    --ink-2: #b3c4c1;
+    --ink-3: #93a7a4;
+    --lake: #1b6168;
+    --lake-deep: #134a50;
+    --lake-press: #15525a;
+    --lake-ink: #7fcfd2;
+    --lake-wash: #173a3e;
+    --orange-ink: #ffb26b;
+    --green: #68c99a;
+    --red: #ff9579;
+    --orange-wash: #3a2a17;
+    --green-wash: #14321f;
+    --red-wash: #3b1d16;
+    --page: #0c1716;
+    --surface: #152422;
+    --fill: #1e302e;
+    --fill-2: #293d3a;
+    --line: #263936;
+    --water: #12333a;
+    --land: #233835;
+    --shore: #45656a;
     --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-2: 0 8px 28px rgba(0, 0, 0, 0.5);
   }
+}
+
+/* The drawn landscapes take their colours from the hour, whatever the theme. */
+.scene {
+  --sc-ink: #17302f; --sc-ink-2: #35514f;
+  --sc-sky-1: #a5d9e6; --sc-sky-2: #d3ebe6; --sc-sky-3: #fbf0d9; --sc-sun: #ffcf6b; --sc-cloud: #ffffff; --sc-bird: #45646b;
+  --sc-peak: #9dbfca; --sc-peak-shade: #6b94a4; --sc-mist: #f1ecdc; --sc-lake: #4fb3b8;
+  --sc-hill-1: #86bf90; --sc-hill-1-lit: #b7d9a0; --sc-hill-2: #5ba375; --sc-hill-2-lit: #86c288;
+  --sc-tree: #33785a; --sc-verge: #357d5a; --sc-road: #667d80; --sc-road-near: #465c60; --sc-dust: #e9dcc4; --sc-path: #f0dfb4; --sc-window: #fff3cf;
+}
+.scene[data-sky='dawn'] {
+  --sc-sky-1: #b9d3ea; --sc-sky-2: #f3d3d2; --sc-sky-3: #fde6bf; --sc-sun: #ffdc95; --sc-cloud: #fff4ee; --sc-bird: #6b6d86;
+  --sc-peak: #b3b6cf; --sc-peak-shade: #8088ab; --sc-mist: #fbe3d4; --sc-lake: #8fc3cb;
+  --sc-hill-1: #8dbb99; --sc-hill-1-lit: #c9d8ab; --sc-hill-2: #5f9d7c; --sc-hill-2-lit: #93be8f; --sc-tree: #3d7664;
+}
+.scene[data-sky='dusk'] {
+  --sc-ink: #ffffff; --sc-ink-2: #f0e6ee;
+  --sc-sky-1: #3c4a7c; --sc-sky-2: #a86a86; --sc-sky-3: #ffc27d; --sc-sun: #ffb057; --sc-cloud: #e9a59b; --sc-bird: #3b3a5c;
+  --sc-peak: #7f74a0; --sc-peak-shade: #524f80; --sc-mist: #f0a57f; --sc-lake: #d58f86;
+  --sc-hill-1: #5d7d74; --sc-hill-1-lit: #9c9a78; --sc-hill-2: #3f6a60; --sc-hill-2-lit: #6d8a6c; --sc-tree: #2b5250; --sc-verge: #274e49;
+  --sc-road: #58586f; --sc-road-near: #393d54; --sc-dust: #d9a892; --sc-path: #dcb98a; --sc-window: #ffe09a;
+}
+.scene[data-sky='night'] {
+  --sc-ink: #ffffff; --sc-ink-2: #ccd9e6;
+  --sc-sky-1: #0b1b34; --sc-sky-2: #1c3555; --sc-sky-3: #36587a; --sc-sun: #fff6d8; --sc-cloud: #2f4a6b; --sc-bird: #0b1b34;
+  --sc-peak: #48648a; --sc-peak-shade: #243b60; --sc-mist: #36587a; --sc-lake: #2f6684;
+  --sc-hill-1: #23504f; --sc-hill-1-lit: #326662; --sc-hill-2: #194140; --sc-hill-2-lit: #25534f; --sc-tree: #123534; --sc-verge: #0f2d2c;
+  --sc-road: #24364a; --sc-road-near: #14212f; --sc-dust: #3f5878; --sc-path: #3f6a63; --sc-window: #ffd97f;
 }

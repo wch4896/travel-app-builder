@@ -1,6 +1,7 @@
 import type { Place, RegionId } from '../types';
 import { placeContent } from './content';
 import { images } from './images';
+import { officialPhotos } from './officialPhotos';
 import { intros } from './intros';
 import { menus } from './menus';
 
@@ -148,7 +149,8 @@ const list: Place[] = [
 ];
 
 function withContent(p: Place): Place {
-  return { ...p, ...placeContent[p.id], ...intros[p.id], ...(images[p.id] ? { images: images[p.id] } : {}), ...menus[p.id] };
+  const photos = [...(officialPhotos[p.id] ?? []), ...(images[p.id] ?? [])];
+  return { ...p, ...placeContent[p.id], ...intros[p.id], ...(photos.length ? { images: photos } : {}), ...menus[p.id] };
 }
 
 export const places: Record<string, Place> = Object.fromEntries(list.map((p) => [p.id, withContent(p)]));

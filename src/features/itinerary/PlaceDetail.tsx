@@ -13,7 +13,8 @@ type Slide = { src: string; credit: { name: string; href?: string; license?: str
 
 /** Swipeable photos shipped with the app, each credited to its photographer. */
 function Gallery({ place }: { place: Place }) {
-  const slides: Slide[] = (place.images ?? []).map((i) => ({ src: i.src, credit: { name: i.author, href: i.sourceUrl, license: i.license }, illustrative: i.illustrative, shows: i.shows }));
+  const [dead, setDead] = useState<string[]>([]);
+  const slides: Slide[] = (place.images ?? []).filter((i) => !dead.includes(i.src)).map((i) => ({ src: i.src, credit: { name: i.author, href: i.sourceUrl, license: i.license }, illustrative: i.illustrative, shows: i.shows }));
   const [index, setIndex] = useState(0);
   useEffect(() => setIndex(0), [place.id, slides.length]);
   if (!slides.length) return <Photo place={place} eager />;
@@ -28,7 +29,7 @@ function Gallery({ place }: { place: Place }) {
         }}
       >
         {slides.map((s, i) => (
-          <img key={s.src} class="photo" src={s.src} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+          <img key={s.src} class="photo" src={s.src} alt="" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" onError={() => setDead((d) => [...d, s.src])} />
         ))}
       </div>
       {slides.length > 1 && <span class="gallery-count">{index + 1} / {slides.length}</span>}

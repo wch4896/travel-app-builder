@@ -1,0 +1,60 @@
+import type { PlaceImage } from '../types';
+
+/**
+ * Photos the businesses and tourist boards publish of these places. They are linked from their own
+ * sites, not copied here; the service worker keeps each one after it is first shown, and a place
+ * falls back to its next photo or drawing if one disappears.
+ */
+const from = (author: string, sourceUrl: string, ...srcs: string[]): PlaceImage[] => srcs.map((src) => ({ src, author, license: '版權屬原網站', sourceUrl }));
+
+export const officialPhotos: Record<string, PlaceImage[]> = {
+  "food-hokitika-sandwich": from("West Coast 觀光局", "https://westcoast.co.nz/visit/operators/hokitika-sandwich-company/",
+    "https://d3sak6swcqiwkw.cloudfront.net/media/images/Copy_of_italianpdf_1.width-800.jpg",
+    "https://d3sak6swcqiwkw.cloudfront.net/media/images/HSC_West_Coast_landsdcape.2e16d0ba.fill-1400x900.jpg",
+  ),
+  "food-alice-may": from("West Coast 觀光局", "https://westcoast.co.nz/visit/operators/alice-may-restaurant/",
+    "https://d3sak6swcqiwkw.cloudfront.net/media/images/Alice-May-Restaurant-Franz-Josef-.2e16d0ba.fill-1200x628.jpg",
+  ),
+  "food-big-fig": from("Big Fig 官網", "https://www.bigfig.co.nz/",
+    "https://images.squarespace-cdn.com/content/v1/60eb7e5411f1c741a7b221ab/35d49f48-54f0-4166-9108-09543127f7a5/Customer+choosing+salads+from+the+cabinet.jpg?format=1000w",
+    "https://images.squarespace-cdn.com/content/v1/60eb7e5411f1c741a7b221ab/ed20d3ae-aa39-4d8d-9ae9-2f461126087f/Customers+enjoying+a+meal+and+drinks+at+Big+Fig+Wanaka.jpg?format=1000w",
+  ),
+  "food-black-peak": from("Black Peak Gelato 官網", "https://www.blackpeakgelato.co.nz/",
+    "https://www.blackpeakgelato.co.nz/wp-content/uploads/1J5A3381-e1687487143402.jpg",
+  ),
+  "food-la-toscana": from("La Toscana 官網", "https://www.latoscana.co.nz/",
+    "https://assets.bitebusiness.com/1531/images/7198fec9b9974959317c69554b4a638f.jpg",
+  ),
+  "food-fat-duck": from("The Fat Duck 官網", "https://www.thefatduck.co.nz/",
+    "https://thefatduck.co.nz/wp-content/uploads/2025/12/583908639_1450612457065959_586147670608180043_n.jpg",
+  ),
+  "food-eriks-fish": from("Erik's 官網", "https://www.eriks.nz/",
+    "https://www.eriks.nz/wp-content/uploads/2026/01/100A4525-2.webp",
+  ),
+  "food-botswana": from("Botswana Butchery 官網", "https://botswanabutchery.nz/queenstown/",
+    "https://botswanabutchery.nz/queenstown/wp-content/uploads/sites/3/2020/01/Queenstown-138-1904x600.jpg",
+    "https://botswanabutchery.nz/queenstown/wp-content/uploads/sites/3/2019/08/Queenstown-29-s-1904x600.jpg",
+  ),
+  "food-flame-grill": from("Flame Bar & Grill 官網", "https://www.flamegrill.co.nz/",
+    "https://cdn.prod.website-files.com/66566df0b60be93dae089f16/69e04a3ba15b4e239960de25_Flame%20August%2025%20-%20HR%20-%20Jonny%20James-41-p-1080.jpeg",
+  ),
+  "food-twizel-bakery": from("Mackenzie 觀光局", "https://www.mackenzienz.com/visit/twizel-bakery-cafe/",
+    "https://www.mackenzienz.com/wp-content/uploads/yootheme/cache/4f/Twizel-Bakery-Cafe%CC%81-2-4fd09932.jpg",
+    "https://www.mackenzienz.com/wp-content/uploads/yootheme/cache/1a/Twizel-Bakery-Cafe%CC%81-1-1a9bd8dd.jpg",
+  ),
+  "food-dark-sky-diner": from("Mackenzie 觀光局", "https://www.mackenzienz.com/visit/dark-sky-diner/",
+    "https://www.mackenzienz.com/wp-content/uploads/yootheme/cache/4d/Dark-Sky-Diner-2-4d280f1e.jpg",
+    "https://www.mackenzienz.com/wp-content/uploads/yootheme/cache/4c/Dark-Sky-Diner-4-4cff2f37.jpg",
+    "https://www.mackenzienz.com/wp-content/uploads/yootheme/cache/1b/Dark-Sky-Diner-1-1b87f5f9.jpg",
+  ),
+  "onsen": from("Onsen Hot Pools 官網", "https://www.onsen.co.nz/",
+    "https://www.onsen.co.nz/wp-content/uploads/2025/08/Osen-Original-5.jpg",
+    "https://www.onsen.co.nz/wp-content/uploads/2026/03/Onsen-Original-18.webp",
+  ),
+  "tekapo-springs": from("Tekapo Springs 官網", "https://tekaposprings.co.nz/",
+    "https://i0.wp.com/tekaposprings.co.nz/wp-content/uploads/D2A7685-scaled.jpg?w=1000&ssl=1",
+  ),
+  "ice-bar": from("Below Zero 官網", "https://www.belowzeroicebar.co.nz/",
+    "https://res.cloudinary.com/restaurantcms/c_fill,h_630,w_1200/BelowZero/Below_Zero_Graph_uiwsa8",
+  ),
+};

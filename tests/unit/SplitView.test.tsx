@@ -45,3 +45,11 @@ test('opened from a shortcut, the form is ready at once', () => {
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(onAdded).toHaveBeenCalled();
 });
+
+test('before the first expense there is no zero balance and no empty list, only what to do', () => {
+  render(<SplitView {...props} expenses={[rec('試記', 500, 'mason', { deleted: true })]} />);
+  expect(screen.queryByText('打平')).toBeNull();
+  expect(screen.queryByText(/共 0 筆/)).toBeNull();
+  expect(screen.queryByRole('heading', { name: '明細' })).toBeNull();
+  expect(screen.getByText(/已刪除 1 筆/)).toBeTruthy();
+});

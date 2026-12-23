@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { Icon } from '../../components/Icon';
+import { Sheep } from '../../components/Sheep';
 import { Sheet } from '../../components/Sheet';
 import type { Trip } from '../../trips/types';
 import { categoryOf, twd } from './categories';
@@ -57,13 +58,19 @@ export function SplitView({ trip, me, expenses, rates, onSave, onDelete, onResto
     <div class="split">
       <h1 class="page-title">分帳</h1>
 
-      <section class="balance-card">
-        <p class="balance-label">{mine > 0 ? '你可以收回' : mine < 0 ? '你要付' : '你目前'}</p>
-        <p class={`balance-amount${mine > 0 ? ' is-credit' : ''}`}>{mine === 0 ? '打平' : twd(mine)}</p>
-        <p class="balance-meta">
-          全部花費 {twd(total)}，共 {live.length} 筆
-        </p>
-      </section>
+      {live.length === 0 ? (
+        <section class="split-start">
+          <svg viewBox="-34 -58 82 62" width="118" aria-hidden="true"><Sheep x={0} y={0} hat="#f58a1f" /></svg>
+          <h2>先記第一筆</h2>
+          <p>還沒有任何花費。住宿訂金、活動或租車先付了，現在就可以記，誰該給誰多少會自動算好。</p>
+        </section>
+      ) : (
+        <section class="balance-card">
+          <p class="balance-label">{mine > 0 ? '你可以收回' : mine < 0 ? '你要付' : '你目前'}</p>
+          <p class="balance-amount">{mine === 0 ? '打平' : twd(mine)}</p>
+          <p class="balance-meta">全部花費 {twd(total)}，共 {live.length} 筆</p>
+        </section>
+      )}
 
       {plan.length > 0 && (
         <section class="section">
@@ -83,8 +90,7 @@ export function SplitView({ trip, me, expenses, rates, onSave, onDelete, onResto
       )}
 
       <section class="section">
-        <h2 class="section-title">明細</h2>
-        {live.length === 0 && <p class="empty-note">還沒有任何花費。預付的住宿、活動或租車，現在就可以先記。</p>}
+        {live.length > 0 && <h2 class="section-title">明細</h2>}
         {groups.map((g) => (
           <div key={g.label} class="expense-day">
             <h3 class="expense-day-label">{g.label}</h3>
@@ -114,7 +120,7 @@ export function SplitView({ trip, me, expenses, rates, onSave, onDelete, onResto
         ))}
         {deleted.length > 0 && (
           <details class="deleted" open={showDeleted} onToggle={(e) => setShowDeleted((e.currentTarget as HTMLDetailsElement).open)}>
-            <summary>已刪除 {deleted.length} 筆</summary>
+            <summary>已刪除 {deleted.length} 筆 <Icon name="chevron" size={14} /></summary>
             <ul class="expense-list">
               {deleted.map((e) => (
                 <li key={e.id} class="deleted-row">

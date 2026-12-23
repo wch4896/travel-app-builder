@@ -10,7 +10,7 @@ test('every sight has its own photo, or a drawing where none exists, never a pho
 test('no two sights share a photo', () => {
   const spots = Object.values(nz2027.places).filter((p) => p.kind === 'spot');
   const seen = new Map<string, string>();
-  const twice = spots.flatMap((p) => (p.images ?? []).map((i) => i.sourceUrl).filter((u) => (seen.has(u) ? true : (seen.set(u, p.id), false))));
+  const twice = spots.flatMap((p) => (p.images ?? []).map((i) => i.src).filter((u) => (seen.has(u) ? true : (seen.set(u, p.id), false))));
   expect(twice).toEqual([]);
 });
 
@@ -21,11 +21,17 @@ test('a restaurant shows its own photo or a drawing of what it serves, never ano
 });
 
 test('every listed photo file is there', () => {
-  const missing = Object.values(nz2027.places).flatMap((p) => p.images ?? []).filter((i) => !existsSync(`public${i.src}`));
+  const missing = Object.values(nz2027.places).flatMap((p) => p.images ?? []).filter((i) => i.src.startsWith('/') && !existsSync(`public${i.src}`));
   expect(missing).toEqual([]);
 });
 
 test('every photo names its author, licence and source', () => {
   const bad = Object.values(nz2027.places).flatMap((p) => p.images ?? []).filter((i) => !i.author || !i.license || !i.sourceUrl);
   expect(bad).toEqual([]);
+});
+
+test('a photo linked from a shop’s own site is https and says whose site it is', () => {
+  const linked = Object.values(nz2027.places).flatMap((p) => p.images ?? []).filter((i) => !i.src.startsWith('/'));
+  expect(linked.length).toBeGreaterThan(10);
+  expect(linked.filter((i) => !i.src.startsWith('https://') || !/官網|觀光局/.test(i.author))).toEqual([]);
 });

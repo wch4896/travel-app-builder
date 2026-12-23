@@ -6,6 +6,7 @@ import type { Session, SessionStore } from '../../lib/session';
 import { mapsUrl } from '../../trips/labels';
 import type { Trip } from '../../trips/types';
 import { FlightCard } from './FlightCard';
+import { shareInvite } from './invite';
 import { lateNightWarning } from './flights';
 import type { PrivateState } from './usePrivateDetails';
 
@@ -36,6 +37,20 @@ function Secret({ value, label }: { value?: string; label: string }) {
     <p class="secret">
       {label}：<code>{value}</code> <CopyButton text={value} label={label} />
     </p>
+  );
+}
+
+function InviteButton({ trip, uid }: { trip: Trip; uid: string }) {
+  const [state, setState] = useState<'idle' | 'shared' | 'copied' | 'failed'>('idle');
+  return (
+    <>
+      <button type="button" class="row-link invite" onClick={() => void shareInvite(trip, uid).then(setState)}>
+        <Icon name="us" size={20} />
+        <span>{state === 'copied' ? '連結已複製，貼給朋友就好' : '分享邀請連結'}</span>
+        <Icon name="chevron" size={16} />
+      </button>
+      {state === 'failed' && <p class="status-error" role="alert">拿不到邀請碼，連上網路後再試一次</p>}
+    </>
   );
 }
 
@@ -129,6 +144,7 @@ export function InfoView({ trip, session, priv, store, onSwitch, onAdd }: Props)
       <section class="section">
         <h2 class="section-title">旅程</h2>
         <TripSwitcher store={store} onSwitch={onSwitch} onAdd={onAdd} />
+        <InviteButton trip={trip} uid={session.uid} />
         <p class="muted device-name">你用「{session.name}」加入這趟旅程</p>
       </section>
     </div>

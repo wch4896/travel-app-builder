@@ -1,5 +1,8 @@
 import { useState } from 'preact/hooks';
+import { LittlePlanet } from '../../components/LittlePlanet';
 import { RoadTrip } from '../../components/RoadTrip';
+import { Scene } from '../../components/Scene';
+import { APP_NAME } from '../../lib/brand';
 import { useOnline } from '../../lib/useOnline';
 import { parseInviteCode, type Session } from '../../lib/session';
 import { tripEntry } from '../../trips/registry';
@@ -19,12 +22,21 @@ const MESSAGES: Record<JoinError['kind'], string> = {
   unknown: '出了點問題，再試一次',
 };
 
+/** The code in an invite link (#/join/CODE), if this page was opened from one. */
+const linkedCode = () => {
+  try {
+    return parseInviteCode(decodeURIComponent(location.hash.match(/^#\/join\/([^/?]+)/)?.[1] ?? ''));
+  } catch {
+    return null; // a link cut off halfway
+  }
+};
+
 const LAST_NAME = 'tripmate.lastName';
 
 export function JoinView({ onJoined, join, onCancel }: Props) {
   const online = useOnline();
   const [input, setInput] = useState('');
-  const [parsed, setParsed] = useState<{ tripId: string; code: string } | null>(null);
+  const [parsed, setParsed] = useState<{ tripId: string; code: string } | null>(linkedCode);
   const [name, setName] = useState(() => localStorage.getItem(LAST_NAME) ?? '');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -65,14 +77,18 @@ export function JoinView({ onJoined, join, onCancel }: Props) {
 
   return (
     <main class="join">
-      <section class="scene join-hero">
-        <RoadTrip />
-        <div class="scene-text">
-        <p class="join-kicker">{entry ? `${entry.emoji} ${entry.startDate.slice(0, 4)}` : 'Kia ora'}</p>
-        <h1 class="join-title">{entry ? entry.title : '加入你們的旅程'}</h1>
-        <p class="join-lede">{entry ? '最後一步，告訴大家你是誰。' : '輸入朋友給你的邀請碼，行程、地圖和大家的進度就會出現在這裡。'}</p>
-        </div>
-      </section>
+      <Scene class="join-hero">
+        {(sky) => (
+          <>
+            {entry ? <RoadTrip key="trip" sky={sky} /> : <LittlePlanet key="any" sky={sky} />}
+            <div class="scene-text">
+              <p class="join-kicker">{entry ? `${entry.emoji} ${entry.startDate.slice(0, 4)}` : APP_NAME}</p>
+              <h1 class="join-title">{entry ? entry.title : '下一趟，一起出發'}</h1>
+              <p class="join-lede">{entry ? '最後一步，告訴大家你是誰。' : '輸入朋友給你的邀請碼，行程、地圖和分帳都在裡面。'}</p>
+            </div>
+          </>
+        )}
+      </Scene>
 
       <section class="join-sheet">
         {!parsed ? (
@@ -84,7 +100,7 @@ export function JoinView({ onJoined, join, onCancel }: Props) {
                 autoComplete="off"
                 autoCapitalize="characters"
                 spellcheck={false}
-                placeholder="例如 NZ27PP"
+                placeholder="朋友傳給你的代碼"
                 value={input}
                 onInput={(e) => setInput((e.target as HTMLInputElement).value)}
               />

@@ -11,7 +11,7 @@ export type SessionStore = { sessions: Session[]; current?: string };
 
 /**
  * An invite code is a trip's prefix plus 2–12 letters/digits. Case, spaces and dashes are
- * ignored, so "nz27-pp" and "NZ27PP" are the same code; the canonical form has neither.
+ * ignored, so "nz27-kiwi" and "NZ27KIWI" are the same code; the canonical form has neither.
  */
 export function parseInviteCode(input: string): { tripId: string; code: string } | null {
   const code = input.toUpperCase().replace(/[\s-]/g, '');

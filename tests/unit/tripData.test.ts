@@ -96,7 +96,7 @@ test('every place photo ships with the app and credits an open licence', () => {
   const withPhoto = Object.values(nz2027.places).filter((p) => p.images?.length);
   expect(withPhoto.length).toBeGreaterThanOrEqual(50);
   for (const p of withPhoto) {
-    for (const img of p.images!) {
+    for (const img of p.images!.filter((i) => i.src.startsWith('/'))) {
       expect(existsSync(resolve('public', img.src.replace(/^\//, ''))), img.src).toBe(true);
       expect(img.author, p.id).toBeTruthy();
       expect(img.license, p.id).toMatch(/^(CC BY|CC0|Public domain|PD)/i);

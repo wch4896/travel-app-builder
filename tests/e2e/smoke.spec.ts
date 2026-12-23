@@ -96,3 +96,18 @@ test('looking at a place and closing it returns to where I was', async ({ page }
   await page.getByRole('link', { name: '行程', exact: true }).click();
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
 });
+
+test('a shared invite link lets a friend join with only a name', async ({ page, context, browser }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.addInitScript(() => Object.defineProperty(navigator, 'share', { value: undefined }));
+  await join(page);
+  await page.goto('/#/info');
+  await page.getByRole('button', { name: '分享邀請連結' }).click();
+  await expect(page.getByText('連結已複製，貼給朋友就好')).toBeVisible();
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  const friend = await (await browser.newContext()).newPage();
+  await friend.goto(link);
+  await friend.getByLabel('你的名字').fill('Misky');
+  await friend.getByRole('button', { name: '加入旅程' }).click();
+  await expect(friend.getByText(/Kia ora，Misky/)).toBeVisible();
+});
