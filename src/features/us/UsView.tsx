@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { Photo } from '../../components/Photo';
 import type { Trip } from '../../trips/types';
 import { memberByName } from '../../trips/labels';
 import { diaryState } from '../diary/diary';
@@ -52,7 +53,7 @@ export function UsView({ trip, me, stamps, now = new Date() }: Props) {
             <li key={place.id}>
               <a href={`#/place/${place.id}`} class={`passport-page${stamp ? ' is-stamped' : ''}`} aria-label={place.name}>
                 <span class="passport-mark">
-                  {stamp ? <StampMark trip={trip} place={place} at={stamp.at} size={84} /> : <span class="passport-empty">{dayN ? `D${dayN}` : ''}</span>}
+                  {stamp ? <StampMark trip={trip} place={place} at={stamp.at} size={84} /> : <span class="passport-empty"><Photo place={place} />{dayN && <b>D{dayN}</b>}</span>}
                 </span>
                 <span class="passport-place">{place.name}</span>
               </a>

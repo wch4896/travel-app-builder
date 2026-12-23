@@ -10,3 +10,15 @@ test('every CSS variable used in the app is defined (an undefined one draws noth
   const used = new Set([...src.matchAll(/var\((--[a-z0-9-]+)\)/g)].map((m) => m[1]));
   expect([...used].filter((v) => !defined.has(v))).toEqual([]);
 });
+
+test('nothing puts white text on the ink colour, which turns white in dark mode', () => {
+  const css = readFileSync('src/styles/views.css', 'utf8');
+  const bad = css.split('}').filter((r) => /background:\s*var\(--ink\)/.test(r) && /[^-]color:\s*#fff/.test(r));
+  expect(bad).toEqual([]);
+});
+
+test('ink text never sits on a fixed white background, which vanishes in dark mode', () => {
+  const css = readFileSync('src/styles/views.css', 'utf8');
+  const bad = css.split('}').filter((r) => /background:\s*(#fff|rgba\(255, 255, 255, 0\.9)/.test(r) && /[^-]color:\s*var\(--ink/.test(r));
+  expect(bad).toEqual([]);
+});

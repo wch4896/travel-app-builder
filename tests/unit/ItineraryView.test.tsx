@@ -15,11 +15,12 @@ test('the chosen day is selected; today is marked separately', () => {
 test('days and places are two views of the same tab', () => {
   render(<ItineraryView trip={nz2027} statuses={{}} />);
   expect(screen.getByRole('link', { name: '每天' }).getAttribute('aria-current')).toBe('true');
-  expect(screen.getByRole('link', { name: '找地點' }).getAttribute('href')).toBe('#/explore/spot');
+  expect(screen.getByRole('link', { name: '景點' }).getAttribute('href')).toBe('#/explore/spot');
 });
 
 test('the places view offers sights and food', () => {
   render(<ExploreView trip={nz2027} kind="food" />);
   expect(screen.getByRole('heading', { name: '行程' })).toBeTruthy();
-  expect(screen.getAllByRole('tab').map((t) => t.textContent)).toEqual(['景點', '美食']);
+  expect(screen.getByRole('link', { name: '美食' }).getAttribute('aria-current')).toBe('true');
+  expect(screen.queryAllByRole('tab')).toEqual([]); // one row of switches, not two
 });

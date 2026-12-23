@@ -20,6 +20,9 @@
   --fill: #e8edf2;
   --fill-2: #d9e1e9;
   --line: #dfe5eb;
+  --water: #d3e6f0;
+  --land: #fbfcfa;
+  --shore: #a9c3d2;
   --scrim: rgba(0, 18, 32, 0.45);
 
   --r-xs: 8px;
@@ -58,6 +61,9 @@
     --fill: #1a2a3a;
     --fill-2: #23364a;
     --line: #22323f;
+    --water: #10293d;
+    --land: #223648;
+    --shore: #3c566b;
     --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-2: 0 8px 28px rgba(0, 0, 0, 0.5);
   }

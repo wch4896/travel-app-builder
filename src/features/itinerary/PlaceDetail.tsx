@@ -10,15 +10,15 @@ import { Rating } from './PlaceCard';
 
 type Props = { trip: Trip; place?: Place; me: { uid: string; name: string }; stamps: Stamp[]; onClose(): void };
 
-type Slide = { src: string; credit: { name: string; href?: string; license?: string } };
+type Slide = { src: string; credit: { name: string; href?: string; license?: string }; illustrative?: boolean };
 
 /** Swipeable photos shipped with the app, each credited to its photographer. */
 function Gallery({ place }: { place: Place }) {
-  const slides: Slide[] = (place.images ?? []).map((i) => ({ src: i.src, credit: { name: i.author, href: i.sourceUrl, license: i.license } }));
+  const slides: Slide[] = (place.images ?? []).map((i) => ({ src: i.src, credit: { name: i.author, href: i.sourceUrl, license: i.license }, illustrative: i.illustrative }));
   const [index, setIndex] = useState(0);
   useEffect(() => setIndex(0), [place.id, slides.length]);
   if (!slides.length) return <Photo place={place} eager />;
-  const credit = slides[Math.min(index, slides.length - 1)].credit;
+  const { credit, illustrative } = slides[Math.min(index, slides.length - 1)];
   return (
     <>
       <div
@@ -34,7 +34,7 @@ function Gallery({ place }: { place: Place }) {
       </div>
       {slides.length > 1 && <span class="gallery-count">{index + 1} / {slides.length}</span>}
       <p class="gallery-credit">
-        照片：{credit.href ? <a href={credit.href} target="_blank" rel="noopener noreferrer">{credit.name}</a> : credit.name}
+        {illustrative ? '示意照片，非現場實景：' : '照片：'}{credit.href ? <a href={credit.href} target="_blank" rel="noopener noreferrer">{credit.name}</a> : credit.name}
         {credit.license && `（${credit.license}）`}
       </p>
     </>

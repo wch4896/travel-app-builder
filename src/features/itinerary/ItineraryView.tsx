@@ -5,6 +5,7 @@ import { md, weekday } from '../../lib/dates';
 import { tripPhase } from '../../lib/nzTime';
 import { useNow } from '../../lib/useNow';
 import { toHash } from '../../router';
+import { townStops, tripStops } from '../../trips/labels';
 import type { ActivityId, DayId, Trip } from '../../trips/types';
 import type { ActivityStatusDoc } from '../activity/resolveActivity';
 import { RouteMap } from '../route/RouteMap';
@@ -13,12 +14,6 @@ import { DayView } from './DayView';
 import { ItineraryHeader } from './ItineraryHeader';
 
 type Props = { trip: Trip; dayId?: DayId; statuses: Record<ActivityId, ActivityStatusDoc>; stays?: PrivateDetails['stays'] };
-
-/** Every day's stops in order, without consecutive repeats. */
-function tripStops(trip: Trip) {
-  const ids = trip.days.flatMap((d) => d.routeStops).filter((id, i, a) => id !== a[i - 1]);
-  return ids.map((id) => trip.places[id]).filter(Boolean);
-}
 
 export function ItineraryView({ trip, dayId, statuses, stays }: Props) {
   const now = useNow();
@@ -59,7 +54,7 @@ export function ItineraryView({ trip, dayId, statuses, stays }: Props) {
         onShowMap={() => setMapOpen(true)}
       />
       <Sheet open={mapOpen} title="全程路線" onClose={() => setMapOpen(false)}>
-        <RouteMap stops={tripStops(trip)} caption={`${trip.days.length} 天的完整路線`} />
+        <RouteMap marks={townStops(trip)} basemap={trip.basemap} stops={tripStops(trip)} caption={`${trip.days.length} 天的完整路線`} />
         <button type="button" class="btn btn-secondary sheet-close" onClick={() => setMapOpen(false)}><Icon name="close" size={18} /> 關閉地圖</button>
       </Sheet>
     </div>
