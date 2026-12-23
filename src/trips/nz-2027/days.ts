@@ -134,7 +134,7 @@ export const days: Day[] = [
     driveHours: 1.5,
     driveKm: 95,
     weatherUrl: 'https://www.metservice.com/towns-cities/locations/queenstown',
-    note: '一天只有一班，要先訂。下雨通常照常出發，河水暴漲才會取消，那就改到 4/2。24 小時前可以免費改期。',
+    note: '一天只有一班，要先訂。下雨通常照常出發，河水暴漲才會取消，那就改到 4/2。免費取消的期限看在哪裡訂：官網 24 小時前，Trip.com 3 天前。',
     items: [
       { time: '08:30', period: '上午', label: '皇后鎮搭免費接駁車（8:15 報到），或自己開車，9:15 前到格倫諾基', placeId: 'glenorchy' },
       { period: '上午', label: 'Dart River 充氣獨木舟＋噴射快艇', activityId: 'dart-river', slotId: 'dart-1', placeId: 'dart-river' },
