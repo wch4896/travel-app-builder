@@ -44,6 +44,7 @@ jobs:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           projectId: ${{ env.PROJECT_ID }}
           expires: 7d
+          disableComment: true # each comment is an email to the owner
 
       - name: Deploy live site
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
