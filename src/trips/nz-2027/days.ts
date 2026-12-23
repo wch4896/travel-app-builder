@@ -113,7 +113,7 @@ export const days: Day[] = [
     driveHours: 2,
     driveKm: 170,
     weatherUrl: 'https://www.metservice.com/towns-cities/locations/queenstown',
-    note: '不去峽灣了，睡飽再出發。明天 Funyak 要玩一整天，今晚早點休息。',
+    note: '不去峽灣了，睡飽再出發。明天 Dart River 8:15 就要報到，今晚早點休息。',
     items: [
       { period: '上午', label: '蒂阿瑙湖畔散步', placeId: 'teanau-lakeside' },
       { period: '上午', label: '開車前往皇后鎮（約 2 小時）', placeId: 'queenstown' },
@@ -134,11 +134,11 @@ export const days: Day[] = [
     driveHours: 1.5,
     driveKm: 95,
     weatherUrl: 'https://www.metservice.com/towns-cities/locations/queenstown',
-    note: '除非遇暴雨山洪，否則照常出發。全日划船很耗體力，晚上留白休息。',
+    note: '一天只有一班，要先訂。下雨通常照常出發，河水暴漲才會取消，那就改到 4/2。24 小時前可以免費改期。',
     items: [
-      { period: '上午', label: '開車前往格倫諾基（約 45 分鐘）', placeId: 'glenorchy' },
+      { time: '08:30', period: '上午', label: '皇后鎮搭免費接駁車（8:15 報到），或自己開車，9:15 前到格倫諾基', placeId: 'glenorchy' },
       { period: '上午', label: 'Dart River 充氣獨木舟＋噴射快艇', activityId: 'dart-river', slotId: 'dart-1', placeId: 'dart-river' },
-      { period: '下午', label: '開車回皇后鎮', placeId: 'queenstown' },
+      { period: '下午', label: '回到皇后鎮（約 17:00–17:30）', placeId: 'queenstown' },
       { period: '晚上', label: '皇后鎮碼頭晚餐', placeId: 'qt-waterfront' },
     ],
     backups: [],
