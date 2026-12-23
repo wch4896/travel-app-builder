@@ -151,6 +151,8 @@ export interface Trip {
   title: string;
   /** Country name in English, printed on stamps. */
   countryEn: string;
+  /** Hello, the local way. */
+  greeting: string;
   timeZone: string;
   startDate: string;
   endDate: string;

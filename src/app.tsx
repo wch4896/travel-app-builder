@@ -21,6 +21,7 @@ import { UsView } from './features/us/UsView';
 import { currentUid } from './lib/firebase';
 import { useOnline } from './lib/useOnline';
 import { type Session, type SessionStore, useSessions } from './lib/session';
+import { warmPhotos } from './lib/warmPhotos';
 import { pruneStore } from './lib/sessionGuard';
 import { type Route, toHash, useRoute } from './router';
 import { memberByName } from './trips/labels';
@@ -54,6 +55,13 @@ function TripApp({ session, store, route, onSwitch, onAdd }: TripAppProps) {
     shown.current = pageKey;
     window.scrollTo(0, 0);
   }, [pageKey]);
+
+  const ready = tripState.status === 'ready' ? tripState.trip : undefined;
+  useEffect(() => {
+    if (!ready || !online) return;
+    const id = setTimeout(() => warmPhotos(ready), 4000);
+    return () => clearTimeout(id);
+  }, [ready, online]);
 
   if (tripState.status !== 'ready') {
     return (

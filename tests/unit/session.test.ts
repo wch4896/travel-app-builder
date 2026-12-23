@@ -7,8 +7,8 @@ const other = { tripId: 'nz-2027-b', name: 'Misky', uid: 'u1' };
 beforeEach(() => localStorage.clear());
 
 test('invite codes ignore case, spaces and dashes', () => {
-  for (const input of [' nz27pp ', 'NZ27PP', 'NZ27-PP', 'nz27 pp']) {
-    expect(parseInviteCode(input)).toEqual({ tripId: 'nz-2027', code: 'NZ27PP' });
+  for (const input of [' nz27kiwi ', 'NZ27KIWI', 'NZ27-KIWI', 'nz27 kiwi']) {
+    expect(parseInviteCode(input)).toEqual({ tripId: 'nz-2027', code: 'NZ27KIWI' });
   }
   expect(parseInviteCode('NZ27-R7HLSL')).toEqual({ tripId: 'nz-2027', code: 'NZ27R7HLSL' });
 });

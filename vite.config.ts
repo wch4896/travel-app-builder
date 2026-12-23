@@ -1,6 +1,7 @@
 import preact from '@preact/preset-vite';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { APP_NAME } from './src/lib/brand';
 
 export default defineConfig({
   plugins: [
@@ -10,17 +11,17 @@ export default defineConfig({
       injectRegister: false,
       pwaAssets: { config: true, overrideManifestIcons: true },
       manifest: {
-        name: '旅伴 · 旅行小幫手',
-        short_name: '旅伴',
+        name: APP_NAME,
+        short_name: APP_NAME,
         lang: 'zh-TW',
         display: 'standalone',
-        theme_color: '#002B49',
+        theme_color: '#0F4F55',
         background_color: '#FFFFFF',
         start_url: '/#/today',
         scope: '/',
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webp}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webp,woff2}'],
         navigateFallback: '/index.html',
         runtimeCaching: [
           {
@@ -34,7 +35,8 @@ export default defineConfig({
             options: { cacheName: 'fx-rates', expiration: { maxEntries: 10 } },
           },
           {
-            urlPattern: /^https:\/\/upload\.wikimedia\.org\//,
+            // Photos linked from the shops' own sites.
+            urlPattern: ({ request, sameOrigin }) => request.destination === 'image' && !sameOrigin,
             handler: 'CacheFirst',
             options: { cacheName: 'place-images', expiration: { maxEntries: 200, maxAgeSeconds: 60 * 24 * 3600 }, cacheableResponse: { statuses: [0, 200] } },
           },

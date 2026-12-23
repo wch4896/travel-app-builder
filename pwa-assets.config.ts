@@ -1,6 +1,6 @@
 import { defineConfig, minimal2023Preset } from '@vite-pwa/assets-generator/config';
 
 export default defineConfig({
-  preset: { ...minimal2023Preset, maskable: { ...minimal2023Preset.maskable, resizeOptions: { background: '#002B49' } }, apple: { ...minimal2023Preset.apple, resizeOptions: { background: '#002B49' } } },
+  preset: { ...minimal2023Preset, maskable: { ...minimal2023Preset.maskable, resizeOptions: { background: '#0F4F55' } }, apple: { ...minimal2023Preset.apple, resizeOptions: { background: '#0F4F55' } } },
   images: ['public/icon.svg'],
 });

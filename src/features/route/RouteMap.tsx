@@ -30,7 +30,7 @@ export function RouteMap({ trip, stops, caption, marks }: Props) {
         L.polyline(roads, { color: '#ff9000', weight: 4, interactive: false }).addTo(map);
         new Set(marks).forEach((id) => {
           const p = trip.places[id];
-          L.circleMarker([p.lat, p.lng], { radius: 6, color: '#002b49', weight: 2.5, fillColor: '#fff', fillOpacity: 1 })
+          L.circleMarker([p.lat, p.lng], { radius: 6, color: '#0f4f55', weight: 2.5, fillColor: '#fff', fillOpacity: 1 })
             .bindTooltip(shortLabel(p.name), { permanent: true, direction: 'right', offset: [6, 0], className: 'map-name' })
             .addTo(map!);
         });

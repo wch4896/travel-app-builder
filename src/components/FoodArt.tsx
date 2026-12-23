@@ -1,6 +1,6 @@
 import type { FoodArt as Kind } from '../trips/types';
 
-const ink = '#0d2236';
+const ink = '#17302f';
 const crust = '#e0a04e', crustD = '#c27f33', cream = '#fff3dc', leaf = '#6fa85a', red = '#d9553f', plate = '#ffffff', plateD = '#dfe8ee';
 
 const Plate = () => (

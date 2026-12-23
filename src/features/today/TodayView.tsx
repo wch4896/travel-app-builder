@@ -1,6 +1,7 @@
 import { Icon } from '../../components/Icon';
 import { Photo } from '../../components/Photo';
 import { RoadTrip } from '../../components/RoadTrip';
+import { Scene } from '../../components/Scene';
 import { RoadRibbon } from '../../components/RoadRibbon';
 import { md, weekday as wd } from '../../lib/dates';
 import { zonedTime } from '../../lib/nzTime';
@@ -58,17 +59,17 @@ export function TodayView({ trip, session, statuses, stamps, expenses, priv }: P
     const flight = trip.flights[0];
     return (
       <div class="today">
-        <section class="scene scene-count">
-          <RoadTrip />
+        <Scene class="scene-count">
+          {(sky) => <><RoadTrip sky={sky} />
           <div class="scene-text">
-          <p class="hero-kicker">Kia ora，{session.name}</p>
+          <p class="hero-kicker">{trip.greeting}，{session.name}</p>
           <h1 class="hero-title">
             <span class="hero-num">{model.daysToGo}</span>
             <span class="hero-unit">天後出發</span>
           </h1>
           <p class="hero-sub">{md(trip.startDate)}–{md(trip.endDate)} · {trip.days.length} 天 · 自駕約 {totalKm.toLocaleString()} km</p>
-          </div>
-        </section>
+          </div></>}
+        </Scene>
 
         {flight && (
           <section class="section">

@@ -10,6 +10,7 @@ import { stays } from './stays';
 export const nz2027: Trip = {
   id: 'nz-2027',
   title: '紐西蘭南島自駕 2027',
+  greeting: 'Kia ora',
   countryEn: 'New Zealand',
   timeZone: 'Pacific/Auckland',
   startDate: '2027-03-26',

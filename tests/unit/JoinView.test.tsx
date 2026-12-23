@@ -67,3 +67,30 @@ test('the first-ever join screen has no way back', () => {
   render(<JoinView onJoined={() => {}} join={vi.fn()} />);
   expect(screen.queryByRole('button', { name: '返回' })).toBeNull();
 });
+
+test('before a code is typed nothing names a country; the trip appears with its code', async () => {
+  const { container } = render(<JoinView onJoined={() => {}} join={vi.fn()} />);
+  expect(container.textContent).not.toMatch(/Kia ora|紐西蘭/);
+  expect(container.querySelector('.planet')).toBeTruthy();
+  expect(container.querySelector('.van')).toBeNull();
+  await enterCode('nz27-kiwi');
+  expect(await screen.findByText(/紐西蘭/)).toBeTruthy();
+  expect(container.querySelector('.van')).toBeTruthy();
+});
+
+test('an invite link fills in the code, so a friend only types a name', async () => {
+  location.hash = '#/join/NZ27KIWI';
+  const session = { tripId: 'nz-2027', name: 'Misky', uid: 'u1' };
+  const join = vi.fn().mockResolvedValue(session);
+  render(<JoinView onJoined={() => {}} join={join} />);
+  await enterName('Misky');
+  await waitFor(() => expect(join).toHaveBeenCalledWith('NZ27KIWI', 'Misky'));
+  location.hash = '';
+});
+
+test('a damaged invite link just asks for the code', () => {
+  location.hash = '#/join/%E0%A4%A';
+  render(<JoinView onJoined={() => {}} join={vi.fn()} />);
+  expect(screen.getByLabelText('邀請碼')).toBeTruthy();
+  location.hash = '';
+});
